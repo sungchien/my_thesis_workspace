@@ -88,7 +88,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 3
 
-1 3	
+1 3
 (Okonkwo & Ade-Ibijola, 2021). Nonetheless, the existing review studies have not 
 concentrated on the chatbot interaction type and style, the principles used to design 
 the chatbots, and the evidence for using chatbots in an educational setting.
@@ -187,7 +187,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 5
 
-1 3	
+1 3
 keyboard, whereas voice-based agents allow talking via a mic. Voice-based chat-
 bots are more accessible to older adults and some special-need people (Brewer et al., 
 2018). An embodied chatbot has a physical body, usually in the form of a human, or 
@@ -290,7 +290,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 7
 
-1 3	
+1 3
 Table 2   Comparison between this work and relevant studies
 Reference
 Field of 
@@ -430,7 +430,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 9
 
-1 3	
+1 3
 RQ5	
 - What are the principles used to guide the design of the educational 
 chatbots?
@@ -525,7 +525,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 11
 
-1 3	
+1 3
 5  Results
 Figure 2 shows the number and types of articles plotted against time. 63.88% (23) 
 of the selected articles are conference papers, while 36.11% (13) were published in 
@@ -563,7 +563,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 13
 
-1 3	
+1 3
 5.1  RQ1: What fields are the educational chatbots used in?
 Recently, chatbots have been utilized in various fields (Ramesh et al., 2017). Most 
 importantly, chatbots played a critical role in the education field, in which most 
@@ -610,7 +610,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 15
 
-1 3	
+1 3
 Table 4   An overview of the fields the chatbots targeted
 Chabot Field
 Number of Articles
@@ -681,7 +681,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 17
 
-1 3	
+1 3
 courses, shows exam results, and gives feedback. Another example is the E-Java 
 Chatbot (Daud et  al., 2020), a virtual tutor that teaches the Java programming 
 language.
@@ -758,7 +758,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 19
 
-1 3	
+1 3
 the students to watch educational videos (Qin et al., 2020) followed by a discussion 
 about the videos. In other cases, the teaching agent started the conversation by ask-
 ing students to reflect on past learning (Song et al., 2017). Other studies discussed 
@@ -835,7 +835,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 21
 
-1 3	
+1 3
 5.4  RQ4 – What are the interaction styles supported by the educational chatbots?
 As shown in Table 7 and Fig. 7, most of the articles (88.88%) used the chatbot-
 driven interaction style where the chatbot controls the conversation. 52.77% of the 
@@ -897,7 +897,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 23
 
-1 3	
+1 3
 Only four (11.11%) articles used chatbots that engage in user-driven conversa-
 tions where the user controls the conversation and the chatbot does not have a pre-
 made response. For example, the authors in (Fryer et al., 2017) used Cleverbot, a 
@@ -983,7 +983,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 25
 
-1 3	
+1 3
 port learners, mainly when a problematic situation arises, to increase their learn-
 ing motivation. On the other hand, to assess the learning for low-literate peo-
 ple, Schouten et al. (2017) built their conversation agent to categorize four basic 
@@ -1060,7 +1060,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 27
 
-1 3	
+1 3
 questionnaire is a data collection method for evaluation that focuses on a specific set 
 of questions (Mellenbergh & Adèr, 2008). These questions aim to extract informa-
 tion from participants’ answers. It can be carried on by mail, telephone, face-to-face 
@@ -1171,7 +1171,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 29
 
-1 3	
+1 3
 tasks. The experiment assessed the students’ learning by a post-test. Comparing the 
 treatment group (students who interacted with the chatbot) with a control group (stu-
 dents in a traditional setting), the students in the control group have improved their 
@@ -1271,7 +1271,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 31
 
-1 3	
+1 3
 Another example is the study presented in (Ondáš et al., 2019), where the authors 
 evaluated various aspects of a chatbot used in the education process, including help-
 fulness, whether users wanted more features in the chatbot, and subjective satisfac-
@@ -1417,7 +1417,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 33
 
-1 3	
+1 3
 (Verleger and Pembridge, 2018) which may have resulted in decreased engage-
 ment and motivation over time. As another example, Law et al. (2020) noted that 
 personality traits might affect how learning with a chatbot is perceived. Thus, 
@@ -1517,7 +1517,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 35
 
-1 3	
+1 3
 •	 RQ5 examined the principles used to guide the design of the educational chat-
 bots. Personalized learning is a common approach where the learning content 
 is recommended, and instruction and feedback are tailored based on students’ 
@@ -1627,7 +1627,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 37
 
-1 3	
+1 3
 in mind based on some design choices. For instance, Alobaidi et al. (2013) used 
 contrast to capture user attention, while Ayedoun et  al. (2017) designed their 
 chatbot with subjective satisfaction in mind. Further, Song et al. (2017) involved 
@@ -1732,7 +1732,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 39
 
-1 3	
+1 3
 7  Conclusion
 This study described how several educational chatbot approaches empower learn-
 ers across various domains. The study analyzed 36 educational chatbots proposed 
@@ -1831,7 +1831,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 41
 
-1 3	
+1 3
 Funding  No funding was received to assist with the preparation of this manuscript.
 The authors have no relevant financial or non-financial interests to disclose
 Data Availability Statement  The datasets generated during and/or analyzed during the current study are 
@@ -1949,7 +1949,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 43
 
-1 3	
+1 3
 Tegos, S., Demetriadis, S., & Karakostas, A. (2015). Promoting academically productive talk with con-
 versational agent interventions in collaborative learning settings. Computers & Education, 87, 
 309–325.
@@ -2074,7 +2074,7 @@ Education and Information Technologies (2023) 28:973–1018
 
 ## Page 45
 
-1 3	
+1 3
 Law, E., Baghaei Ravari, P., Chhibber, N., Kulic, D., Lin, S., Pantasdo, K.D, Ceha, J., Suh, S., & Dillen, N. 
 (2020). Curiosity notebook: A platform for learning by teaching conversational agents. In Extended 
 Abstracts of the 2020 CHI Conference on Human Factors in Computing Systems (pp. 1–9).

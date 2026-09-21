@@ -1,8 +1,8 @@
 ---
 search_info:
-  sequence_id: "01"
-  search_time: "2026-09-18 13:58:05"
-  query: "AI Agents in Higher Education scaffolding"
+  sequence_id: "02"
+  search_time: "2026-09-19 07:56:41"
+  query: "Reflective Journals Scaffolding in Higher Education"
   max_results: 10
   start_year: 2022
   end_year: 2026
@@ -12,14 +12,14 @@ review_stats:
   excluded: 0
   pending: 10
 ---
-# 候選文獻評估與品質篩選清單：candidate_papers_01.md
+# 候選文獻評估與品質篩選清單：candidate_papers_02.md
 
-> **檢索主題**：`AI Agents in Higher Education scaffolding` | **檢索年份**：2022-2026 | **檢索總數**：10 篇
+> **檢索主題**：`Reflective Journals Scaffolding in Higher Education` | **檢索年份**：2022-2026 | **檢索總數**：10 篇
 >
 > ⚠️ **【系統自動化管理提示（請勿手動編輯）】**：
 > 本檔案由系統腳本自動維護，**請勿直接手動編輯此 Markdown 檔案**，以防格式錯位破壞資料完整性！
 > 所有候選文獻的納入、排除與審查決策，請一律透過終端機執行專屬審查工具：
-> 👉 `python scripts/fetch_openalex.py review 01`
+> 👉 `python scripts/fetch_openalex.py review 02`
 >
 > **【文獻審查三種狀態說明】**：
 > - `[+]` **採納納入**：確認與論文主題高度相關、具備學術品質，後續將自動獲取全文。
@@ -27,127 +27,127 @@ review_stats:
 > - `[ ]` **保留待定**：暫時不表意見，留待後續進一步評估。
 >
 > **【下一步工作指引】**：
-> 1. 審查決策：`python scripts/fetch_openalex.py review 01`
-> 2. 全文下載：`python scripts/fetch_openalex.py download 01`
-> 3. 持續追蹤：`python scripts/fetch_openalex.py track 01`
+> 1. 審查決策：`python scripts/fetch_openalex.py review 02`
+> 2. 全文下載：`python scripts/fetch_openalex.py download 02`
+> 3. 持續追蹤：`python scripts/fetch_openalex.py track 02`
 
 ---
-## 1. [ ] ChatGPT: Bullshit spewer or the end of traditional assessments in higher education?
+## 1. [ ] Higher Education Students’ Reflective Journal Writing and Lifelong Learning Skills: Insights From an Exploratory Sequential Study
 
-- **發表來源 (Source)**：`Journal of Applied Learning & Teaching`
-- **作者與年份**：Rudolph (2023) | **被引用數**：1770 次
+- **發表來源 (Source)**：`Frontiers in Psychology`
+- **作者與年份**：Alt (2022) | **被引用數**：104 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.37074/jalt.2023.6.1.9
+- **DOI 直連**：https://doi.org/10.3389/fpsyg.2021.707168
 - **摘要 (Abstract)**：
-  > ChatGPT is the world’s most advanced chatbot thus far. Unlike other chatbots, it can create impressive prose within seconds, and it has created much hype and doomsday predictions when it comes to student assessment in higher education and a host of other matters. ChatGPT is a state-of-the-art language model (a variant of OpenAI’s Generative Pretrained Transformer (GPT) language model) designed to generate text that can be indistinguishable from text written by humans. It can engage in conversation with users in a seemingly natural and intuitive way. In this article, we briefly tell the story of OpenAI, the organisation behind ChatGPT. We highlight the fundamental change from a not-for-profit organisation to a commercial business model. In terms of our methods, we conducted an extensive literature review and experimented with this artificial intelligence (AI) software. Our literature review shows our review to be amongst the first peer-reviewed academic journal articles to explore ChatGPT and its relevance for higher education (especially assessment, learning and teaching). After a description of ChatGPT’s functionality and a summary of its strengths and limitations, we focus on the technology’s implications for higher education and discuss what is the future of learning, teaching and assessment in higher education in the context of AI chatbots such as ChatGPT. We position ChatGPT in the context of current Artificial Intelligence in Education (AIEd) research, discuss student-facing, teacher-facing and system-facing applications, and analyse opportunities and threats. We conclude the article with recommendations for students, teachers and higher education institutions. Many of them focus on assessment.
+  > Reflective journal (RJ) writing has been recognized as an effective pedagogical tool for nurturing students' lifelong learning skills. With the paucity of empirical work on the dimensionality of reflective writing, this research sought to qualitatively analyze students' RJ writing and design a generic reflection scheme for identifying dimensions of reflective thinking. Drawing on the theoretical scheme, another aim was to design and validate a questionnaire to measure students' perceptions of their reflective writing experiences. The last aim was to quantitatively measure the link between perceived reflective writing and students' tendency to use RJs in their future careers and personal lives. This exploratory sequential research included the following steps: First, experts' review and analysis of 1312 RJ entries were attained. This step led to the design of a theoretical scheme of reflective writing and a 31-item questionnaire, used to gather data from 171 students (second-year pre-service teachers and third-year health managers). Partial Least Squares analysis corroborated the structure suggested by the theoretical scheme: two timelines-reflections regarding the current course assignments and those related to the student's future development. Students' tendency to use reflective skills in their future professional lives was highly connected to their long-term reflections, including learning experiences linked to academic, professional, personal, and multicultural development. The current study's suggested validated generic scheme can be adapted and integrated into different curricula, thereby possibly increasing the potential of infusing RJ instructional strategies into higher education curricula, improving the quality of reflection in student journals, and promoting lifelong learning skills.
 
 ---
 
-## 2. [ ] Flamingo: a Visual Language Model for Few-Shot Learning
-
-- **發表來源 (Source)**：`arXiv (Cornell University)`
-- **作者與年份**：Jean-Baptiste (2022) | **被引用數**：1251 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.48550/arxiv.2204.14198
-- **摘要 (Abstract)**：
-  > Building models that can be rapidly adapted to novel tasks using only a handful of annotated examples is an open challenge for multimodal machine learning research. We introduce Flamingo, a family of Visual Language Models (VLM) with this ability. We propose key architectural innovations to: (i) bridge powerful pretrained vision-only and language-only models, (ii) handle sequences of arbitrarily interleaved visual and textual data, and (iii) seamlessly ingest images or videos as inputs. Thanks to their flexibility, Flamingo models can be trained on large-scale multimodal web corpora containing arbitrarily interleaved text and images, which is key to endow them with in-context few-shot learning capabilities. We perform a thorough evaluation of our models, exploring and measuring their ability to rapidly adapt to a variety of image and video tasks. These include open-ended tasks such as visual question-answering, where the model is prompted with a question which it has to answer; captioning tasks, which evaluate the ability to describe a scene or an event; and close-ended tasks such as multiple-choice visual question-answering. For tasks lying anywhere on this spectrum, a single Flamingo model can achieve a new state of the art with few-shot learning, simply by prompting the model with task-specific examples. On numerous benchmarks, Flamingo outperforms models fine-tuned on thousands of times more task-specific data.
-
----
-
-## 3. [ ] Ethical principles for artificial intelligence in education
-
-- **發表來源 (Source)**：`Education and Information Technologies`
-- **作者與年份**：Nguyen (2022) | **被引用數**：1175 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1007/s10639-022-11316-w
-- **摘要 (Abstract)**：
-  > The advancement of artificial intelligence in education (AIED) has the potential to transform the educational landscape and influence the role of all involved stakeholders. In recent years, the applications of AIED have been gradually adopted to progress our understanding of students' learning and enhance learning performance and experience. However, the adoption of AIED has led to increasing ethical risks and concerns regarding several aspects such as personal data and learner autonomy. Despite the recent announcement of guidelines for ethical and trustworthy AIED, the debate revolves around the key principles underpinning ethical AIED. This paper aims to explore whether there is a global consensus on ethical AIED by mapping and analyzing international organizations' current policies and guidelines. In this paper, we first introduce the opportunities offered by AI in education and potential ethical issues. Then, thematic analysis was conducted to conceptualize and establish a set of ethical principles by examining and synthesizing relevant ethical policies and guidelines for AIED. We discuss each principle and associated implications for relevant educational stakeholders, including students, teachers, technology developers, policymakers, and institutional decision-makers. The proposed set of ethical principles is expected to serve as a framework to inform and guide educational stakeholders in the development and deployment of ethical and trustworthy AIED as well as catalyze future development of related impact studies in the field.
-
----
-
-## 4. [ ] Embracing the future of Artificial Intelligence in the classroom: the relevance of AI literacy, prompt engineering, and critical thinking in modern education
+## 2. [ ] Impact of combining human and analytics feedback on students’ engagement with, and performance in, reflective writing tasks
 
 - **發表來源 (Source)**：`International Journal of Educational Technology in Higher Education`
-- **作者與年份**：Walter (2024) | **被引用數**：1043 次
+- **作者與年份**：Suraworachet (2023) | **被引用數**：63 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1186/s41239-024-00448-3
+- **DOI 直連**：https://doi.org/10.1186/s41239-022-00368-0
 - **摘要 (Abstract)**：
-  > Abstract The present discussion examines the transformative impact of Artificial Intelligence (AI) in educational settings, focusing on the necessity for AI literacy, prompt engineering proficiency, and enhanced critical thinking skills. The introduction of AI into education marks a significant departure from conventional teaching methods, offering personalized learning and support for diverse educational requirements, including students with special needs. However, this integration presents challenges, including the need for comprehensive educator training and curriculum adaptation to align with societal structures. AI literacy is identified as crucial, encompassing an understanding of AI technologies and their broader societal impacts. Prompt engineering is highlighted as a key skill for eliciting specific responses from AI systems, thereby enriching educational experiences and promoting critical thinking. There is detailed analysis of strategies for embedding these skills within educational curricula and pedagogical practices. This is discussed through a case-study based on a Swiss university and a narrative literature review, followed by practical suggestions of how to implement AI in the classroom.
+  > Abstract Reflective writing is part of many higher education courses across the globe. It is often considered a challenging task for students as it requires self-regulated learning skills to appropriately plan, timely engage and deeply reflect on learning experiences. Despite an advance in writing analytics and the pervasiveness of human feedback aimed to support student reflections, little is known about how to integrate feedback from humans and analytics to improve students’ learning engagement and performance in reflective writing tasks. This study proposes a personalised behavioural feedback intervention based on students’ writing engagement analytics utilising time-series analysis of digital traces from a ubiquitous online word processing platform. In a semester-long experimental study involving 81 postgraduate students, its impact on learning engagement and performance was studied. The results showed that the intervention cohort engaged statistically significantly more in their reflective writing task after receiving the combined feedback compared to the control cohort which only received human feedback on their reflective writing content. Further analyses revealed that the intervention cohort reflected more regularly at the weekly level, the regularity of weekly reflection led to better performance grades, and the impact on students with low self-regulated learning skills was higher. This study emphasizes the powerful benefits of implementing combined feedback approaches in which the strengths of analytics and human feedback are synthesized to improve student engagement and performance. Further research should explore the long-term sustainability of the observed effects and their validity in other contexts.
 
 ---
 
-## 5. [ ] Artificial intelligence and smart vision for building and construction 4.0: Machine and deep learning methods and applications
+## 3. [ ] Reflective Writing Supports Metacognition and Self-regulation in Graduate Computational Science and Engineering
 
-- **發表來源 (Source)**：`Automation in Construction`
-- **作者與年份**：Baduge (2022) | **被引用數**：982 次
+- **發表來源 (Source)**：`Computers and Education Open`
+- **作者與年份**：Zarestky (2022) | **被引用數**：57 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1016/j.autcon.2022.104440
+- **DOI 直連**：https://doi.org/10.1016/j.caeo.2022.100085
 - **摘要 (Abstract)**：
-  > This article presents a state-of-the-art review of the applications of Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL) in building and construction industry 4.0 in the facets of architectural design and visualization; material design and optimization; structural design and analysis; offsite manufacturing and automation; construction management, progress monitoring, and safety; smart operation, building management and health monitoring; and durability, life cycle analysis, and circular economy. This paper presents a unique perspective on applications of AI/DL/ML in these domains for the complete building lifecycle, from conceptual stage, design stage, construction stage, operational and maintenance stage until the end of life. Furthermore, data collection strategies using smart vision and sensors, data cleaning methods (post-processing), data storage for developing these models are discussed, and the challenges in model development and strategies to overcome these challenges are elaborated. Future trends in these domains and possible research avenues are also presented.
+  > Computational Science and Engineering (CS&E) is a relatively new discipline for which no consensus exists on how classes should best be taught. Many CS&E courses are compressed add-ons to existing programs and, consequently, must cover a breadth of topics encompassing modules from mathematics, statistics, computer science, and application disciplines. Additionally, these courses would benefit from embedded 21st century skills, including problem-solving, critical thinking, and lifelong learning behaviors, but such skills are often neglected in course design even though the education and workforce literature are clear about their importance for future careers. The breadth and complexity in course design necessary to incorporate all of these components create a challenge for instructors and students. In this interpretive study, we investigate student experiences and perceived outcomes in a technology-mediated graduate-level CS&E course designed to address the difficulties associated with this wide range of disciplinary topics and professional skills. Our course design is based on reflective practice and principles of metacognition, and applies elements such as a flipped classroom, student journals, and reflective writing exercises; these design goals directly support students’ metacognition and foster self-regulated learning behaviors that, in turn, develop critical thinking and problem-solving abilities. We evaluate this design using student reflective writing and surveys. Results indicate reflective writing activities in course design helped develop students’ metacognitive awareness, self-regulated learning behaviors, problem-solving, and critical thinking skills. This course design can serve as a template for others teaching technology-mediated courses in CS&E and related areas, and aiming to develop students’ 21st century professional skills.
 
 ---
 
-## 6. [ ] The Promises and Challenges of Artificial Intelligence for Teachers: a Systematic Review of Research
+## 4. [ ] Student engagement with peer feedback in L2 writing: Insights from reflective journaling and revising practices
 
-- **發表來源 (Source)**：`TechTrends`
-- **作者與年份**：Çelik (2022) | **被引用數**：928 次
+- **發表來源 (Source)**：`Assessing Writing`
+- **作者與年份**：Zhang (2023) | **被引用數**：53 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1007/s11528-022-00715-y
+- **全文狀態**：[封閉訂閱] 非直接 OA（需校園圖書館授權）
+- **DOI 直連**：https://doi.org/10.1016/j.asw.2023.100784
 - **摘要 (Abstract)**：
-  > Abstract This study provides an overview of research on teachers’ use of artificial intelligence (AI) applications and machine learning methods to analyze teachers’ data. Our analysis showed that AI offers teachers several opportunities for improved planning (e.g., by defining students’ needs and familiarizing teachers with such needs), implementation (e.g., through immediate feedback and teacher intervention), and assessment (e.g., through automated essay scoring) of their teaching. We also found that teachers have various roles in the development of AI technology. These roles include acting as models for training AI algorithms and participating in AI development by checking the accuracy of AI automated assessment systems. Our findings further underlined several challenges in AI implementation in teaching practice, which provide guidelines for developing the field.
+  > （未提供摘要，請參閱原文 DOI 連結）
 
 ---
 
-## 7. [ ] Interacting with educational chatbots: A systematic review
+## 5. [ ] Exploring first-year university students’ learning journals: Conceptions of second language self-concept and self-efficacy for academic writing
 
-- **發表來源 (Source)**：`Education and Information Technologies`
-- **作者與年份**：Kuhail (2022) | **被引用數**：810 次
+- **發表來源 (Source)**：`System`
+- **作者與年份**：Mendoza (2022) | **被引用數**：46 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1007/s10639-022-11177-3
+- **DOI 直連**：https://doi.org/10.1016/j.system.2022.102759
 - **摘要 (Abstract)**：
-  > Abstract Chatbots hold the promise of revolutionizing education by engaging learners, personalizing learning activities, supporting educators, and developing deep insight into learners’ behavior. However, there is a lack of studies that analyze the recent evidence-based chatbot-learner interaction design techniques applied in education. This study presents a systematic review of 36 papers to understand, compare, and reflect on recent attempts to utilize chatbots in education using seven dimensions: educational field, platform, design principles, the role of chatbots, interaction styles, evidence, and limitations. The results show that the chatbots were mainly designed on a web platform to teach computer science, language, general education, and a few other fields such as engineering and mathematics. Further, more than half of the chatbots were used as teaching agents, while more than a third were peer agents. Most of the chatbots used a predetermined conversational path, and more than a quarter utilized a personalized learning approach that catered to students’ learning needs, while other chatbots used experiential and collaborative learning besides other design principles. Moreover, more than a third of the chatbots were evaluated with experiments, and the results primarily point to improved learning and subjective satisfaction. Challenges and limitations include inadequate or insufficient dataset training and a lack of reliance on usability heuristics. Future studies should explore the effect of chatbot personality and localization on subjective satisfaction and learning effectiveness.
+  > This qualitative study analyzes first-year university students’ conceptions of their second language (L2) self-concept and self-efficacy for academic writing in English. The data consist of learning journals (N = 74), collected at a Finnish university in an English as a medium of instruction (EMI) context. L2 self-concept descriptions included positive, mixed, and negative ends of the continuum as well as stories of change. These descriptions encompassed various contextual mentions including grades, the current EMI context, and social comparison. The self-efficacy beliefs for academic writing reflected a stage of change among the students. The students reporting more positive, emerging self-efficacy described sensations of familiarity with academic writing. In turn, the students reporting low self-efficacy emphasized that academic writing was new and that they needed more guidance and feedback. An analysis of how the L2 self-concept conceptions and self-efficacy beliefs for academic writing co-occurred on an individual level revealed further variation among this group. Nevertheless, the negative L2 self-concept conceptions seemed to co-occur more with low self-efficacy for academic writing. Furthermore, the findings suggest that positive L2 self-concept conceptions may be of help when building self-efficacy for academic writing in English. The implications are discussed on theoretical and pedagogical levels.
 
 ---
 
-## 8. [ ] Components of Education 4.0 in 21st Century Skills Frameworks: Systematic Review
+## 6. [ ] Integrating Kolb’s experiential learning theory into nursing education: a four-stage intervention with case analysis, mind maps, reflective journals, and peer simulations for advanced health assessment
 
-- **發表來源 (Source)**：`Sustainability`
-- **作者與年份**：González-Pérez (2022) | **被引用數**：744 次
+- **發表來源 (Source)**：`Frontiers in Medicine`
+- **作者與年份**：Jing (2025) | **被引用數**：43 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.3390/su14031493
+- **DOI 直連**：https://doi.org/10.3389/fmed.2025.1616392
 - **摘要 (Abstract)**：
-  > Responsive educational proposals to develop skills to meet the demands of Industry 4.0 have become imperative to guarantee inclusive, equitable, and quality education and promote lifelong learning opportunities for all, also reducing the negative impact of COVID-19 and the major post-pandemic social issues. This article analyzes which components of Education 4.0 have been considered in 21st century skills frameworks and identifies the teaching and learning methods and key stakeholders impacted. We conducted a systematic literature review (SLR) with research questions to highlight studies that address 21st century frameworks worldwide, identifying which teaching-–earning strategies contain 4.0 components, their learning dimensions, and the targeted stakeholders. The findings allowed us to identify opportunities to create or improve 21st century skills frameworks with the required Education 4.0 components to develop future skills. Our study revealed the absence of these frameworks for teachers and schools. Most are oriented toward students, developing competencies through the dimensions of character, meta-learning, and linking active learning teaching strategies. This work presents studies incorporating innovative educational practices and the core Education 4.0 components. It concludes with a reflection on creating educational models to develop complex-reasoning competencies and auto-systemic thinking to support problem-solving and address social needs.
+  > Purpose This study evaluates the effectiveness of integrating case-based mind maps and reflective journals within Kolb’s experiential learning framework in advanced nursing education. Methods An ex post facto design compared 2023 (control group, n = 46) and 2024 (experimental group, n = 57) cohorts of nursing master’s students. The experimental group received a Kolb-based intervention comprising: case analysis (concrete experience), reflective journals (reflective observation), mind maps (abstract conceptualization), and peer-led simulations (active experimentation). Outcomes were assessed using the Self-Directed Learning Instrument for Nursing Students (SDLINS), Critical Thinking Disposition Inventory (CTDI-CV), and a teaching satisfaction questionnaire. Results The experimental group demonstrated significantly higher final assessment scores (96.54 ± 1.43 vs. 93.07 ± 1.62, p < 0.001), superior self-directed learning abilities (69.09 ± 7.56 vs. 55.63 ± 7.68, p < 0.001), and enhanced critical thinking skills (288.05 ± 12.41 vs. 260.13 ± 12.02, p < 0.001). All subdomains of these measures showed significant improvements (p < 0.05). Teaching satisfaction was markedly higher in the experimental group across all dimensions (p < 0.001), with particular strengths noted in teaching attitude (18.09 ± 2.68 vs. 11.35 ± 2.09) and classroom teaching (23.02 ± 3.59 vs. 17.83 ± 2.70). Conclusion The systematic implementation of Kolb’s experiential learning cycle through case-based mind mapping and reflective journaling can facilitate the development of master’s nursing students’ competency in clinical advanced health assessment. This pedagogical approach effectively connects theoretical knowledge and clinical practice while fostering students’ critical thinking and self-directed learning skills.
 
 ---
 
-## 9. [ ] A multilevel review of artificial intelligence in organizations: Implications for organizational behavior research and practice
+## 7. [ ] Development and Implementation of a Reflective Writing Assignment for Undergraduate Students in a Large Public Health Biology Course
 
-- **發表來源 (Source)**：`Journal of Organizational Behavior`
-- **作者與年份**：Bankins (2023) | **被引用數**：719 次
+- **發表來源 (Source)**：`Pedagogy in Health Promotion`
+- **作者與年份**：Ezezika (2022) | **被引用數**：30 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1002/job.2735
+- **DOI 直連**：https://doi.org/10.1177/23733799211069993
 - **摘要 (Abstract)**：
-  > Summary The rising use of artificially intelligent (AI) technologies, including generative AI tools, in organizations is undeniable. As these systems become increasingly integrated into organizational practices and processes, understanding their impact on workers' experiences and job designs is critical. However, the ongoing discourse surrounding AI use in the workplace remains divided. Proponents of the technology extol its benefits for enhancing efficiency and productivity, while others voice concerns about the potential harm to human workers. To provide greater clarity on this pressing issue, this article presents a systematic review of empirical research that sheds light on the implications of AI use at work. Organized under five inductively generated themes within a multilevel framework, we uncover individual, group, and organizational factors that shape the interplay between humans and AI. Specifically, the themes are: (1) human–AI collaboration; (2) perceptions of algorithmic and human capabilities; (3) worker attitudes towards AI; (4) AI as a control mechanism in algorithmic management of platform‐based work; and (5) labor market implications of AI use. Our review offers insights into these themes and identifies five pathways for future research. Finally, we provide practical recommendations for organizational leaders seeking to implement AI technologies while prioritizing their employees' well‐being.
+  > Reflective writing may be undervalued as purely expressive rather than a critical or an academic tool in undergraduate public health biology courses. When grounded in course concepts and academic learning, a reflective essay can be a learning tool for students that helps them use discipline knowledge and apply it to real-world issues. Studies on teaching reflection have identified its value for training students in critical thinking and improving self-regulated learning. Considering Gibbs’ Reflective Cycle framework, in this article, we detail the design, implementation, and evaluation of a reflective writing assignment integrated into a lower-year undergraduate public health biology course. Through the design and implementation of the reflective writing assignment, four key lessons are drawn. First, reflective writing assignments facilitate learning and course enjoyment. Second, writing workshops improve the quality of reflective writing assignments. Third, a detailed grading rubric clarifies expectations for students and creates consistency in grading. Fourth, reflective writing assignments can help teachers effectively evaluate how students apply the knowledge gained from the course to promote personal and community health. By implementing the reflective assignment, we have created a narrative on how reflective writing could maximize learning in public health pedagogy and provided recommendations and lessons for course designers and instructors to consider in light of Gibbs’ Reflective Cycle framework.
 
 ---
 
-## 10. [ ] Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance
+## 8. [ ] Fostering reflective practice in Post Graduate Certificate in Education students through the use of reflective journals. Developing a typology for reflection
 
-- **發表來源 (Source)**：`British Journal of Educational Technology`
-- **作者與年份**：Fan (2024) | **被引用數**：647 次
+- **發表來源 (Source)**：`Reflective Practice`
+- **作者與年份**：Gadsby (2022) | **被引用數**：23 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1111/bjet.13544
+- **DOI 直連**：https://doi.org/10.1080/14623943.2022.2028612
 - **摘要 (Abstract)**：
-  > Abstract With the continuous development of technological and educational innovation, learners nowadays can obtain a variety of supports from agents such as teachers, peers, education technologies, and recently, generative artificial intelligence such as ChatGPT. In particular, there has been a surge of academic interest in human‐AI collaboration and hybrid intelligence in learning. The concept of hybrid intelligence is still at a nascent stage, and how learners can benefit from a symbiotic relationship with various agents such as AI, human experts and intelligent learning systems is still unknown. The emerging concept of hybrid intelligence also lacks deep insights and understanding of the mechanisms and consequences of hybrid human‐AI learning based on strong empirical research. In order to address this gap, we conducted a randomised experimental study and compared learners' motivations, self‐regulated learning processes and learning performances on a writing task among different groups who had support from different agents, that is, ChatGPT (also referred to as the AI group), chat with a human expert, writing analytics tools, and no extra tool. A total of 117 university students were recruited, and their multi‐channel learning, performance and motivation data were collected and analysed. The results revealed that: (1) learners who received different learning support showed no difference in post‐task intrinsic motivation; (2) there were significant differences in the frequency and sequences of the self‐regulated learning processes among groups; (3) ChatGPT group outperformed in the essay score improvement but their knowledge gain and transfer were not significantly different. Our research found that in the absence of differences in motivation, learners with different supports still exhibited different self‐regulated learning processes, ultimately leading to differentiated performance. What is particularly noteworthy is that AI technologies such as ChatGPT may promote learners' dependence on technology and potentially trigger “metacognitive laziness”. In conclusion, understanding and leveraging the respective strengths and weaknesses of different agents in learning is critical in the field of future hybrid intelligence. Practitioner notes What is already known about this topic Hybrid intelligence, combining human and machine intelligence, aims to augment human capabilities rather than replace them, creating opportunities for more effective lifelong learning and collaboration. Generative AI, such as ChatGPT, has shown potential in enhancing learning by providing immediate feedback, overcoming language barriers and facilitating personalised educational experiences. The effectiveness of AI in educational contexts varies, with some studies highlighting its benefits in improving academic performance and motivation, while others note limitations in its ability to replace human teachers entirely. What this paper adds We conducted a randomised experimental study in the lab setting and compared learners' motivations, self‐regulated learning processes and learning performances among different agent groups (AI, human expert and checklist tools). We found that AI technologies such as ChatGPT may promote learners' dependence on technology and potentially trigger metacognitive "laziness", which can potentially hinder their ability to self‐regulate and engage deeply in learning. We also found that ChatGPT can significantly improve short‐term task performance, but it may not boost intrinsic motivation and knowledge gain and transfer. Implications for practice and/or policy When using AI in learning, learners should focus on deepening their understanding of knowledge and actively engage in metacognitive processes such as evaluation, monitoring, and orientation, rather than blindly following ChatGPT's feedback solely to complete tasks efficiently. When using AI in teaching, teachers should think about which tasks are suitable for learners to complete with the assistance of AI, pay attention to stimulating learners' intrinsic motivations, and develop scaffolding to assist learners in active learning. Researcher should design multi‐task and cross‐context studies in the future to deepen our understanding of how learners could ethically and effectively learn, regulate, collaborate and evolve with AI.
+  > This research argues a need for a shared understanding of reflective practice across all the stakeholders involved in initial teacher education and develops a typology for assessing reflective writing. During the course of the research, the experiences of eighteen Postgraduate Certificate in Education (PGCE) secondary students were explored. This was achieved through the use of questionnaires, semi- structured interviews and the analysis of reflective journals. This data collection was supported by post-course interviews of 4 students. A grounded theory informed approach was adopted.The results show that over the course of the year, all of the students improved in their ability to reflect, both in discussion with their mentors and in their written work. The typology that was developed as an outcome of the research is a useful tool to use with Initial Teacher Education (ITE) students when exploring what reflective practice is and how to write reflectively and as such has been used extensively within my own institution to support the development of reflective practice.
+
+---
+
+## 9. [ ] On a path to becoming more self-regulated: Reflective journals’ impact on Chinese English as a foreign language students’ self-regulated writing strategy use
+
+- **發表來源 (Source)**：`Frontiers in Psychology`
+- **作者與年份**：Zhang (2022) | **被引用數**：21 次
+- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **全文狀態**：[開放取用] Open Access 直連
+- **DOI 直連**：https://doi.org/10.3389/fpsyg.2022.1042031
+- **摘要 (Abstract)**：
+  > A number of studies have confirmed the positive effect of writing reflective journals on L2 learning. However, the relationship between writing reflective journals and the use of self-regulated writing strategies remains unclear. To redress this knowledge gap, we assigned 38 Chinese English as a foreign language (EFL) students three journal-writing tasks in which they reflected on their writing processes and explored (1) the types of self-regulated writing strategies and changes to those strategies that the students’ reflective journals documented; (2) how students with varied writing-proficiency levels differed in their use of self-regulated writing strategies; and (3) the effects of reflective-journal writing on students’ self-perceived use of self-regulated writing strategies in particular, and on their L2 writing in general. Among the 19 kinds of strategies identified in 112 reflective-journal entries, only five (i.e., handling feedback , resource management , text processing , emotion regulation , and idea planning ) were demonstrated relatively frequently. The use of seven strategies (i.e., self-monitoring and evaluation , idea planning, perspective change , emotional control , effort regulation , peer learning , and resource management ) exhibited significant increases over time, especially during the second-half of the focal semester. In addition, our journal data highlighted individual variation in proficiency levels: with high-proficiency students significantly more likely than others to apply idea planning, feedback handling , and resource management and low-proficiency ones significantly more likely than others to engage in goal-setting . The qualitative results suggest that the practice of journaling raised students’ awareness and may have contributed to an increase in their use of self-regulated writing strategies. In particular, the findings reveal how students internalized and reconstructed the various SRL processes taking place via writing reflective journals. For L2 educators using or considering using reflective journals, these findings contain fresh insights that could help them not only to increase their students’ SRL levels, but also to provide more individualized SRL guidance.
+
+---
+
+## 10. [ ] Exploring the effects of scaffolded reflective learning on student teachers' design performance and reflective thinking
+
+- **發表來源 (Source)**：`Thinking Skills and Creativity`
+- **作者與年份**：Liu (2024) | **被引用數**：16 次
+- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **全文狀態**：[封閉訂閱] 非直接 OA（需校園圖書館授權）
+- **DOI 直連**：https://doi.org/10.1016/j.tsc.2024.101709
+- **摘要 (Abstract)**：
+  > （未提供摘要，請參閱原文 DOI 連結）
 
 ---
