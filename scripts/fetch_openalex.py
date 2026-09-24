@@ -14,10 +14,12 @@ import os
 import re
 import sys
 import json
+import time
 import datetime
 import argparse
 import urllib.request
 import urllib.parse
+import urllib.error
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 
@@ -25,6 +27,14 @@ from typing import List, Dict, Any, Optional, Tuple
 if sys.stdout.encoding != 'utf-8':
     try:
         sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
+# 確保執行目錄鎖定於專案根目錄
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if os.getcwd() != str(PROJECT_ROOT):
+    try:
+        os.chdir(PROJECT_ROOT)
     except Exception:
         pass
 
@@ -598,16 +608,25 @@ def search_candidate_papers(
     }
     api_url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     headers = {
-        "User-Agent": "ThesisLiteratureAgent/2.0 (mailto:student@university.edu)"
+        "User-Agent": "ThesisResearcher/2.0 (mailto:leo.thesis.research@gmail.com)"
     }
 
-    try:
-        req = urllib.request.Request(api_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except Exception as e:
-        print(f"[錯誤] OpenAlex API 請求失敗：{e}")
-        return None
+    data = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(api_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 3:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            print(f"[錯誤] OpenAlex API 請求失敗：{e}")
+            return None
+        except Exception as e:
+            print(f"[錯誤] OpenAlex API 請求失敗：{e}")
+            return None
 
     raw_results = data.get("results", [])
     if not raw_results:

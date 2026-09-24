@@ -1,11 +1,13 @@
 ---
 search_info:
   sequence_id: "02"
-  search_time: "2026-09-19 07:56:41"
-  query: "Reflective Journals Scaffolding in Higher Education"
+  search_time: "2026-09-24 09:28:47"
+  query: ""AI agent" "academic writing""
   max_results: 10
-  start_year: 2022
+  start_year: 2023
   end_year: 2026
+  quality_filter: true
+  excluded_by_filter: 1
 review_stats:
   total: 10
   included: 0
@@ -14,7 +16,8 @@ review_stats:
 ---
 # 候選文獻評估與品質篩選清單：candidate_papers_02.md
 
-> **檢索主題**：`Reflective Journals Scaffolding in Higher Education` | **檢索年份**：2022-2026 | **檢索總數**：10 篇
+> **檢索主題**：`"AI agent" "academic writing"` | **檢索年份**：2023-2026 | **檢索總數**：10 篇
+> **學術防護**：✅ 已依據外部設定排除巨型/爭議期刊（本次過濾 1 篇）
 >
 > ⚠️ **【系統自動化管理提示（請勿手動編輯）】**：
 > 本檔案由系統腳本自動維護，**請勿直接手動編輯此 Markdown 檔案**，以防格式錯位破壞資料完整性！
@@ -32,122 +35,122 @@ review_stats:
 > 3. 持續追蹤：`python scripts/fetch_openalex.py track 02`
 
 ---
-## 1. [ ] Higher Education Students’ Reflective Journal Writing and Lifelong Learning Skills: Insights From an Exploratory Sequential Study
+## 1. [ ] A Survey on Large Language Models: Applications, Challenges, Limitations, and Practical Usage
 
-- **發表來源 (Source)**：`Frontiers in Psychology`
-- **作者與年份**：Alt (2022) | **被引用數**：104 次
+- **發表來源 (Source)**：`未列明期刊/研討會`
+- **作者與年份**：Hadi (2023) | **被引用數**：376 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.3389/fpsyg.2021.707168
+- **DOI 直連**：https://doi.org/10.36227/techrxiv.23589741.v1
 - **摘要 (Abstract)**：
-  > Reflective journal (RJ) writing has been recognized as an effective pedagogical tool for nurturing students' lifelong learning skills. With the paucity of empirical work on the dimensionality of reflective writing, this research sought to qualitatively analyze students' RJ writing and design a generic reflection scheme for identifying dimensions of reflective thinking. Drawing on the theoretical scheme, another aim was to design and validate a questionnaire to measure students' perceptions of their reflective writing experiences. The last aim was to quantitatively measure the link between perceived reflective writing and students' tendency to use RJs in their future careers and personal lives. This exploratory sequential research included the following steps: First, experts' review and analysis of 1312 RJ entries were attained. This step led to the design of a theoretical scheme of reflective writing and a 31-item questionnaire, used to gather data from 171 students (second-year pre-service teachers and third-year health managers). Partial Least Squares analysis corroborated the structure suggested by the theoretical scheme: two timelines-reflections regarding the current course assignments and those related to the student's future development. Students' tendency to use reflective skills in their future professional lives was highly connected to their long-term reflections, including learning experiences linked to academic, professional, personal, and multicultural development. The current study's suggested validated generic scheme can be adapted and integrated into different curricula, thereby possibly increasing the potential of infusing RJ instructional strategies into higher education curricula, improving the quality of reflection in student journals, and promoting lifelong learning skills.
+  > Within the vast expanse of computerized language processing, a revolutionary entity known as Large Language Models (LLMs) has emerged, wielding immense power in its capacity to comprehend intricate linguistic patterns and conjure coherent and contextually fitting responses. Large language models (LLMs) are a type of artificial intelligence (AI) that have emerged as powerful tools for a wide range of tasks, including natural language processing (NLP), machine translation, and question-answering. This survey paper provides a comprehensive overview of LLMs, including their history, architecture, training methods, applications, and challenges. The paper begins by discussing the fundamental concepts of generative AI and the architecture of generative pre- trained transformers (GPT). It then provides an overview of the history of LLMs, their evolution over time, and the different training methods that have been used to train them. The paper then discusses the wide range of applications of LLMs, including medical, education, finance, and engineering. It also discusses how LLMs are shaping the future of AI and how they can be used to solve real-world problems. The paper then discusses the challenges associated with deploying LLMs in real-world scenarios, including ethical considerations, model biases, interpretability, and computational resource requirements. It also highlights techniques for enhancing the robustness and controllability of LLMs, and addressing bias, fairness, and generation quality issues. Finally, the paper concludes by highlighting the future of LLM research and the challenges that need to be addressed in order to make LLMs more reliable and useful. This survey paper is intended to provide researchers, practitioners, and enthusiasts with a comprehensive understanding of LLMs, their evolution, applications, and challenges. By consolidating the state-of-the-art knowledge in the field, this survey serves as a valuable resource for further advancements in the development and utilization of LLMs for a wide range of real-world applications. The GitHub repo for this project is available at https://github.com/anas-zafar/LLM-Survey
 
 ---
 
-## 2. [ ] Impact of combining human and analytics feedback on students’ engagement with, and performance in, reflective writing tasks
+## 2. [ ] The Utility of ChatGPT as an Example of Large Language Models in Healthcare Education, Research and Practice: Systematic Review on the Future Perspectives and Potential Limitations
 
-- **發表來源 (Source)**：`International Journal of Educational Technology in Higher Education`
-- **作者與年份**：Suraworachet (2023) | **被引用數**：63 次
+- **發表來源 (Source)**：`medRxiv`
+- **作者與年份**：Sallam (2023) | **被引用數**：255 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1186/s41239-022-00368-0
+- **DOI 直連**：https://doi.org/10.1101/2023.02.19.23286155
 - **摘要 (Abstract)**：
-  > Abstract Reflective writing is part of many higher education courses across the globe. It is often considered a challenging task for students as it requires self-regulated learning skills to appropriately plan, timely engage and deeply reflect on learning experiences. Despite an advance in writing analytics and the pervasiveness of human feedback aimed to support student reflections, little is known about how to integrate feedback from humans and analytics to improve students’ learning engagement and performance in reflective writing tasks. This study proposes a personalised behavioural feedback intervention based on students’ writing engagement analytics utilising time-series analysis of digital traces from a ubiquitous online word processing platform. In a semester-long experimental study involving 81 postgraduate students, its impact on learning engagement and performance was studied. The results showed that the intervention cohort engaged statistically significantly more in their reflective writing task after receiving the combined feedback compared to the control cohort which only received human feedback on their reflective writing content. Further analyses revealed that the intervention cohort reflected more regularly at the weekly level, the regularity of weekly reflection led to better performance grades, and the impact on students with low self-regulated learning skills was higher. This study emphasizes the powerful benefits of implementing combined feedback approaches in which the strengths of analytics and human feedback are synthesized to improve student engagement and performance. Further research should explore the long-term sustainability of the observed effects and their validity in other contexts.
+  > Abstract An artificial intelligence (AI)-based conversational large language model (LLM) was launched in November 2022 namely, “ChatGPT”. Despite the wide array of potential applications of LLMs in healthcare education, research and practice, several valid concerns were raised. The current systematic review aimed to investigate the possible utility of ChatGPT and to highlight its limitations in healthcare education, research and practice. Using the PRIMSA guidelines, a systematic search was conducted to retrieve English records in PubMed/MEDLINE and Google Scholar under the term “ChatGPT”. Eligibility criteria included the published research or preprints of any type that discussed ChatGPT in the context of healthcare education, research and practice. A total of 280 records were identified, and following full screening, a total of 60 records were eligible for inclusion. Benefits/applications of ChatGPT were cited in 51/60 (85.0%) records with the most common being the utility in scientific writing followed by benefits in healthcare research (efficient analysis of massive datasets, code generation and rapid concise literature reviews besides utility in drug discovery and development). Benefits in healthcare practice included cost saving, documentation, personalized medicine and improved health literacy. Concerns/possible risks of ChatGPT use were expressed in 58/60 (96.7%) records with the most common being the ethical issues including the risk of bias, plagiarism, copyright issues, transparency issues, legal issues, lack of originality, incorrect responses, limited knowledge, and inaccurate citations. Despite the promising applications of ChatGPT which can result in paradigm shifts in healthcare education, research and practice, the embrace of this application should be done with extreme caution. Specific applications of ChatGPT in health education include the promising utility in personalized learning tools and shift towards more focus on critical thinking and problem-based learning. In healthcare practice, ChatGPT can be valuable for streamlining the workflow and refining personalized medicine. Saving time for the focus on experimental design and enhancing research equity and versatility are the benefits in scientific research. Regarding authorship in scientific articles, as it currently stands, ChatGPT does not qualify to be listed as an author unless the ICMJE/COPE guidelines are revised and amended. An initiative involving all stakeholders involved in healthcare education, research and practice is urgently needed to set a code of ethics and conduct on the responsible practices involving ChatGPT among other LLMs.
 
 ---
 
-## 3. [ ] Reflective Writing Supports Metacognition and Self-regulation in Graduate Computational Science and Engineering
+## 3. [ ] Evaluating Large Language Models in Generating Synthetic HCI Research Data: a Case Study
 
-- **發表來源 (Source)**：`Computers and Education Open`
-- **作者與年份**：Zarestky (2022) | **被引用數**：57 次
+- **發表來源 (Source)**：`未列明期刊/研討會`
+- **作者與年份**：Hämäläinen (2023) | **被引用數**：248 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1016/j.caeo.2022.100085
+- **DOI 直連**：https://doi.org/10.1145/3544548.3580688
 - **摘要 (Abstract)**：
-  > Computational Science and Engineering (CS&E) is a relatively new discipline for which no consensus exists on how classes should best be taught. Many CS&E courses are compressed add-ons to existing programs and, consequently, must cover a breadth of topics encompassing modules from mathematics, statistics, computer science, and application disciplines. Additionally, these courses would benefit from embedded 21st century skills, including problem-solving, critical thinking, and lifelong learning behaviors, but such skills are often neglected in course design even though the education and workforce literature are clear about their importance for future careers. The breadth and complexity in course design necessary to incorporate all of these components create a challenge for instructors and students. In this interpretive study, we investigate student experiences and perceived outcomes in a technology-mediated graduate-level CS&E course designed to address the difficulties associated with this wide range of disciplinary topics and professional skills. Our course design is based on reflective practice and principles of metacognition, and applies elements such as a flipped classroom, student journals, and reflective writing exercises; these design goals directly support students’ metacognition and foster self-regulated learning behaviors that, in turn, develop critical thinking and problem-solving abilities. We evaluate this design using student reflective writing and surveys. Results indicate reflective writing activities in course design helped develop students’ metacognitive awareness, self-regulated learning behaviors, problem-solving, and critical thinking skills. This course design can serve as a template for others teaching technology-mediated courses in CS&E and related areas, and aiming to develop students’ 21st century professional skills.
+  > Collecting data is one of the bottlenecks of Human-Computer Interaction (HCI) research. Motivated by this, we explore the potential of large language models (LLMs) in generating synthetic user research data. We use OpenAI’s GPT-3 model to generate open-ended questionnaire responses about experiencing video games as art, a topic not tractable with traditional computational user models. We test whether synthetic responses can be distinguished from real responses, analyze errors of synthetic data, and investigate content similarities between synthetic and real data. We conclude that GPT-3 can, in this context, yield believable accounts of HCI experiences. Given the low cost and high speed of LLM data generation, synthetic data should be useful in ideating and piloting new experiments, although any findings must obviously always be validated with real data. The results also raise concerns: if employed by malicious users of crowdsourcing services, LLMs may make crowdsourcing of self-report data fundamentally unreliable.
 
 ---
 
-## 4. [ ] Student engagement with peer feedback in L2 writing: Insights from reflective journaling and revising practices
+## 4. [ ] Human-centred learning analytics and AI in education: A systematic literature review
 
-- **發表來源 (Source)**：`Assessing Writing`
-- **作者與年份**：Zhang (2023) | **被引用數**：53 次
+- **發表來源 (Source)**：`Computers and Education Artificial Intelligence`
+- **作者與年份**：Alfredo (2024) | **被引用數**：236 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[封閉訂閱] 非直接 OA（需校園圖書館授權）
-- **DOI 直連**：https://doi.org/10.1016/j.asw.2023.100784
+- **全文狀態**：[開放取用] Open Access 直連
+- **DOI 直連**：https://doi.org/10.1016/j.caeai.2024.100215
+- **摘要 (Abstract)**：
+  > The rapid expansion of Learning Analytics (LA) and Artificial Intelligence in Education (AIED) offers new scalable, data-intensive systems but raises concerns about data privacy and agency. Excluding stakeholders—like students and teachers—from the design process can potentially lead to mistrust and inadequately aligned tools. Despite a shift towards human-centred design in recent LA and AIED research, there remain gaps in our understanding of the importance of human control, safety, reliability, and trustworthiness in the design and implementation of these systems. We conducted a systematic literature review to explore these concerns and gaps. We analysed 108 papers to provide insights about i) the current state of human-centred LA/AIED research; ii) the extent to which educational stakeholders have contributed to the design process of human-centred LA/AIED systems; iii) the current balance between human control and computer automation of such systems; and iv) the extent to which safety, reliability and trustworthiness have been considered in the literature. Results indicate some consideration of human control in LA/AIED system design, but limited end-user involvement in actual design. Based on these findings, we recommend: 1) carefully balancing stakeholders' involvement in designing and deploying LA/AIED systems throughout all design phases 2) actively involving target end-users, especially students, to delineate the balance between human control and automation, and 3) exploring safety, reliability, and trustworthiness as principles in future human-centred LA/AIED systems.
+
+---
+
+## 5. [ ] The emergence of large language models as tools in literature reviews: a large language model-assisted systematic review
+
+- **發表來源 (Source)**：`Journal of the American Medical Informatics Association`
+- **作者與年份**：Scherbakov (2025) | **被引用數**：134 次
+- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **全文狀態**：[開放取用] Open Access 直連
+- **DOI 直連**：https://doi.org/10.1093/jamia/ocaf063
+- **摘要 (Abstract)**：
+  > OBJECTIVES: This study aims to summarize the usage of large language models (LLMs) in the process of creating a scientific review by looking at the methodological papers that describe the use of LLMs in review automation and the review papers that mention they were made with the support of LLMs. MATERIALS AND METHODS: The search was conducted in June 2024 in PubMed, Scopus, Dimensions, and Google Scholar by human reviewers. Screening and extraction process took place in Covidence with the help of LLM add-on based on the OpenAI GPT-4o model. ChatGPT and Scite.ai were used in cleaning the data, generating the code for figures, and drafting the manuscript. RESULTS: Of the 3788 articles retrieved, 172 studies were deemed eligible for the final review. ChatGPT and GPT-based LLM emerged as the most dominant architecture for review automation (n = 126, 73.2%). A significant number of review automation projects were found, but only a limited number of papers (n = 26, 15.1%) were actual reviews that acknowledged LLM usage. Most citations focused on the automation of a particular stage of review, such as Searching for publications (n = 60, 34.9%) and Data extraction (n = 54, 31.4%). When comparing the pooled performance of GPT-based and BERT-based models, the former was better in data extraction with a mean precision of 83.0% (SD = 10.4) and a recall of 86.0% (SD = 9.8). DISCUSSION AND CONCLUSION: Our LLM-assisted systematic review revealed a significant number of research projects related to review automation using LLMs. Despite limitations, such as lower accuracy of extraction for numeric data, we anticipate that LLMs will soon change the way scientific reviews are conducted.
+
+---
+
+## 6. [ ] Conversational and generative artificial intelligence and human–chatbot interaction in education and research
+
+- **發表來源 (Source)**：`International Transactions in Operational Research`
+- **作者與年份**：Akpan (2024) | **被引用數**：134 次
+- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **全文狀態**：[開放取用] Open Access 直連
+- **DOI 直連**：https://doi.org/10.1111/itor.13522
+- **摘要 (Abstract)**：
+  > Abstract Artificial intelligence (AI) as a disruptive technology is not new. However, its recent evolution, engineered by technological transformation, big data analytics, and quantum computing, produces conversational and generative AI (CGAI/GenAI) and human‐like chatbots that disrupt conventional operations and methods in different fields. This study investigates the scientific landscape of CGAI and human–chatbot interaction/collaboration and evaluates use cases, benefits, challenges, and policy implications for multidisciplinary education and allied industry operations. The publications trend showed that just 4% ( n = 75) occurred during 2006–2018, while 2019–2023 experienced astronomical growth ( n = 1763 or 96%). The prominent use cases of CGAI (e.g., ChatGPT) for teaching, learning, and research activities occurred in computer science (multidisciplinary and AI; 32%), medical/healthcare (17%), engineering (7%), and business fields (6%). The intellectual structure shows strong collaboration among eminent multidisciplinary sources in business, information systems, and other areas. The thematic structure highlights prominent CGAI use cases, including improved user experience in human–computer interaction, computer programs/code generation, and systems creation. Widespread CGAI usefulness for teachers, researchers, and learners includes syllabi/course content generation, testing aids, and academic writing. The concerns about abuse and misuse (plagiarism, academic integrity, privacy violations) and issues about misinformation, danger of self‐diagnoses, and patient privacy in medical/healthcare applications are prominent. Formulating strategies and policies to address potential CGAI challenges in teaching/learning and practice are priorities. Developing discipline‐based automatic detection of GenAI contents to check abuse is proposed. In operational/operations research areas, proper CGAI/GenAI integration with modeling and decision support systems requires further studies.
+
+---
+
+## 7. [ ] Is ChatGPT Leading Generative AI? What is Beyond Expectations?
+
+- **發表來源 (Source)**：`SSRN Electronic Journal`
+- **作者與年份**：Aydın (2023) | **被引用數**：127 次
+- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **全文狀態**：[開放取用] Open Access 直連
+- **DOI 直連**：https://doi.org/10.2139/ssrn.4341500
 - **摘要 (Abstract)**：
   > （未提供摘要，請參閱原文 DOI 連結）
 
 ---
 
-## 5. [ ] Exploring first-year university students’ learning journals: Conceptions of second language self-concept and self-efficacy for academic writing
+## 8. [ ] Distributed agency in second language learning and teaching through generative AI
 
-- **發表來源 (Source)**：`System`
-- **作者與年份**：Mendoza (2022) | **被引用數**：46 次
+- **發表來源 (Source)**：`Language learning & technology`
+- **作者與年份**：Godwin‐Jones (2024) | **被引用數**：121 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1016/j.system.2022.102759
+- **DOI 直連**：https://doi.org/10.64152/10125/73570
 - **摘要 (Abstract)**：
-  > This qualitative study analyzes first-year university students’ conceptions of their second language (L2) self-concept and self-efficacy for academic writing in English. The data consist of learning journals (N = 74), collected at a Finnish university in an English as a medium of instruction (EMI) context. L2 self-concept descriptions included positive, mixed, and negative ends of the continuum as well as stories of change. These descriptions encompassed various contextual mentions including grades, the current EMI context, and social comparison. The self-efficacy beliefs for academic writing reflected a stage of change among the students. The students reporting more positive, emerging self-efficacy described sensations of familiarity with academic writing. In turn, the students reporting low self-efficacy emphasized that academic writing was new and that they needed more guidance and feedback. An analysis of how the L2 self-concept conceptions and self-efficacy beliefs for academic writing co-occurred on an individual level revealed further variation among this group. Nevertheless, the negative L2 self-concept conceptions seemed to co-occur more with low self-efficacy for academic writing. Furthermore, the findings suggest that positive L2 self-concept conceptions may be of help when building self-efficacy for academic writing in English. The implications are discussed on theoretical and pedagogical levels.
+  > Generative AI offers significant opportunities for language learning. Tools like ChatGPT provide second language practice through chats in written or voice formats, with the learner specifying through prompts conversational parameters. AI can be instructed to give corrective feedback and create practice exercises. Using AI, instructors can build learning and assessment materials in a variety of media. Generative AI provides affordances for both autonomous and instructed learning. In addition, AI is poised to enhance dramatically the usefulness of immersive technologies. For both learners and teachers, it is important to understand the limitations of AI systems that arise from their statistical model of human language, which constrains their capacity for dealing with sociocultural aspects of language use. Additionally, there are ethical concerns over how AI systems are created and deployed, as well as practical constraints in their use, especially for less privileged populations. Nevertheless, the power and versatility of AI tools are likely to turn them into constant companions in many people’s lives, creating a close connection that goes beyond simple tool use. Ecological theories such as sociomaterialism are helpful in examining the shared agency that develops through close user-AI interactions, as are the perspectives on human-tool relationships from Indigenous cultures.
 
 ---
 
-## 6. [ ] Integrating Kolb’s experiential learning theory into nursing education: a four-stage intervention with case analysis, mind maps, reflective journals, and peer simulations for advanced health assessment
+## 9. [ ] Unveiling Students’ Experiences and Perceptions of Artificial Intelligence Usage in Higher Education
 
-- **發表來源 (Source)**：`Frontiers in Medicine`
-- **作者與年份**：Jing (2025) | **被引用數**：43 次
+- **發表來源 (Source)**：`Journal of University Teaching and Learning Practice`
+- **作者與年份**：Zhou (2024) | **被引用數**：115 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.3389/fmed.2025.1616392
+- **DOI 直連**：https://doi.org/10.53761/xzjprb23
 - **摘要 (Abstract)**：
-  > Purpose This study evaluates the effectiveness of integrating case-based mind maps and reflective journals within Kolb’s experiential learning framework in advanced nursing education. Methods An ex post facto design compared 2023 (control group, n = 46) and 2024 (experimental group, n = 57) cohorts of nursing master’s students. The experimental group received a Kolb-based intervention comprising: case analysis (concrete experience), reflective journals (reflective observation), mind maps (abstract conceptualization), and peer-led simulations (active experimentation). Outcomes were assessed using the Self-Directed Learning Instrument for Nursing Students (SDLINS), Critical Thinking Disposition Inventory (CTDI-CV), and a teaching satisfaction questionnaire. Results The experimental group demonstrated significantly higher final assessment scores (96.54 ± 1.43 vs. 93.07 ± 1.62, p < 0.001), superior self-directed learning abilities (69.09 ± 7.56 vs. 55.63 ± 7.68, p < 0.001), and enhanced critical thinking skills (288.05 ± 12.41 vs. 260.13 ± 12.02, p < 0.001). All subdomains of these measures showed significant improvements (p < 0.05). Teaching satisfaction was markedly higher in the experimental group across all dimensions (p < 0.001), with particular strengths noted in teaching attitude (18.09 ± 2.68 vs. 11.35 ± 2.09) and classroom teaching (23.02 ± 3.59 vs. 17.83 ± 2.70). Conclusion The systematic implementation of Kolb’s experiential learning cycle through case-based mind mapping and reflective journaling can facilitate the development of master’s nursing students’ competency in clinical advanced health assessment. This pedagogical approach effectively connects theoretical knowledge and clinical practice while fostering students’ critical thinking and self-directed learning skills.
+  > This study explores the utilization and perception of Artificial Intelligence (AI) tools among students in higher education. With the growing accessibility of AI technologies, their integration into educational settings presents a new frontier for enhancing learning experiences. This research adopts a mixed-methods approach, including surveys and interviews, to delve into how students employ AI tools and their perceived benefits and drawbacks of AI usage in the context of entrepreneurship education in a business school. The findings reveal a diverse range of AI applications, highlighting benefits such as increased productivity, personalized learning, and enhanced linguistic capability. However, concerns regarding academic integrity, over-reliance on AI, and the need for clear usage guidelines are also identified. This study contributes to the understanding of AI's role in higher education and provides much-needed empirical evidence of AI usage from students’ perspectives. Our findings underscore the importance of balanced, informed, and ethical use of AI tools in higher education.
 
 ---
 
-## 7. [ ] Development and Implementation of a Reflective Writing Assignment for Undergraduate Students in a Large Public Health Biology Course
+## 10. [ ] Self‐regulation and shared regulation in collaborative learning in adaptive digital learning environments: A systematic review of empirical studies
 
-- **發表來源 (Source)**：`Pedagogy in Health Promotion`
-- **作者與年份**：Ezezika (2022) | **被引用數**：30 次
+- **發表來源 (Source)**：`British Journal of Educational Technology`
+- **作者與年份**：Sharma (2024) | **被引用數**：104 次
 - **審查狀態**：`[ ]` 保留待定 (Pending)
 - **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1177/23733799211069993
+- **DOI 直連**：https://doi.org/10.1111/bjet.13459
 - **摘要 (Abstract)**：
-  > Reflective writing may be undervalued as purely expressive rather than a critical or an academic tool in undergraduate public health biology courses. When grounded in course concepts and academic learning, a reflective essay can be a learning tool for students that helps them use discipline knowledge and apply it to real-world issues. Studies on teaching reflection have identified its value for training students in critical thinking and improving self-regulated learning. Considering Gibbs’ Reflective Cycle framework, in this article, we detail the design, implementation, and evaluation of a reflective writing assignment integrated into a lower-year undergraduate public health biology course. Through the design and implementation of the reflective writing assignment, four key lessons are drawn. First, reflective writing assignments facilitate learning and course enjoyment. Second, writing workshops improve the quality of reflective writing assignments. Third, a detailed grading rubric clarifies expectations for students and creates consistency in grading. Fourth, reflective writing assignments can help teachers effectively evaluate how students apply the knowledge gained from the course to promote personal and community health. By implementing the reflective assignment, we have created a narrative on how reflective writing could maximize learning in public health pedagogy and provided recommendations and lessons for course designers and instructors to consider in light of Gibbs’ Reflective Cycle framework.
-
----
-
-## 8. [ ] Fostering reflective practice in Post Graduate Certificate in Education students through the use of reflective journals. Developing a typology for reflection
-
-- **發表來源 (Source)**：`Reflective Practice`
-- **作者與年份**：Gadsby (2022) | **被引用數**：23 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.1080/14623943.2022.2028612
-- **摘要 (Abstract)**：
-  > This research argues a need for a shared understanding of reflective practice across all the stakeholders involved in initial teacher education and develops a typology for assessing reflective writing. During the course of the research, the experiences of eighteen Postgraduate Certificate in Education (PGCE) secondary students were explored. This was achieved through the use of questionnaires, semi- structured interviews and the analysis of reflective journals. This data collection was supported by post-course interviews of 4 students. A grounded theory informed approach was adopted.The results show that over the course of the year, all of the students improved in their ability to reflect, both in discussion with their mentors and in their written work. The typology that was developed as an outcome of the research is a useful tool to use with Initial Teacher Education (ITE) students when exploring what reflective practice is and how to write reflectively and as such has been used extensively within my own institution to support the development of reflective practice.
-
----
-
-## 9. [ ] On a path to becoming more self-regulated: Reflective journals’ impact on Chinese English as a foreign language students’ self-regulated writing strategy use
-
-- **發表來源 (Source)**：`Frontiers in Psychology`
-- **作者與年份**：Zhang (2022) | **被引用數**：21 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[開放取用] Open Access 直連
-- **DOI 直連**：https://doi.org/10.3389/fpsyg.2022.1042031
-- **摘要 (Abstract)**：
-  > A number of studies have confirmed the positive effect of writing reflective journals on L2 learning. However, the relationship between writing reflective journals and the use of self-regulated writing strategies remains unclear. To redress this knowledge gap, we assigned 38 Chinese English as a foreign language (EFL) students three journal-writing tasks in which they reflected on their writing processes and explored (1) the types of self-regulated writing strategies and changes to those strategies that the students’ reflective journals documented; (2) how students with varied writing-proficiency levels differed in their use of self-regulated writing strategies; and (3) the effects of reflective-journal writing on students’ self-perceived use of self-regulated writing strategies in particular, and on their L2 writing in general. Among the 19 kinds of strategies identified in 112 reflective-journal entries, only five (i.e., handling feedback , resource management , text processing , emotion regulation , and idea planning ) were demonstrated relatively frequently. The use of seven strategies (i.e., self-monitoring and evaluation , idea planning, perspective change , emotional control , effort regulation , peer learning , and resource management ) exhibited significant increases over time, especially during the second-half of the focal semester. In addition, our journal data highlighted individual variation in proficiency levels: with high-proficiency students significantly more likely than others to apply idea planning, feedback handling , and resource management and low-proficiency ones significantly more likely than others to engage in goal-setting . The qualitative results suggest that the practice of journaling raised students’ awareness and may have contributed to an increase in their use of self-regulated writing strategies. In particular, the findings reveal how students internalized and reconstructed the various SRL processes taking place via writing reflective journals. For L2 educators using or considering using reflective journals, these findings contain fresh insights that could help them not only to increase their students’ SRL levels, but also to provide more individualized SRL guidance.
-
----
-
-## 10. [ ] Exploring the effects of scaffolded reflective learning on student teachers' design performance and reflective thinking
-
-- **發表來源 (Source)**：`Thinking Skills and Creativity`
-- **作者與年份**：Liu (2024) | **被引用數**：16 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
-- **全文狀態**：[封閉訂閱] 非直接 OA（需校園圖書館授權）
-- **DOI 直連**：https://doi.org/10.1016/j.tsc.2024.101709
-- **摘要 (Abstract)**：
-  > （未提供摘要，請參閱原文 DOI 連結）
+  > Abstract Adaptive learning technologies are closely related to learners' self‐regulatory processes in individual and collaborative learning. This study presents the outcomes of a systematic literature review of empirical evidence on adaptive learning environments to foster self‐regulation and shared regulation of learning in collaborative settings. We provide an overview of what and how adaptive technologies have been used to understand and promote self‐regulated learning in collaborative contexts. A search resulted in 38 papers being analysed. Specifically, we identified the seven main objectives (feedback and scaffolding, self‐regulatory skills and strategies, learning trajectories, collaborative learning processes, adaptation and regulation, self‐assessment, and help‐seeking behaviour) that the adaptive technology research has been focusing on. We also summarize the implications derived from the reviewed papers and frame them within seven thematic areas. Finally, this review stresses that future research should consider developing a converging theoretical framework that would enable concrete monitoring and support for self‐regulation and socially shared regulation of learning. Our findings set a baseline to support the adoption and proliferation of adaptive learning technology within self‐regulated learning research and development. Practitioner notes What is already known about this topic By providing personalized and learner‐centric adaptive learning environments (ADLEs), adaptive learning technology can support and foster self‐regulated learning (SRL) practices. It is possible to create a more student‐centred and effective learning environment by combining adaptive learning and collaborative learning. Socially shared regulatory activities can involve planning, monitoring, controlling and reflecting on a group's learning processes. What this paper adds Provides a systematic literature review of empirical evidence on ADLEs, SRL and socially shared regulation of learning (SSRL) in collaborative contexts. Summarizes the insights on (S)SRL through ADLEs in collaborative learning. Identifies challenges and opportunities for ADLEs to support (S)SRL in collaborative learning. Implications for practice and/or policy Learning analytics and educational technology researchers will be able to use the systematic review as a guide for future research. Learning analytics and educational technology practitioners will be able to use the systematic review as a summary of the field's current state.
 
 ---

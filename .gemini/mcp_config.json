@@ -3,7 +3,7 @@
     "literature-workflow": {
       "command": "python",
       "args": [
-        "scripts/literature_workflow_mcp.py"
+        "C:\\Users\\Leo\\Documents\\GitHub\\my_thesis_workspace\\scripts\\literature_workflow_mcp.py"
       ],
       "env": {
         "PYTHONIOENCODING": "utf-8"
