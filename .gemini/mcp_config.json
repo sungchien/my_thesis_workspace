@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "literature-workflow": {
-      "command": "python",
+      "command": "C:\\Python313\\python.exe",
       "args": [
-        "C:\\Users\\Leo\\Documents\\GitHub\\my_thesis_workspace\\scripts\\literature_workflow_mcp.py"
+        "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\scripts\\literature_workflow_mcp.py"
       ],
       "env": {
         "PYTHONIOENCODING": "utf-8"

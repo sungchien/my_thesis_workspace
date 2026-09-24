@@ -503,7 +503,7 @@ def sync_tracking_from_candidate(seq_id: str, candidate_file: Path):
     save_and_render_tracking(tracking_data)
 
 
-def select_candidate_file(file_arg: Optional[str] = None) -> Optional[Path]:
+def select_candidate_file(file_arg: Optional[str] = None, interactive: bool = True) -> Optional[Path]:
     """輔助函式：讓使用者選擇或解析欲操作的 candidate_papers 檔案"""
     files = get_all_candidate_files()
     if not files:
@@ -525,8 +525,8 @@ def select_candidate_file(file_arg: Optional[str] = None) -> Optional[Path]:
                 if m_f and int(m_f.group(1)) == num:
                     return f
 
-    if len(files) == 1:
-        return files[0]
+    if len(files) == 1 or not interactive or not sys.stdin.isatty():
+        return files[-1]
 
     print("\n" + "="*70)
     print("發現多個候選文獻評估清單，請選擇欲操作的檔案：")
@@ -1015,7 +1015,7 @@ def get_candidate_papers_summary(file_arg: Optional[str] = None) -> Dict[str, An
     """
     程式化讀取候選論文清單與詳細欄位（供 MCP 伺服器與 Agent 於對話中調用）
     """
-    target_file = select_candidate_file(file_arg)
+    target_file = select_candidate_file(file_arg, interactive=False)
     if not target_file or not target_file.exists():
         return {"error": f"找不到候選論文檔案：{file_arg or '最新清單'}"}
 
@@ -1077,7 +1077,7 @@ def apply_review_decisions(file_arg: Optional[str] = None, decisions: Optional[D
     if not decisions:
         return {"error": "未提供任何審查決策 (decisions 為空)"}
 
-    target_file = select_candidate_file(file_arg)
+    target_file = select_candidate_file(file_arg, interactive=False)
     if not target_file or not target_file.exists():
         return {"error": f"找不到候選論文檔案：{file_arg or '最新清單'}"}
 
@@ -1259,7 +1259,7 @@ def download_selected_papers(file_arg: Optional[str] = None):
                         content_type = resp.headers.get("Content-Type", "")
                         content_data = resp.read()
 
-                        if len(content_data) > 1000 and (content_data.startswith(b"%PDF") or "pdf" in content_type.lower() or pdf_url.lower().endswith(".pdf")):
+                        if len(content_data) > 1000 and content_data.startswith(b"%PDF"):
                             with open(target_path, "wb") as pf:
                                 pf.write(content_data)
                             sz = round(len(content_data) / 1024, 1)

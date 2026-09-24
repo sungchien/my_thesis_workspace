@@ -248,9 +248,17 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             q = args.get("query", "")
             sy = args.get("start_year", 2022)
             mc = args.get("max_candidates", 10)
-            eqf = args.get("enable_quality_filter", True)
-            log = capture_output(search_candidate_papers, q, max_candidates=mc, start_year=sy, enable_quality_filter=eqf)
-            summary = get_candidate_papers_summary()
+            target_path_holder = []
+            def run_search():
+                res_path = search_candidate_papers(q, max_candidates=mc, start_year=sy, enable_quality_filter=eqf)
+                target_path_holder.append(res_path)
+            log = capture_output(run_search)
+            seq = None
+            if target_path_holder and target_path_holder[0]:
+                m = re.search(r"candidate_papers_(\d+)\.md$", target_path_holder[0].name)
+                if m:
+                    seq = m.group(1)
+            summary = get_candidate_papers_summary(seq)
             papers_preview = ""
             if "papers" in summary and summary["papers"]:
                 lines = []
