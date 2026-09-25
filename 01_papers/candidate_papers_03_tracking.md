@@ -1,11 +1,11 @@
 # 文獻獲取與訂閱追蹤紀錄報告：candidate_papers_03
 
-> **檢索主題**：`"AI agent" "literature review"` | **最後更新時間**：`2026-09-24 15:42:02`
+> **檢索主題**：`"AI agent" "literature review"` | **最後更新時間**：`2026-09-25 11:53:52`
 >
-> **【獲取總結】**：採納文獻共 **4** 篇，已入庫 **0** 篇（取得率：**0.0%**）
+> **【獲取總結】**：採納文獻共 **4** 篇，已入庫 **2** 篇（取得率：**50.0%**）
 > - 🟢 合法 Open Access 自動下載：**0** 篇
-> - 🔵 封閉訂閱期刊（研究者已自圖書館補全）：**0** 篇
-> - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**4** 篇
+> - 🔵 封閉訂閱期刊（研究者已自圖書館補全）：**2** 篇
+> - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**2** 篇
 
 ---
 
@@ -17,7 +17,10 @@
 
 ## 二、已經提供之訂閱文獻 PDF（研究者自圖書館取得）
 
-*目前尚未有研究者自圖書館補全之訂閱文獻。*
+| 編號 | 論文篇名 | 第一作者與年份 | DOI / 調閱來源 | 提供入庫時間 | 本機 PDF 檔案 |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| 1 | Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy | Dwivedi (2023) | https://doi.org/10.1016/j.ijinfomgt.2023.102642 | 2026-09-25 11:53:52 | `01_papers/raw_pdf/2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf` |
+| 6 | Promises and challenges of generative artificial intelligence for human learning | Yan (2024) | https://doi.org/10.1038/s41562-024-02004-5 | 2026-09-25 11:53:52 | `01_papers/raw_pdf/2024_Yan_Promises_and_challenges_of_generati.pdf` |
 
 ---
 
@@ -27,10 +30,8 @@
 
 | 編號 | 論文篇名 | 作者/年份 | 發表期刊 (Source) | DOI 調閱連結 | 建議存放檔名 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| 1 | Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy | Dwivedi (2023) | `International Journal of Information Management` | [https://doi.org/10.1016/j.ijinfomgt.2023.102642](https://doi.org/10.1016/j.ijinfomgt.2023.102642) | `2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf` |
 | 3 | Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis | Wu (2023) | `British Journal of Educational Technology` | [https://doi.org/10.1111/bjet.13334](https://doi.org/10.1111/bjet.13334) | `2023_Wu_Do_AI_chatbots_improve_students_lea.pdf` |
 | 5 | The promise and challenges of generative AI in education | Giannakos (2024) | `Behaviour and Information Technology` | [https://doi.org/10.1080/0144929x.2024.2394886](https://doi.org/10.1080/0144929x.2024.2394886) | `2024_Giannakos_The_promise_and_challenges_of_gener.pdf` |
-| 6 | Promises and challenges of generative artificial intelligence for human learning | Yan (2024) | `Nature Human Behaviour` | [https://doi.org/10.1038/s41562-024-02004-5](https://doi.org/10.1038/s41562-024-02004-5) | `2024_Yan_Promises_and_challenges_of_generati.pdf` |
 
 ---
 

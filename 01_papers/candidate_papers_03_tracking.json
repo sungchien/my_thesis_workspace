@@ -2,17 +2,16 @@
   "sequence_id": "03",
   "candidate_file": "candidate_papers_03.md",
   "query": "\"AI agent\" \"literature review\"",
-  "last_updated": "2026-09-24 15:42:02",
+  "last_updated": "2026-09-25 11:53:52",
   "summary": {
     "total_candidates": 10,
     "total_included": 4,
     "oa_downloaded": 0,
-    "subscription_provided": 0,
-    "subscription_pending": 4
+    "subscription_provided": 2,
+    "subscription_pending": 2
   },
   "oa_downloaded_papers": [],
-  "subscription_provided_papers": [],
-  "subscription_pending_papers": [
+  "subscription_provided_papers": [
     {
       "index": 1,
       "title": "Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy",
@@ -20,8 +19,25 @@
       "year": 2023,
       "source": "International Journal of Information Management",
       "doi": "https://doi.org/10.1016/j.ijinfomgt.2023.102642",
-      "suggested_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf"
+      "pdf_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
+      "file_size_kb": 7634.0,
+      "provided_time": "2026-09-25 11:53:52"
     },
+    {
+      "index": 6,
+      "title": "Promises and challenges of generative artificial intelligence for human learning",
+      "first_author": "Yan",
+      "year": 2024,
+      "source": "Nature Human Behaviour",
+      "doi": "https://doi.org/10.1038/s41562-024-02004-5",
+      "pdf_filename": "2024_Yan_Promises_and_challenges_of_generati.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Yan_Promises_and_challenges_of_generati.pdf",
+      "file_size_kb": 634.7,
+      "provided_time": "2026-09-25 11:53:52"
+    }
+  ],
+  "subscription_pending_papers": [
     {
       "index": 3,
       "title": "Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis",
@@ -39,15 +55,6 @@
       "source": "Behaviour and Information Technology",
       "doi": "https://doi.org/10.1080/0144929x.2024.2394886",
       "suggested_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.pdf"
-    },
-    {
-      "index": 6,
-      "title": "Promises and challenges of generative artificial intelligence for human learning",
-      "first_author": "Yan",
-      "year": 2024,
-      "source": "Nature Human Behaviour",
-      "doi": "https://doi.org/10.1038/s41562-024-02004-5",
-      "suggested_filename": "2024_Yan_Promises_and_challenges_of_generati.pdf"
     }
   ]
 }

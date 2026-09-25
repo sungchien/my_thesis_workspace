@@ -2,13 +2,13 @@
   "sequence_id": "04",
   "candidate_file": "candidate_papers_04.md",
   "query": "\"automated literature review\"",
-  "last_updated": "2026-09-24 16:12:45",
+  "last_updated": "2026-09-25 11:39:25",
   "summary": {
     "total_candidates": 10,
-    "total_included": 5,
+    "total_included": 3,
     "oa_downloaded": 1,
-    "subscription_provided": 0,
-    "subscription_pending": 4
+    "subscription_provided": 2,
+    "subscription_pending": 0
   },
   "oa_downloaded_papers": [
     {
@@ -24,8 +24,7 @@
       "download_time": "2026-09-24 16:05:14"
     }
   ],
-  "subscription_provided_papers": [],
-  "subscription_pending_papers": [
+  "subscription_provided_papers": [
     {
       "index": 2,
       "title": "AI and its implications for research in higher education: a critical dialogue",
@@ -33,25 +32,10 @@
       "year": 2024,
       "source": "Higher Education Research & Development",
       "doi": "https://doi.org/10.1080/07294360.2023.2280200",
-      "suggested_filename": "2024_Butson_AI_and_its_implications_for_researc.pdf"
-    },
-    {
-      "index": 3,
-      "title": "Ethical Dilemmas in Using AI for Academic Writing and an Example Framework for Peer Review in Nephrology Academia: A Narrative Review",
-      "first_author": "Miao",
-      "year": 2023,
-      "source": "Clinics and Practice",
-      "doi": "https://doi.org/10.3390/clinpract14010008",
-      "suggested_filename": "2023_Miao_Ethical_Dilemmas_in_Using_AI_for_Ac.pdf"
-    },
-    {
-      "index": 8,
-      "title": "Use of AI-Based GPTs in Experimental, Empirical, and Exploratory Research Methods",
-      "first_author": "Aithal",
-      "year": 2023,
-      "source": "International Journal of Case Studies in Business IT and Education",
-      "doi": "https://doi.org/10.47992/ijcsbe.2581.6942.0308",
-      "suggested_filename": "2023_Aithal_Use_of_AI-Based_GPTs_in_Experimenta.pdf"
+      "pdf_filename": "2024_Butson_AI_and_its_implications_for_researc.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Butson_AI_and_its_implications_for_researc.pdf",
+      "file_size_kb": 1682.3,
+      "provided_time": "2026-09-25 11:39:25"
     },
     {
       "index": 5,
@@ -60,7 +44,11 @@
       "year": 2024,
       "source": "Artificial Intelligence Review",
       "doi": "https://doi.org/10.1007/s10462-024-10844-w",
-      "suggested_filename": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.pdf"
+      "pdf_filename": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Ofori-Boateng_Towards_the_automation_of_systemati.pdf",
+      "file_size_kb": 2921.0,
+      "provided_time": "2026-09-25 11:39:25"
     }
-  ]
+  ],
+  "subscription_pending_papers": []
 }

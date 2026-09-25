@@ -8,8 +8,8 @@ search_info:
   end_year: 2026
 review_stats:
   total: 10
-  included: 5
-  excluded: 5
+  included: 3
+  excluded: 7
   pending: 0
 ---
 # 候選文獻評估與品質篩選清單：candidate_papers_04.md
@@ -57,11 +57,11 @@ review_stats:
 
 ---
 
-## 3. [+] Ethical Dilemmas in Using AI for Academic Writing and an Example Framework for Peer Review in Nephrology Academia: A Narrative Review
+## 3. [-] Ethical Dilemmas in Using AI for Academic Writing and an Example Framework for Peer Review in Nephrology Academia: A Narrative Review
 
 - **發表來源 (Source)**：`Clinics and Practice`
 - **作者與年份**：Miao (2023) | **被引用數**：107 次
-- **審查狀態**：`[+]` 採納納入 (Included)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.3390/clinpract14010008
 - **摘要 (Abstract)**：
@@ -117,11 +117,11 @@ review_stats:
 
 ---
 
-## 8. [+] Use of AI-Based GPTs in Experimental, Empirical, and Exploratory Research Methods
+## 8. [-] Use of AI-Based GPTs in Experimental, Empirical, and Exploratory Research Methods
 
 - **發表來源 (Source)**：`International Journal of Case Studies in Business IT and Education`
 - **作者與年份**：Aithal (2023) | **被引用數**：69 次
-- **審查狀態**：`[+]` 採納納入 (Included)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.47992/ijcsbe.2581.6942.0308
 - **摘要 (Abstract)**：

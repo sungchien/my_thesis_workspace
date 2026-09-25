@@ -117,7 +117,7 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 "tools": [
                     {
                         "name": "search_candidate_papers",
-                        "description": "向 OpenAlex 檢索指定主題的學術文獻候選清單，自動依據外部設定檔（journal_filter_config.json）排除 MDPI, Frontiers 等巨型期刊與爭議出版社以把關品質，生成流水號 candidate_papers_XX.md 與專屬獲取追蹤檔案。執行後請向研究者展示論文摘要並由研究者進行人機協同品質審查。",
+                        "description": "向 OpenAlex 檢索指定主題或精確條件的學術文獻候選清單，支援依 DOI、作者、期刊/出處、發表年份以及主題關鍵字複合檢索，自動依據外部設定檔（journal_filter_config.json）排除 MDPI, Frontiers 等巨型期刊與爭議出版社以把關品質，生成流水號 candidate_papers_XX.md 與專屬獲取追蹤檔案。執行後請向研究者展示論文摘要並由研究者進行人機協同品質審查。",
                         "inputSchema": {
                             "type": "object",
                             "properties": {
@@ -125,14 +125,35 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                                     "type": "string",
                                     "description": "學術檢索關鍵字或研究主題語句（例如：'AI Agents in Higher Education scaffolding'）"
                                 },
+                                "doi": {
+                                    "type": "string",
+                                    "description": "直接依據 DOI 精確檢索單篇文獻（例如：'10.1080/07294360.2023.2280200' 或 'https://doi.org/...'）"
+                                },
+                                "author": {
+                                    "type": "string",
+                                    "description": "依據作者姓名關鍵字過濾（例如：'Yan'、'Scherbakov'）"
+                                },
+                                "journal": {
+                                    "type": "string",
+                                    "description": "依據期刊或發表出處名稱過濾（例如：'Nature Human Behaviour'、'JAMIA'）"
+                                },
+                                "year": {
+                                    "type": "integer",
+                                    "description": "指定單一發表年份（例如：2024）"
+                                },
                                 "start_year": {
                                     "type": "integer",
                                     "description": "文獻發表起始年份（預設 2022）",
                                     "default": 2022
                                 },
+                                "end_year": {
+                                    "type": "integer",
+                                    "description": "文獻發表結束年份（預設 2026）",
+                                    "default": 2026
+                                },
                                 "max_candidates": {
                                     "type": "integer",
-                                    "description": "候選文獻檢索數量（預設 10 篇）",
+                                    "description": "候選文獻檢索數量（預設 10 篇，DOI 精確模式固定為 1）",
                                     "default": 10
                                 },
                                 "enable_quality_filter": {
@@ -140,8 +161,7 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                                     "description": "是否啟用學術品質防護（依據 scripts/journal_filter_config.json 自動排除巨型期刊與爭議出版社，預設 True）",
                                     "default": True
                                 }
-                            },
-                            "required": ["query"]
+                            }
                         }
                     },
                     {
@@ -245,12 +265,28 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         args = params.get("arguments", {})
 
         if tool_name == "search_candidate_papers":
-            q = args.get("query", "")
+            q = args.get("query")
+            doi = args.get("doi")
+            author = args.get("author")
+            journal = args.get("journal")
+            year = args.get("year")
             sy = args.get("start_year", 2022)
+            ey = args.get("end_year", 2026)
             mc = args.get("max_candidates", 10)
+            eqf = args.get("enable_quality_filter", True)
             target_path_holder = []
             def run_search():
-                res_path = search_candidate_papers(q, max_candidates=mc, start_year=sy, enable_quality_filter=eqf)
+                res_path = search_candidate_papers(
+                    query=q,
+                    doi=doi,
+                    author=author,
+                    journal=journal,
+                    year=year,
+                    max_candidates=mc,
+                    start_year=sy,
+                    end_year=ey,
+                    enable_quality_filter=eqf
+                )
                 target_path_holder.append(res_path)
             log = capture_output(run_search)
             seq = None

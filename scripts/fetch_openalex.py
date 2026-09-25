@@ -155,6 +155,23 @@ def check_paper_quality(item: dict, config: Dict[str, Any]) -> Tuple[bool, str]:
         if k_clean and k_clean in source_lower:
             return True, f"可疑水刊命名模式 [{source_name}]"
 
+    # 5. 檢查 DOI 前綴與網域特徵（防止 OpenAlex 歷史資料錯漏 host_organization，如 MDPI 的 10.3390）
+    doi_val = (item.get("doi") or "").lower()
+    landing_url = (primary_loc.get("landing_page_url") or "").lower()
+    pdf_url = (primary_loc.get("pdf_url") or "").lower()
+
+    if "10.3390/" in doi_val or "mdpi.com" in landing_url or "mdpi.com" in pdf_url:
+        return True, "爭議/巨型出版商 [MDPI (DOI: 10.3390)]"
+
+    if "10.3389/" in doi_val or "frontiersin.org" in landing_url or "frontiersin.org" in pdf_url:
+        return True, "爭議/巨型出版商 [Frontiers (DOI: 10.3389)]"
+
+    if "10.1155/" in doi_val or "hindawi.com" in landing_url or "hindawi.com" in pdf_url:
+        return True, "爭議/巨型出版商 [Hindawi (DOI: 10.1155)]"
+
+    if "10.7759/cureus" in doi_val or "cureus.com" in landing_url or "cureus.com" in pdf_url:
+        return True, "巨型期刊 [Cureus]"
+
     return False, ""
 
 
@@ -556,7 +573,11 @@ def select_candidate_file(file_arg: Optional[str] = None, interactive: bool = Tr
 
 
 def search_candidate_papers(
-    query: str,
+    query: Optional[str] = None,
+    doi: Optional[str] = None,
+    author: Optional[str] = None,
+    journal: Optional[str] = None,
+    year: Optional[int] = None,
     max_candidates: int = 10,
     start_year: int = 2022,
     end_year: int = 2026,
@@ -566,6 +587,7 @@ def search_candidate_papers(
     """
     功能 1 (search)：向 OpenAlex API 檢索候選文獻，生成帶流水號之 candidate_papers_XX.md 與追蹤檔
     支援外部設定檔（journal_filter_config.json）排除巨型期刊與爭議性/掠奪性出版商
+    支援 DOI 精準定位、作者 (author)、期刊/出處 (journal)、特定年份 (year) 與主題關鍵字 (query) 複合檢索
     """
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -581,31 +603,82 @@ def search_candidate_papers(
     filter_config = load_journal_filter_config()
     is_filter_active = enable_quality_filter and filter_config.get("enabled", True)
 
-    print(f"\n[查詢] 正在向 OpenAlex 檢索候選學術文獻：『{query}』...")
-    print(f"[條件] 年份區間：{start_year} - {end_year} 年 | 目標評估篇數：{max_candidates} 篇")
-    if is_filter_active:
-        cfg_name = get_journal_filter_config_path().name
-        print(f"[品質] 🛡️ 已啟用品質防護（依據 `{cfg_name}` 排除巨型期刊與爭議出版商，並剔除撤稿）")
-    else:
-        print(f"[品質] ⚠️ 未啟用品質防護（將無條件依被引數排序）")
-    print(f"[目標] 輸出流水號檔案：{target_path.name}")
+    clean_doi = None
+    if doi:
+        clean_doi = re.sub(r'^(https?://(dx\.)?doi\.org/|doi:)', '', doi.strip())
 
-    # 若啟用品質防護，擴大初選檢索量以便剔除後仍能保留足夠的高引用優質候選名單
-    if is_filter_active:
+    # 建構檢索條件描述字串
+    cond_labels = []
+    if clean_doi:
+        cond_labels.append(f"DOI: {clean_doi}")
+    if query:
+        cond_labels.append(f"主題:『{query}』")
+    if author:
+        cond_labels.append(f"作者:『{author}』")
+    if journal:
+        cond_labels.append(f"期刊:『{journal}』")
+    if year:
+        cond_labels.append(f"年份: {year}")
+    elif not clean_doi:
+        cond_labels.append(f"年份區間: {start_year}-{end_year}")
+
+    search_desc = " | ".join(cond_labels) if cond_labels else "全庫文獻檢索"
+    print(f"\n[查詢] 正在向 OpenAlex 檢索學術文獻：{search_desc}...")
+
+    # 若為 DOI 精準檢索模式
+    if clean_doi:
+        max_candidates = 1
+        initial_fetch_size = 1
+        api_filter = f"doi:{clean_doi}"
+        params = {
+            "filter": api_filter,
+            "per-page": 1
+        }
+        print(f"[模式] 🎯 DOI 精確定位模式：{clean_doi}")
+    else:
+        print(f"[條件] 目標評估篇數：{max_candidates} 篇")
+        if is_filter_active:
+            cfg_name = get_journal_filter_config_path().name
+            print(f"[品質] 🛡️ 已啟用品質防護（依據 `{cfg_name}` 排除巨型期刊與爭議出版商，並剔除撤稿）")
+        else:
+            print(f"[品質] ⚠️ 未啟用品質防護（將無條件依被引數排序）")
+
+        filter_items = []
+        if year:
+            filter_items.append(f"publication_year:{year}")
+        else:
+            filter_items.append(f"publication_year:{start_year}-{end_year}")
+
+        if is_filter_active:
+            filter_items.append("is_retracted:false")
+
+        if author:
+            filter_items.append(f"raw_author_name.search:{author.strip()}")
+
+        api_filter = ",".join(filter_items)
+
+        # 組合搜尋詞彙
+        search_terms = []
+        if query:
+            search_terms.append(query.strip())
+        if journal:
+            search_terms.append(journal.strip())
+
+        combined_search = " ".join(search_terms)
+
         mult = filter_config.get("fetch_multiplier", filter_config.get("pool_multiplier", 3))
         min_fetch = filter_config.get("min_fetch_size", filter_config.get("min_pool_size", 30))
-        initial_fetch_size = max(max_candidates * mult, min_fetch)
-        api_filter = f"publication_year:{start_year}-{end_year},is_retracted:false"
-    else:
-        initial_fetch_size = max_candidates
-        api_filter = f"publication_year:{start_year}-{end_year}"
+        initial_fetch_size = max(max_candidates * mult, min_fetch) if is_filter_active else max_candidates
 
-    params = {
-        "search": query,
-        "filter": api_filter,
-        "sort": "cited_by_count:desc",
-        "per-page": initial_fetch_size
-    }
+        params = {
+            "filter": api_filter,
+            "sort": "cited_by_count:desc",
+            "per-page": initial_fetch_size
+        }
+        if combined_search:
+            params["search"] = combined_search
+
+    print(f"[目標] 輸出流水號檔案：{target_path.name}")
     api_url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     headers = {
         "User-Agent": "ThesisResearcher/2.0 (mailto:leo.thesis.research@gmail.com)"
@@ -668,10 +741,15 @@ def search_candidate_papers(
         "search_info:",
         f"  sequence_id: \"{seq_str}\"",
         f"  search_time: \"{now_str}\"",
-        f"  query: \"{query}\"",
+        f"  search_summary: \"{search_desc}\"",
+        f"  query: \"{query or ''}\"",
+        f"  doi: \"{clean_doi or ''}\"",
+        f"  author: \"{author or ''}\"",
+        f"  journal: \"{journal or ''}\"",
+        f"  year: \"{year or ''}\"",
         f"  max_results: {len(results)}",
-        f"  start_year: {start_year}",
-        f"  end_year: {end_year}",
+        f"  start_year: {year if year else start_year}",
+        f"  end_year: {year if year else end_year}",
         f"  quality_filter: {str(is_filter_active).lower()}",
         f"  excluded_by_filter: {len(skipped_records)}",
         "review_stats:",
@@ -685,7 +763,7 @@ def search_candidate_papers(
 
     header_lines = [
         f"# 候選文獻評估與品質篩選清單：{target_path.name}\n",
-        f"> **檢索主題**：`{query}` | **檢索年份**：{start_year}-{end_year} | **檢索總數**：{len(results)} 篇",
+        f"> **檢索條件**：`{search_desc}` | **檢索總數**：{len(results)} 篇",
         f"> **學術防護**：{'✅ 已依據外部設定排除巨型/爭議期刊（本次過濾 ' + str(len(skipped_records)) + ' 篇）' if is_filter_active else '⚠️ 未啟用品質防護'}",
         ">",
         "> ⚠️ **【系統自動化管理提示（請勿手動編輯）】**：",
@@ -1443,6 +1521,10 @@ def main():
     # 1. search 指令
     p_search = subparsers.add_parser("search", help="檢索文獻並生成流水號 candidate_papers_XX.md 與追蹤檔")
     p_search.add_argument("query", nargs="*", help="檢索關鍵字詞（例：AI Agents in Higher Education）")
+    p_search.add_argument("--doi", help="直接依據 DOI 精準檢索單篇文獻（例：10.1080/07294360.2023.2280200）")
+    p_search.add_argument("--author", help="依據第一/共同作者姓名關鍵字過濾（例：Yan）")
+    p_search.add_argument("--journal", help="依據期刊或發表出處名稱過濾（例：Nature Human Behaviour）")
+    p_search.add_argument("--year", type=int, help="指定單一發表年份（例：2024）")
     p_search.add_argument("-m", "--max", type=int, default=10, help="最大檢索候選筆數（預設：10）")
     p_search.add_argument("-s", "--start-year", type=int, default=2022, help="發表起始年份（預設：2022）")
     p_search.add_argument("-e", "--end-year", type=int, default=2026, help="發表結束年份（預設：2026）")
@@ -1474,8 +1556,20 @@ def main():
         return
 
     if args.command == "search":
-        q = " ".join(args.query) if args.query else "AI Agents in Higher Education scaffolding"
-        search_candidate_papers(q, max_candidates=args.max, start_year=args.start_year, end_year=args.end_year, enable_quality_filter=(not args.no_filter))
+        q = " ".join(args.query) if args.query else None
+        if not q and not args.doi and not args.author and not args.journal and not args.year:
+            q = "AI Agents in Higher Education scaffolding"
+        search_candidate_papers(
+            query=q,
+            doi=args.doi,
+            author=args.author,
+            journal=args.journal,
+            year=args.year,
+            max_candidates=args.max,
+            start_year=args.start_year,
+            end_year=args.end_year,
+            enable_quality_filter=(not args.no_filter)
+        )
 
     elif args.command == "list":
         list_candidate_papers()

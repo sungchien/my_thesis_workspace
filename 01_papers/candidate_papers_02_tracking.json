@@ -2,13 +2,13 @@
   "sequence_id": "02",
   "candidate_file": "candidate_papers_02.md",
   "query": "\"AI agent\" \"academic writing\"",
-  "last_updated": "2026-09-24 09:37:14",
+  "last_updated": "2026-09-25 09:09:27",
   "summary": {
     "total_candidates": 10,
     "total_included": 6,
     "oa_downloaded": 1,
-    "subscription_provided": 0,
-    "subscription_pending": 5
+    "subscription_provided": 5,
+    "subscription_pending": 0
   },
   "oa_downloaded_papers": [
     {
@@ -24,8 +24,7 @@
       "download_time": "2026-09-24 09:37:14"
     }
   ],
-  "subscription_provided_papers": [],
-  "subscription_pending_papers": [
+  "subscription_provided_papers": [
     {
       "index": 3,
       "title": "Evaluating Large Language Models in Generating Synthetic HCI Research Data: a Case Study",
@@ -33,7 +32,10 @@
       "year": 2023,
       "source": "未列明期刊/研討會",
       "doi": "https://doi.org/10.1145/3544548.3580688",
-      "suggested_filename": "2023_Hämäläinen_Evaluating_Large_Language_Models_in.pdf"
+      "pdf_filename": "2023_Hämäläinen_Evaluating_Large_Language_Models_in.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Hämäläinen_Evaluating_Large_Language_Models_in.pdf",
+      "file_size_kb": 4721.7,
+      "provided_time": "2026-09-25 09:09:27"
     },
     {
       "index": 4,
@@ -42,7 +44,10 @@
       "year": 2024,
       "source": "Computers and Education Artificial Intelligence",
       "doi": "https://doi.org/10.1016/j.caeai.2024.100215",
-      "suggested_filename": "2024_Alfredo_Human-centred_learning_analytics_an.pdf"
+      "pdf_filename": "2024_Alfredo_Human-centred_learning_analytics_an.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Alfredo_Human-centred_learning_analytics_an.pdf",
+      "file_size_kb": 1819.2,
+      "provided_time": "2026-09-25 09:09:27"
     },
     {
       "index": 5,
@@ -51,7 +56,10 @@
       "year": 2025,
       "source": "Journal of the American Medical Informatics Association",
       "doi": "https://doi.org/10.1093/jamia/ocaf063",
-      "suggested_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.pdf"
+      "pdf_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
+      "file_size_kb": 1946.3,
+      "provided_time": "2026-09-25 09:09:27"
     },
     {
       "index": 6,
@@ -60,7 +68,10 @@
       "year": 2024,
       "source": "International Transactions in Operational Research",
       "doi": "https://doi.org/10.1111/itor.13522",
-      "suggested_filename": "2024_Akpan_Conversational_and_generative_artif.pdf"
+      "pdf_filename": "2024_Akpan_Conversational_and_generative_artif.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Akpan_Conversational_and_generative_artif.pdf",
+      "file_size_kb": 3265.8,
+      "provided_time": "2026-09-25 09:09:27"
     },
     {
       "index": 10,
@@ -69,7 +80,11 @@
       "year": 2024,
       "source": "British Journal of Educational Technology",
       "doi": "https://doi.org/10.1111/bjet.13459",
-      "suggested_filename": "2024_Sharma_Self‐regulation_and_shared_regulati.pdf"
+      "pdf_filename": "2024_Sharma_Self‐regulation_and_shared_regulati.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Sharma_Self‐regulation_and_shared_regulati.pdf",
+      "file_size_kb": 4671.1,
+      "provided_time": "2026-09-25 09:09:27"
     }
-  ]
+  ],
+  "subscription_pending_papers": []
 }
