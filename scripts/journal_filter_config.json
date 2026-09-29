@@ -14,8 +14,7 @@
     "Science Publishing Group",
     "InTechOpen",
     "Academic Journals",
-    "Baishideng",
-    "PAGEPress"
+    "Baishideng"
   ],
   "excluded_mega_journals": [
     "Sustainability",
@@ -29,9 +28,7 @@
     "PLOS ONE",
     "IEEE Access",
     "Scientific Reports",
-    "Heliyon",
-    "Cureus",
-    "Clinics and Practice"
+    "Heliyon"
   ],
   "excluded_title_keywords": [
     "International Journal of Emerging",

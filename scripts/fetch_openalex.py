@@ -14,12 +14,10 @@ import os
 import re
 import sys
 import json
-import time
 import datetime
 import argparse
 import urllib.request
 import urllib.parse
-import urllib.error
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 
@@ -27,14 +25,6 @@ from typing import List, Dict, Any, Optional, Tuple
 if sys.stdout.encoding != 'utf-8':
     try:
         sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
-
-# 確保執行目錄鎖定於專案根目錄
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if os.getcwd() != str(PROJECT_ROOT):
-    try:
-        os.chdir(PROJECT_ROOT)
     except Exception:
         pass
 
@@ -154,23 +144,6 @@ def check_paper_quality(item: dict, config: Dict[str, Any]) -> Tuple[bool, str]:
         k_clean = kw.strip().lower()
         if k_clean and k_clean in source_lower:
             return True, f"可疑水刊命名模式 [{source_name}]"
-
-    # 5. 檢查 DOI 前綴與網域特徵（防止 OpenAlex 歷史資料錯漏 host_organization，如 MDPI 的 10.3390）
-    doi_val = (item.get("doi") or "").lower()
-    landing_url = (primary_loc.get("landing_page_url") or "").lower()
-    pdf_url = (primary_loc.get("pdf_url") or "").lower()
-
-    if "10.3390/" in doi_val or "mdpi.com" in landing_url or "mdpi.com" in pdf_url:
-        return True, "爭議/巨型出版商 [MDPI (DOI: 10.3390)]"
-
-    if "10.3389/" in doi_val or "frontiersin.org" in landing_url or "frontiersin.org" in pdf_url:
-        return True, "爭議/巨型出版商 [Frontiers (DOI: 10.3389)]"
-
-    if "10.1155/" in doi_val or "hindawi.com" in landing_url or "hindawi.com" in pdf_url:
-        return True, "爭議/巨型出版商 [Hindawi (DOI: 10.1155)]"
-
-    if "10.7759/cureus" in doi_val or "cureus.com" in landing_url or "cureus.com" in pdf_url:
-        return True, "巨型期刊 [Cureus]"
 
     return False, ""
 
@@ -431,17 +404,20 @@ def save_and_render_tracking(tracking_data: Dict[str, Any]):
     lines.append("---\n")
     lines.append("## 三、尚未提供之訂閱文獻 PDF（待向校園圖書館調閱）\n")
     if pend_list:
-        lines.append(f"> 💡 **【研究者調閱指引】**：請透過大學圖書館電子資料庫整合查詢或校園 VPN，依據下方 DOI 連結下載全文，並以**建議檔名**儲存至 `01_papers/raw_pdf/`。完成後執行 `python scripts/fetch_openalex.py track {seq_id}`，系統將自動感知並更新本追蹤表！\n")
-        lines.append("| 編號 | 論文篇名 | 作者/年份 | 發表期刊 (Source) | DOI 調閱連結 | 建議存放檔名 |")
+        lines.append(f"> 💡 **【研究者調閱指引】**：請透過大學圖書館電子資料庫整合查詢、校園 VPN 或 Google Scholar 尋找開放典藏版本，依據下方連結下載全文，並以**建議檔名**儲存至 `01_papers/raw_pdf/`。完成後執行 `python scripts/fetch_openalex.py track {seq_id}`，系統將自動感知並更新本追蹤表！\n")
+        lines.append("| 編號 | 論文篇名 | 作者/年份 | 發表期刊 (Source) | 調閱與檢索連結 | 建議存放檔名 |")
         lines.append("| :---: | :--- | :---: | :--- | :--- | :--- |")
         for item in pend_list:
             t = item.get("title", "")
             ay = f"{item.get('first_author', '')} ({item.get('year', '')})"
             src = item.get("source", "")
             doi = item.get("doi", "")
-            doi_link = f"[{doi}]({doi})" if doi.startswith("http") else doi
+            doi_link = f"[DOI 官網]({doi})" if doi.startswith("http") else doi
+            scholar_url = f"https://scholar.google.com/scholar?q={urllib.parse.quote(t)}"
+            scholar_link = f"[Google Scholar 檢索]({scholar_url})"
+            link_cell = f"{doi_link} ｜ {scholar_link}" if doi.startswith("http") else scholar_link
             sug = item.get("suggested_filename", "")
-            lines.append(f"| {item.get('index', '')} | {t} | {ay} | `{src}` | {doi_link} | `{sug}` |")
+            lines.append(f"| {item.get('index', '')} | {t} | {ay} | `{src}` | {link_cell} | `{sug}` |")
         lines.append("")
     else:
         lines.append("🎉 *所有採納之訂閱文獻皆已全數入庫，無待調閱項目！*\n")
@@ -520,7 +496,7 @@ def sync_tracking_from_candidate(seq_id: str, candidate_file: Path):
     save_and_render_tracking(tracking_data)
 
 
-def select_candidate_file(file_arg: Optional[str] = None, interactive: bool = True) -> Optional[Path]:
+def select_candidate_file(file_arg: Optional[str] = None) -> Optional[Path]:
     """輔助函式：讓使用者選擇或解析欲操作的 candidate_papers 檔案"""
     files = get_all_candidate_files()
     if not files:
@@ -542,8 +518,8 @@ def select_candidate_file(file_arg: Optional[str] = None, interactive: bool = Tr
                 if m_f and int(m_f.group(1)) == num:
                     return f
 
-    if len(files) == 1 or not interactive or not sys.stdin.isatty():
-        return files[-1]
+    if len(files) == 1:
+        return files[0]
 
     print("\n" + "="*70)
     print("發現多個候選文獻評估清單，請選擇欲操作的檔案：")
@@ -573,11 +549,7 @@ def select_candidate_file(file_arg: Optional[str] = None, interactive: bool = Tr
 
 
 def search_candidate_papers(
-    query: Optional[str] = None,
-    doi: Optional[str] = None,
-    author: Optional[str] = None,
-    journal: Optional[str] = None,
-    year: Optional[int] = None,
+    query: str,
     max_candidates: int = 10,
     start_year: int = 2022,
     end_year: int = 2026,
@@ -587,7 +559,6 @@ def search_candidate_papers(
     """
     功能 1 (search)：向 OpenAlex API 檢索候選文獻，生成帶流水號之 candidate_papers_XX.md 與追蹤檔
     支援外部設定檔（journal_filter_config.json）排除巨型期刊與爭議性/掠奪性出版商
-    支援 DOI 精準定位、作者 (author)、期刊/出處 (journal)、特定年份 (year) 與主題關鍵字 (query) 複合檢索
     """
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -603,103 +574,43 @@ def search_candidate_papers(
     filter_config = load_journal_filter_config()
     is_filter_active = enable_quality_filter and filter_config.get("enabled", True)
 
-    clean_doi = None
-    if doi:
-        clean_doi = re.sub(r'^(https?://(dx\.)?doi\.org/|doi:)', '', doi.strip())
-
-    # 建構檢索條件描述字串
-    cond_labels = []
-    if clean_doi:
-        cond_labels.append(f"DOI: {clean_doi}")
-    if query:
-        cond_labels.append(f"主題:『{query}』")
-    if author:
-        cond_labels.append(f"作者:『{author}』")
-    if journal:
-        cond_labels.append(f"期刊:『{journal}』")
-    if year:
-        cond_labels.append(f"年份: {year}")
-    elif not clean_doi:
-        cond_labels.append(f"年份區間: {start_year}-{end_year}")
-
-    search_desc = " | ".join(cond_labels) if cond_labels else "全庫文獻檢索"
-    print(f"\n[查詢] 正在向 OpenAlex 檢索學術文獻：{search_desc}...")
-
-    # 若為 DOI 精準檢索模式
-    if clean_doi:
-        max_candidates = 1
-        initial_fetch_size = 1
-        api_filter = f"doi:{clean_doi}"
-        params = {
-            "filter": api_filter,
-            "per-page": 1
-        }
-        print(f"[模式] 🎯 DOI 精確定位模式：{clean_doi}")
+    print(f"\n[查詢] 正在向 OpenAlex 檢索候選學術文獻：『{query}』...")
+    print(f"[條件] 年份區間：{start_year} - {end_year} 年 | 目標評估篇數：{max_candidates} 篇")
+    if is_filter_active:
+        cfg_name = get_journal_filter_config_path().name
+        print(f"[品質] 🛡️ 已啟用品質防護（依據 `{cfg_name}` 排除巨型期刊與爭議出版商，並剔除撤稿）")
     else:
-        print(f"[條件] 目標評估篇數：{max_candidates} 篇")
-        if is_filter_active:
-            cfg_name = get_journal_filter_config_path().name
-            print(f"[品質] 🛡️ 已啟用品質防護（依據 `{cfg_name}` 排除巨型期刊與爭議出版商，並剔除撤稿）")
-        else:
-            print(f"[品質] ⚠️ 未啟用品質防護（將無條件依被引數排序）")
+        print(f"[品質] ⚠️ 未啟用品質防護（將無條件依被引數排序）")
+    print(f"[目標] 輸出流水號檔案：{target_path.name}")
 
-        filter_items = []
-        if year:
-            filter_items.append(f"publication_year:{year}")
-        else:
-            filter_items.append(f"publication_year:{start_year}-{end_year}")
-
-        if is_filter_active:
-            filter_items.append("is_retracted:false")
-
-        if author:
-            filter_items.append(f"raw_author_name.search:{author.strip()}")
-
-        api_filter = ",".join(filter_items)
-
-        # 組合搜尋詞彙
-        search_terms = []
-        if query:
-            search_terms.append(query.strip())
-        if journal:
-            search_terms.append(journal.strip())
-
-        combined_search = " ".join(search_terms)
-
+    # 若啟用品質防護，擴大初選檢索量以便剔除後仍能保留足夠的高引用優質候選名單
+    if is_filter_active:
         mult = filter_config.get("fetch_multiplier", filter_config.get("pool_multiplier", 3))
         min_fetch = filter_config.get("min_fetch_size", filter_config.get("min_pool_size", 30))
-        initial_fetch_size = max(max_candidates * mult, min_fetch) if is_filter_active else max_candidates
+        initial_fetch_size = max(max_candidates * mult, min_fetch)
+        api_filter = f"publication_year:{start_year}-{end_year},is_retracted:false"
+    else:
+        initial_fetch_size = max_candidates
+        api_filter = f"publication_year:{start_year}-{end_year}"
 
-        params = {
-            "filter": api_filter,
-            "sort": "cited_by_count:desc",
-            "per-page": initial_fetch_size
-        }
-        if combined_search:
-            params["search"] = combined_search
-
-    print(f"[目標] 輸出流水號檔案：{target_path.name}")
+    params = {
+        "search": query,
+        "filter": api_filter,
+        "sort": "cited_by_count:desc",
+        "per-page": initial_fetch_size
+    }
     api_url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     headers = {
-        "User-Agent": "ThesisResearcher/2.0 (mailto:leo.thesis.research@gmail.com)"
+        "User-Agent": "ThesisLiteratureAgent/2.0 (mailto:student@university.edu)"
     }
 
-    data = None
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(api_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            break
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 3:
-                time.sleep(1.5 * (attempt + 1))
-                continue
-            print(f"[錯誤] OpenAlex API 請求失敗：{e}")
-            return None
-        except Exception as e:
-            print(f"[錯誤] OpenAlex API 請求失敗：{e}")
-            return None
+    try:
+        req = urllib.request.Request(api_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        print(f"[錯誤] OpenAlex API 請求失敗：{e}")
+        return None
 
     raw_results = data.get("results", [])
     if not raw_results:
@@ -741,15 +652,10 @@ def search_candidate_papers(
         "search_info:",
         f"  sequence_id: \"{seq_str}\"",
         f"  search_time: \"{now_str}\"",
-        f"  search_summary: \"{search_desc}\"",
-        f"  query: \"{query or ''}\"",
-        f"  doi: \"{clean_doi or ''}\"",
-        f"  author: \"{author or ''}\"",
-        f"  journal: \"{journal or ''}\"",
-        f"  year: \"{year or ''}\"",
+        f"  query: \"{query}\"",
         f"  max_results: {len(results)}",
-        f"  start_year: {year if year else start_year}",
-        f"  end_year: {year if year else end_year}",
+        f"  start_year: {start_year}",
+        f"  end_year: {end_year}",
         f"  quality_filter: {str(is_filter_active).lower()}",
         f"  excluded_by_filter: {len(skipped_records)}",
         "review_stats:",
@@ -763,7 +669,7 @@ def search_candidate_papers(
 
     header_lines = [
         f"# 候選文獻評估與品質篩選清單：{target_path.name}\n",
-        f"> **檢索條件**：`{search_desc}` | **檢索總數**：{len(results)} 篇",
+        f"> **檢索主題**：`{query}` | **檢索年份**：{start_year}-{end_year} | **檢索總數**：{len(results)} 篇",
         f"> **學術防護**：{'✅ 已依據外部設定排除巨型/爭議期刊（本次過濾 ' + str(len(skipped_records)) + ' 篇）' if is_filter_active else '⚠️ 未啟用品質防護'}",
         ">",
         "> ⚠️ **【系統自動化管理提示（請勿手動編輯）】**：",
@@ -809,6 +715,10 @@ def search_candidate_papers(
 
         abstract_text = reconstruct_abstract(item.get("abstract_inverted_index"))
 
+        scholar_url = f"https://scholar.google.com/scholar?q={urllib.parse.quote(title)}"
+        scholar_link = f"[Google Scholar 檢索]({scholar_url})"
+        doi_link = f"[{doi}]({doi})" if doi.startswith("http") else doi
+
         record = {
             "index": idx,
             "title": title,
@@ -820,6 +730,7 @@ def search_candidate_papers(
             "is_oa": bool(is_oa and pdf_url),
             "pdf_url": pdf_url,
             "openalex_id": item.get("id"),
+            "scholar_url": scholar_url,
             "abstract": abstract_text,
             "status": "pending"
         }
@@ -831,7 +742,8 @@ def search_candidate_papers(
             f"- **作者與年份**：{first_author} ({pub_year}) | **被引用數**：{cited_count} 次",
             f"- **審查狀態**：`[ ]` 保留待定 (Pending)",
             f"- **全文狀態**：{oa_status_text}",
-            f"- **DOI 直連**：{doi}",
+            f"- **DOI 直連**：{doi_link}",
+            f"- **Google Scholar**：{scholar_link}",
             "- **摘要 (Abstract)**：",
             f"  > {abstract_text}\n",
             "---\n"
@@ -1023,12 +935,13 @@ def review_candidate_papers(file_arg: Optional[str] = None):
         yr = year_m.group(1) if year_m else ""
         oa_st = oa_m.group(1) if oa_m else ""
         doi = doi_m.group(1) if doi_m else ""
-        ab = abs_m.group(1) if abs_m else "無摘要"
+        scholar_url = f"https://scholar.google.com/scholar?q={urllib.parse.quote(item['title'])}"
 
         print(f"\n[{idx_cursor + 1}/{len(paper_sections)}] 目前審查狀態：【{status_desc}】")
         print(f"📖 篇名：{item['title']}")
         print(f"🏛️ 來源：{src} | {yr} | 全文：{oa_st}")
         print(f"🔗 DOI ：{doi}")
+        print(f"🔍 檢索：{scholar_url}")
         print(f"📝 摘要：{ab[:220]}..." if len(ab) > 220 else f"📝 摘要：{ab}")
 
         prompt = f"👉 請輸入審查決策 [+/y:採納, -/n:排除, k/空白:保留, b:上一篇, Enter:跳過, q:儲存離開]: "
@@ -1093,7 +1006,7 @@ def get_candidate_papers_summary(file_arg: Optional[str] = None) -> Dict[str, An
     """
     程式化讀取候選論文清單與詳細欄位（供 MCP 伺服器與 Agent 於對話中調用）
     """
-    target_file = select_candidate_file(file_arg, interactive=False)
+    target_file = select_candidate_file(file_arg)
     if not target_file or not target_file.exists():
         return {"error": f"找不到候選論文檔案：{file_arg or '最新清單'}"}
 
@@ -1124,6 +1037,7 @@ def get_candidate_papers_summary(file_arg: Optional[str] = None) -> Dict[str, An
         abs_m = re.search(r"- \*\*摘要 \(Abstract\)\*\*：\s*\n\s*>\s*([^\n]+)", sec_text)
 
         status_desc = "採納 [+]" if std_mark == '+' else ("排除 [-]" if std_mark == '-' else "待定 [ ]")
+        scholar_url = f"https://scholar.google.com/scholar?q={urllib.parse.quote(title)}"
 
         papers.append({
             "index": idx,
@@ -1134,6 +1048,7 @@ def get_candidate_papers_summary(file_arg: Optional[str] = None) -> Dict[str, An
             "authors_year": year_m.group(1).strip() if year_m else "",
             "oa_status": oa_m.group(1).strip() if oa_m else "",
             "doi": doi_m.group(1).strip() if doi_m else "",
+            "scholar_url": scholar_url,
             "abstract": abs_m.group(1).strip() if abs_m else ""
         })
 
@@ -1155,7 +1070,7 @@ def apply_review_decisions(file_arg: Optional[str] = None, decisions: Optional[D
     if not decisions:
         return {"error": "未提供任何審查決策 (decisions 為空)"}
 
-    target_file = select_candidate_file(file_arg, interactive=False)
+    target_file = select_candidate_file(file_arg)
     if not target_file or not target_file.exists():
         return {"error": f"找不到候選論文檔案：{file_arg or '最新清單'}"}
 
@@ -1337,7 +1252,7 @@ def download_selected_papers(file_arg: Optional[str] = None):
                         content_type = resp.headers.get("Content-Type", "")
                         content_data = resp.read()
 
-                        if len(content_data) > 1000 and content_data.startswith(b"%PDF"):
+                        if len(content_data) > 1000 and (content_data.startswith(b"%PDF") or "pdf" in content_type.lower() or pdf_url.lower().endswith(".pdf")):
                             with open(target_path, "wb") as pf:
                                 pf.write(content_data)
                             sz = round(len(content_data) / 1024, 1)
@@ -1419,9 +1334,11 @@ def download_selected_papers(file_arg: Optional[str] = None):
     if subscription_pending_papers:
         print(f"\n💡 【尚未提供之訂閱文獻調閱清單】：")
         for p_item in subscription_pending_papers:
+            scholar_url = f"https://scholar.google.com/scholar?q={urllib.parse.quote(p_item['title'])}"
             print(f"  • [{p_item['index']}] {p_item['title']}")
-            print(f"    DOI ：{p_item['doi']}")
-            print(f"    請下載並命名為：01_papers/raw_pdf/{p_item['suggested_filename']}\n")
+            print(f"    DOI 官網直連   ：{p_item['doi']}")
+            print(f"    Google Scholar ：{scholar_url}")
+            print(f"    請下載並命名為 ：01_papers/raw_pdf/{p_item['suggested_filename']}\n")
         print(f"放入檔案後，請執行持續追蹤指令：python scripts/fetch_openalex.py track {seq_str}")
 
 
@@ -1521,10 +1438,6 @@ def main():
     # 1. search 指令
     p_search = subparsers.add_parser("search", help="檢索文獻並生成流水號 candidate_papers_XX.md 與追蹤檔")
     p_search.add_argument("query", nargs="*", help="檢索關鍵字詞（例：AI Agents in Higher Education）")
-    p_search.add_argument("--doi", help="直接依據 DOI 精準檢索單篇文獻（例：10.1080/07294360.2023.2280200）")
-    p_search.add_argument("--author", help="依據第一/共同作者姓名關鍵字過濾（例：Yan）")
-    p_search.add_argument("--journal", help="依據期刊或發表出處名稱過濾（例：Nature Human Behaviour）")
-    p_search.add_argument("--year", type=int, help="指定單一發表年份（例：2024）")
     p_search.add_argument("-m", "--max", type=int, default=10, help="最大檢索候選筆數（預設：10）")
     p_search.add_argument("-s", "--start-year", type=int, default=2022, help="發表起始年份（預設：2022）")
     p_search.add_argument("-e", "--end-year", type=int, default=2026, help="發表結束年份（預設：2026）")
@@ -1556,20 +1469,8 @@ def main():
         return
 
     if args.command == "search":
-        q = " ".join(args.query) if args.query else None
-        if not q and not args.doi and not args.author and not args.journal and not args.year:
-            q = "AI Agents in Higher Education scaffolding"
-        search_candidate_papers(
-            query=q,
-            doi=args.doi,
-            author=args.author,
-            journal=args.journal,
-            year=args.year,
-            max_candidates=args.max,
-            start_year=args.start_year,
-            end_year=args.end_year,
-            enable_quality_filter=(not args.no_filter)
-        )
+        q = " ".join(args.query) if args.query else "AI Agents in Higher Education scaffolding"
+        search_candidate_papers(q, max_candidates=args.max, start_year=args.start_year, end_year=args.end_year, enable_quality_filter=(not args.no_filter))
 
     elif args.command == "list":
         list_candidate_papers()

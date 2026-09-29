@@ -36,7 +36,6 @@ if sys.stdout.encoding != 'utf-8':
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-os.chdir(PROJECT_ROOT)
 
 from scripts.fetch_openalex import (
     search_candidate_papers,
@@ -50,6 +49,12 @@ from scripts.extract_pdf_to_md import convert_all_pdfs, convert_batch_or_all
 from scripts.paper_retriever_mcp import (
     build_index_data,
     search_index_data
+)
+from scripts.import_external_papers import (
+    scan_inbox,
+    resolve_inbox_papers,
+    ingest_inbox_papers,
+    list_external_papers
 )
 
 # =====================================================================
@@ -117,7 +122,7 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 "tools": [
                     {
                         "name": "search_candidate_papers",
-                        "description": "向 OpenAlex 檢索指定主題或精確條件的學術文獻候選清單，支援依 DOI、作者、期刊/出處、發表年份以及主題關鍵字複合檢索，自動依據外部設定檔（journal_filter_config.json）排除 MDPI, Frontiers 等巨型期刊與爭議出版社以把關品質，生成流水號 candidate_papers_XX.md 與專屬獲取追蹤檔案。執行後請向研究者展示論文摘要並由研究者進行人機協同品質審查。",
+                        "description": "向 OpenAlex 檢索指定主題的學術文獻候選清單，自動依據外部設定檔（journal_filter_config.json）排除 MDPI, Frontiers 等巨型期刊與爭議出版社以把關品質，生成流水號 candidate_papers_XX.md 與專屬獲取追蹤檔案。執行後請向研究者展示論文摘要並由研究者進行人機協同品質審查。",
                         "inputSchema": {
                             "type": "object",
                             "properties": {
@@ -125,35 +130,14 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                                     "type": "string",
                                     "description": "學術檢索關鍵字或研究主題語句（例如：'AI Agents in Higher Education scaffolding'）"
                                 },
-                                "doi": {
-                                    "type": "string",
-                                    "description": "直接依據 DOI 精確檢索單篇文獻（例如：'10.1080/07294360.2023.2280200' 或 'https://doi.org/...'）"
-                                },
-                                "author": {
-                                    "type": "string",
-                                    "description": "依據作者姓名關鍵字過濾（例如：'Yan'、'Scherbakov'）"
-                                },
-                                "journal": {
-                                    "type": "string",
-                                    "description": "依據期刊或發表出處名稱過濾（例如：'Nature Human Behaviour'、'JAMIA'）"
-                                },
-                                "year": {
-                                    "type": "integer",
-                                    "description": "指定單一發表年份（例如：2024）"
-                                },
                                 "start_year": {
                                     "type": "integer",
                                     "description": "文獻發表起始年份（預設 2022）",
                                     "default": 2022
                                 },
-                                "end_year": {
-                                    "type": "integer",
-                                    "description": "文獻發表結束年份（預設 2026）",
-                                    "default": 2026
-                                },
                                 "max_candidates": {
                                     "type": "integer",
-                                    "description": "候選文獻檢索數量（預設 10 篇，DOI 精確模式固定為 1）",
+                                    "description": "候選文獻檢索數量（預設 10 篇）",
                                     "default": 10
                                 },
                                 "enable_quality_filter": {
@@ -161,7 +145,8 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                                     "description": "是否啟用學術品質防護（依據 scripts/journal_filter_config.json 自動排除巨型期刊與爭議出版社，預設 True）",
                                     "default": True
                                 }
-                            }
+                            },
+                            "required": ["query"]
                         }
                     },
                     {
@@ -202,7 +187,7 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                     },
                     {
                         "name": "download_selected_papers",
-                        "description": "讀取候選清單中標記為 [+] 的採納論文，自動將合法 Open Access PDF 下載至 01_papers/raw_pdf/，更新專屬獲取追蹤報告，並對封閉訂閱期刊提供 DOI 與調閱檔名指引。",
+                        "description": "讀取候選清單中標記為 [+] 的採納論文，自動將合法 Open Access PDF 下載至 01_papers/raw_pdf/，更新專屬獲取追蹤報告，並對封閉訂閱期刊提供 DOI 與 Google Scholar 檢索調閱檔名指引。",
                         "inputSchema": {
                             "type": "object",
                             "properties": {
@@ -254,6 +239,28 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                             },
                             "required": ["query"]
                         }
+                    },
+                    {
+                        "name": "scan_inbox_papers",
+                        "description": "掃描 01_papers/inbox/ 目錄，檢查是否有外部自尋、指導教授交辦或手動下載的 PDF 文獻等待治理入庫。",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {}
+                        }
+                    },
+                    {
+                        "name": "ingest_external_papers",
+                        "description": "掃描 01_papers/inbox/ 目錄中的外部自尋文獻 PDF，自動提取 DOI 並連線 CrossRef 查詢權威元數據，執行去重比對後規範化重新命名（{年份}_{作者}_{短篇名}.pdf）搬入 01_papers/raw_pdf/，並同步更新 external_papers_catalog.md 與元數據資料庫。",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "source_tag": {
+                                    "type": "string",
+                                    "description": "文獻來源標籤（例如：'教授推薦', '博碩士論文', '自尋研討會'，預設 '外部自尋'）",
+                                    "default": "外部自尋"
+                                }
+                            }
+                        }
                     }
                 ]
             }
@@ -265,36 +272,12 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         args = params.get("arguments", {})
 
         if tool_name == "search_candidate_papers":
-            q = args.get("query")
-            doi = args.get("doi")
-            author = args.get("author")
-            journal = args.get("journal")
-            year = args.get("year")
+            q = args.get("query", "")
             sy = args.get("start_year", 2022)
-            ey = args.get("end_year", 2026)
             mc = args.get("max_candidates", 10)
             eqf = args.get("enable_quality_filter", True)
-            target_path_holder = []
-            def run_search():
-                res_path = search_candidate_papers(
-                    query=q,
-                    doi=doi,
-                    author=author,
-                    journal=journal,
-                    year=year,
-                    max_candidates=mc,
-                    start_year=sy,
-                    end_year=ey,
-                    enable_quality_filter=eqf
-                )
-                target_path_holder.append(res_path)
-            log = capture_output(run_search)
-            seq = None
-            if target_path_holder and target_path_holder[0]:
-                m = re.search(r"candidate_papers_(\d+)\.md$", target_path_holder[0].name)
-                if m:
-                    seq = m.group(1)
-            summary = get_candidate_papers_summary(seq)
+            log = capture_output(search_candidate_papers, q, max_candidates=mc, start_year=sy, enable_quality_filter=eqf)
+            summary = get_candidate_papers_summary()
             papers_preview = ""
             if "papers" in summary and summary["papers"]:
                 lines = []
@@ -392,6 +375,23 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "result": {"content": [{"type": "text", "text": formatted_text}]}
+            }
+
+        elif tool_name == "scan_inbox_papers":
+            log = capture_output(scan_inbox)
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"content": [{"type": "text", "text": log if log else "收件箱掃描完成。"}]}
+            }
+
+        elif tool_name == "ingest_external_papers":
+            tag = args.get("source_tag", "外部自尋")
+            log = capture_output(ingest_inbox_papers, source_tag=tag)
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"content": [{"type": "text", "text": log if log else "外部文獻治理入庫完成。"}]}
             }
 
         else:
