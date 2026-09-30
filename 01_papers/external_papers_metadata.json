@@ -1,0 +1,81 @@
+{
+  "last_updated": "2026-09-30 05:47:25",
+  "total_ingested": 5,
+  "papers": [
+    {
+      "id": "EXT-01",
+      "filename": "2024_Li_Improving_the_TENOR_of_Labeling_Re.pdf",
+      "filepath": "01_papers\\raw_pdf\\2024_Li_Improving_the_TENOR_of_Labeling_Re.pdf",
+      "title": "Improving the TENOR of Labeling: Re-evaluating Topic Models for Content Analysis",
+      "first_author": "Li",
+      "year": "2024",
+      "source": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "doi": "https://doi.org/10.18653/v1/2024.eacl-long.51",
+      "raw_doi": "10.18653/v1/2024.eacl-long.51",
+      "source_tag": "外部自尋",
+      "service": "CrossRef Title Search",
+      "file_size_kb": 7627.2,
+      "ingested_time": "2026-09-30 05:47:25"
+    },
+    {
+      "id": "EXT-02",
+      "filename": "2025_Li_Large_Language_Models_Struggle_to_D.pdf",
+      "filepath": "01_papers\\raw_pdf\\2025_Li_Large_Language_Models_Struggle_to_D.pdf",
+      "title": "Large Language Models Struggle to Describe the Haystack without Human Help: A Social Science-Inspired Evaluation of Topic Models",
+      "first_author": "Li",
+      "year": "2025",
+      "source": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "doi": "https://doi.org/10.18653/v1/2025.acl-long.375",
+      "raw_doi": "10.18653/v1/2025.acl-long.375",
+      "source_tag": "外部自尋",
+      "service": "CrossRef Title Search",
+      "file_size_kb": 805.4,
+      "ingested_time": "2026-09-30 05:47:25"
+    },
+    {
+      "id": "EXT-03",
+      "filename": "2026_Xu_Agent_Skills_for_Large_Language_Mod.pdf",
+      "filepath": "01_papers\\raw_pdf\\2026_Xu_Agent_Skills_for_Large_Language_Mod.pdf",
+      "title": "Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward",
+      "first_author": "Xu",
+      "year": "2026",
+      "source": "arXiv",
+      "doi": "https://doi.org/10.48550/arXiv.2602.12430",
+      "raw_doi": "10.48550/arXiv.2602.12430",
+      "source_tag": "外部自尋",
+      "service": "DataCite",
+      "file_size_kb": 694.7,
+      "ingested_time": "2026-09-30 05:47:25"
+    },
+    {
+      "id": "EXT-04",
+      "filename": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.pdf",
+      "filepath": "01_papers\\raw_pdf\\2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.pdf",
+      "title": "Agentopic: A Generative AI Agent Workflow for Explainable Topic Modeling",
+      "first_author": "Kok-Shun",
+      "year": "2026",
+      "source": "arXiv Preprint (2605.00833)",
+      "doi": "https://arxiv.org/abs/2605.00833v1",
+      "raw_doi": "arXiv:2605.00833v1",
+      "source_tag": "外部自尋",
+      "service": "arXiv",
+      "file_size_kb": 914.7,
+      "ingested_time": "2026-09-30 05:47:25"
+    },
+    {
+      "id": "EXT-05",
+      "filename": "2024_de_Melo_Beyond_Topic_Modeling_Comparative.pdf",
+      "filepath": "01_papers\\raw_pdf\\2024_de_Melo_Beyond_Topic_Modeling_Comparative.pdf",
+      "title": "Beyond Topic Modeling: Comparative Evaluation of Topic Interpretation by Large Language Models",
+      "first_author": "de Melo",
+      "year": "2024",
+      "source": "Lecture Notes in Networks and Systems",
+      "doi": "https://doi.org/10.1007/978-3-031-66336-9_16",
+      "raw_doi": "10.1007/978-3-031-66336-9_16",
+      "source_tag": "外部自尋",
+      "service": "CrossRef Title Search",
+      "file_size_kb": 1493.6,
+      "ingested_time": "2026-09-30 05:47:25"
+    }
+  ]
+}
