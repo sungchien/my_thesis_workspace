@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-09-30 05:47:25",
-  "total_ingested": 5,
+  "last_updated": "2026-10-01 11:37:38",
+  "total_ingested": 7,
   "papers": [
     {
       "id": "EXT-01",
@@ -76,6 +76,36 @@
       "service": "CrossRef Title Search",
       "file_size_kb": 1493.6,
       "ingested_time": "2026-09-30 05:47:25"
+    },
+    {
+      "id": "EXT-06",
+      "filename": "2023_Schmidt_A_narrative_review_of_recent_tools.pdf",
+      "filepath": "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\01_papers\\raw_pdf\\2023_Schmidt_A_narrative_review_of_recent_tools.pdf",
+      "title": "A narrative review of recent tools and innovations toward automating living systematic reviews and evidence syntheses",
+      "first_author": "Schmidt",
+      "year": "2023",
+      "source": "Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen",
+      "doi": "https://doi.org/10.1016/j.zefq.2023.06.007",
+      "raw_doi": "10.1016/j.zefq.2023.06.007",
+      "source_tag": "外部自尋",
+      "service": "CrossRef",
+      "file_size_kb": 1286.1,
+      "ingested_time": "2026-10-01 11:37:38"
+    },
+    {
+      "id": "EXT-07",
+      "filename": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.pdf",
+      "filepath": "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\01_papers\\raw_pdf\\2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.pdf",
+      "title": "Cheap, Quick, and Rigorous: Artificial Intelligence and the Systematic Literature Review",
+      "first_author": "Atkinson",
+      "year": "2024",
+      "source": "Social Science Computer Review",
+      "doi": "https://doi.org/10.1177/08944393231196281",
+      "raw_doi": "10.1177/08944393231196281",
+      "source_tag": "外部自尋",
+      "service": "CrossRef",
+      "file_size_kb": 790.6,
+      "ingested_time": "2026-10-01 11:37:38"
     }
   ]
 }

@@ -2,13 +2,13 @@
   "sequence_id": "03",
   "candidate_file": "candidate_papers_03.md",
   "query": "\"AI agent\" \"literature review\"",
-  "last_updated": "2026-09-25 11:53:52",
+  "last_updated": "2026-10-01 11:42:47",
   "summary": {
     "total_candidates": 10,
     "total_included": 4,
     "oa_downloaded": 0,
-    "subscription_provided": 2,
-    "subscription_pending": 2
+    "subscription_provided": 3,
+    "subscription_pending": 1
   },
   "oa_downloaded_papers": [],
   "subscription_provided_papers": [
@@ -35,6 +35,18 @@
       "pdf_path": "01_papers\\raw_pdf\\2024_Yan_Promises_and_challenges_of_generati.pdf",
       "file_size_kb": 634.7,
       "provided_time": "2026-09-25 11:53:52"
+    },
+    {
+      "index": 5,
+      "title": "The promise and challenges of generative AI in education",
+      "first_author": "Giannakos",
+      "year": 2024,
+      "source": "Behaviour and Information Technology",
+      "doi": "https://doi.org/10.1080/0144929x.2024.2394886",
+      "pdf_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
+      "file_size_kb": 1365.1,
+      "provided_time": "2026-10-01 11:42:47"
     }
   ],
   "subscription_pending_papers": [
@@ -46,15 +58,6 @@
       "source": "British Journal of Educational Technology",
       "doi": "https://doi.org/10.1111/bjet.13334",
       "suggested_filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.pdf"
-    },
-    {
-      "index": 5,
-      "title": "The promise and challenges of generative AI in education",
-      "first_author": "Giannakos",
-      "year": 2024,
-      "source": "Behaviour and Information Technology",
-      "doi": "https://doi.org/10.1080/0144929x.2024.2394886",
-      "suggested_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.pdf"
     }
   ]
 }

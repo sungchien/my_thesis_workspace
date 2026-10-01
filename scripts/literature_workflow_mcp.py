@@ -32,10 +32,11 @@ if sys.stdout.encoding != 'utf-8':
     except Exception:
         pass
 
-# 將專案根目錄加入模組搜尋路徑
+# 將專案根目錄加入模組搜尋路徑並切換工作目錄
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+os.chdir(PROJECT_ROOT)
 
 from scripts.fetch_openalex import (
     search_candidate_papers,

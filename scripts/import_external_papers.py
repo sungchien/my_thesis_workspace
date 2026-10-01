@@ -35,12 +35,13 @@ if sys.stdout.encoding != 'utf-8':
     except Exception:
         pass
 
-# 目錄與檔案常數
-PAPERS_DIR = Path("01_papers")
-INBOX_DIR = Path("01_papers/inbox")
-RAW_PDF_DIR = Path("01_papers/raw_pdf")
-EXTERNAL_CATALOG_MD = Path("01_papers/external_papers_catalog.md")
-EXTERNAL_METADATA_JSON = Path("01_papers/external_papers_metadata.json")
+# 專案根目錄與檔案常數
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PAPERS_DIR = PROJECT_ROOT / "01_papers"
+INBOX_DIR = PROJECT_ROOT / "01_papers/inbox"
+RAW_PDF_DIR = PROJECT_ROOT / "01_papers/raw_pdf"
+EXTERNAL_CATALOG_MD = PROJECT_ROOT / "01_papers/external_papers_catalog.md"
+EXTERNAL_METADATA_JSON = PROJECT_ROOT / "01_papers/external_papers_metadata.json"
 
 # 正則表達式
 DOI_REGEX = re.compile(r'\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)\b', re.IGNORECASE)
