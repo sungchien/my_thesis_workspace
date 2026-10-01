@@ -74,6 +74,10 @@ def clean_academic_markdown(md_text: str) -> str:
 def convert_single_pdf(pdf_path: Path, target_md_path: Path) -> bool:
     """將單一 PDF 轉譯為乾淨 Markdown"""
     try:
+        import site
+        user_site = site.getusersitepackages()
+        if user_site and user_site not in sys.path:
+            sys.path.insert(0, user_site)
         import fitz  # PyMuPDF
     except ImportError:
         print("[錯誤] 未檢測到 PyMuPDF 套件，請先執行：pip install PyMuPDF pymupdf4llm")
