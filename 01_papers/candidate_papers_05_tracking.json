@@ -2,13 +2,13 @@
   "sequence_id": "05",
   "candidate_file": "candidate_papers_05.md",
   "query": "\"systematic review automation\" \"large language models\"",
-  "last_updated": "2026-10-01 20:32:14",
+  "last_updated": "2026-10-01 22:12:15",
   "summary": {
     "total_candidates": 10,
     "total_included": 6,
-    "oa_downloaded": 3,
-    "subscription_provided": 1,
-    "subscription_pending": 2
+    "oa_downloaded": 6,
+    "subscription_provided": 0,
+    "subscription_pending": 0
   },
   "oa_downloaded_papers": [
     {
@@ -21,7 +21,7 @@
       "pdf_filename": "2024_Bolaños_Artificial_intelligence_for_literat.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Bolaños_Artificial_intelligence_for_literat.pdf",
       "file_size_kb": 2155.3,
-      "download_time": "2026-10-01 15:41:23"
+      "download_time": "2026-10-01 21:24:57"
     },
     {
       "index": 4,
@@ -33,7 +33,31 @@
       "pdf_filename": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Qureshı_Are_ChatGPT_and_large_language_mode.pdf",
       "file_size_kb": 851.5,
-      "download_time": "2026-10-01 15:43:41"
+      "download_time": "2026-10-01 21:24:57"
+    },
+    {
+      "index": 5,
+      "title": "Automated Paper Screening for Clinical Reviews Using Large Language Models: Data Analysis Study",
+      "first_author": "Guo",
+      "year": 2023,
+      "source": "Journal of Medical Internet Research",
+      "doi": "https://doi.org/10.2196/48996",
+      "pdf_filename": "2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
+      "file_size_kb": 9763.9,
+      "download_time": "2026-10-01 21:24:57"
+    },
+    {
+      "index": 6,
+      "title": "Title and abstract screening for literature reviews using large language models: an exploratory study in the biomedical domain",
+      "first_author": "Dennstädt",
+      "year": 2024,
+      "source": "Systematic Reviews",
+      "doi": "https://doi.org/10.1186/s13643-024-02575-4",
+      "pdf_filename": "2024_Dennstädt_Title_and_abstract_screening_for_li.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Dennstädt_Title_and_abstract_screening_for_li.pdf",
+      "file_size_kb": 1646.9,
+      "download_time": "2026-10-01 22:05:20"
     },
     {
       "index": 7,
@@ -45,32 +69,7 @@
       "pdf_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
       "file_size_kb": 1946.3,
-      "download_time": "2026-10-01 14:08:57"
-    }
-  ],
-  "subscription_provided_papers": [
-    {
-      "index": 5,
-      "title": "Automated Paper Screening for Clinical Reviews Using Large Language Models: Data Analysis Study",
-      "first_author": "Guo",
-      "year": 2023,
-      "source": "Journal of Medical Internet Research",
-      "doi": "https://doi.org/10.2196/48996",
-      "pdf_filename": "2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
-      "pdf_path": "01_papers\\raw_pdf\\2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
-      "file_size_kb": 9763.9,
-      "provided_time": "2026-10-01 20:32:14"
-    }
-  ],
-  "subscription_pending_papers": [
-    {
-      "index": 6,
-      "title": "Title and abstract screening for literature reviews using large language models: an exploratory study in the biomedical domain",
-      "first_author": "Dennstädt",
-      "year": 2024,
-      "source": "Systematic Reviews",
-      "doi": "https://doi.org/10.1186/s13643-024-02575-4",
-      "suggested_filename": "2024_Dennstädt_Title_and_abstract_screening_for_li.pdf"
+      "download_time": "2026-09-25 09:02:08"
     },
     {
       "index": 8,
@@ -79,7 +78,12 @@
       "year": 2024,
       "source": "JCPP Advances",
       "doi": "https://doi.org/10.1002/jcv2.12234",
-      "suggested_filename": "2024_Fabiano_How_to_optimize_the_systematic_revi.pdf"
+      "pdf_filename": "2024_Fabiano_How_to_optimize_the_systematic_revi.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Fabiano_How_to_optimize_the_systematic_revi.pdf",
+      "file_size_kb": 231.7,
+      "download_time": "2026-10-01 22:07:17"
     }
-  ]
+  ],
+  "subscription_provided_papers": [],
+  "subscription_pending_papers": []
 }

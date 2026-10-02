@@ -2,16 +2,15 @@
   "sequence_id": "03",
   "candidate_file": "candidate_papers_03.md",
   "query": "\"AI agent\" \"literature review\"",
-  "last_updated": "2026-10-01 11:42:47",
+  "last_updated": "2026-10-01 22:12:04",
   "summary": {
     "total_candidates": 10,
     "total_included": 4,
-    "oa_downloaded": 0,
-    "subscription_provided": 3,
-    "subscription_pending": 1
+    "oa_downloaded": 4,
+    "subscription_provided": 0,
+    "subscription_pending": 0
   },
-  "oa_downloaded_papers": [],
-  "subscription_provided_papers": [
+  "oa_downloaded_papers": [
     {
       "index": 1,
       "title": "Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy",
@@ -22,19 +21,19 @@
       "pdf_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
       "file_size_kb": 7634.0,
-      "provided_time": "2026-09-25 11:53:52"
+      "download_time": "2026-09-25 11:44:25"
     },
     {
-      "index": 6,
-      "title": "Promises and challenges of generative artificial intelligence for human learning",
-      "first_author": "Yan",
-      "year": 2024,
-      "source": "Nature Human Behaviour",
-      "doi": "https://doi.org/10.1038/s41562-024-02004-5",
-      "pdf_filename": "2024_Yan_Promises_and_challenges_of_generati.pdf",
-      "pdf_path": "01_papers\\raw_pdf\\2024_Yan_Promises_and_challenges_of_generati.pdf",
-      "file_size_kb": 634.7,
-      "provided_time": "2026-09-25 11:53:52"
+      "index": 3,
+      "title": "Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis",
+      "first_author": "Wu",
+      "year": 2023,
+      "source": "British Journal of Educational Technology",
+      "doi": "https://doi.org/10.1111/bjet.13334",
+      "pdf_filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2023_Wu_Do_AI_chatbots_improve_students_lea.pdf",
+      "file_size_kb": 2389.7,
+      "download_time": "2026-10-01 21:58:58"
     },
     {
       "index": 5,
@@ -46,18 +45,21 @@
       "pdf_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
       "file_size_kb": 1365.1,
-      "provided_time": "2026-10-01 11:42:47"
+      "download_time": "2026-09-25 12:05:59"
+    },
+    {
+      "index": 6,
+      "title": "Promises and challenges of generative artificial intelligence for human learning",
+      "first_author": "Yan",
+      "year": 2024,
+      "source": "Nature Human Behaviour",
+      "doi": "https://doi.org/10.1038/s41562-024-02004-5",
+      "pdf_filename": "2024_Yan_Promises_and_challenges_of_generati.pdf",
+      "pdf_path": "01_papers\\raw_pdf\\2024_Yan_Promises_and_challenges_of_generati.pdf",
+      "file_size_kb": 634.7,
+      "download_time": "2026-09-25 11:47:21"
     }
   ],
-  "subscription_pending_papers": [
-    {
-      "index": 3,
-      "title": "Do AI chatbots improve students learning outcomes? Evidence from a meta‐analysis",
-      "first_author": "Wu",
-      "year": 2023,
-      "source": "British Journal of Educational Technology",
-      "doi": "https://doi.org/10.1111/bjet.13334",
-      "suggested_filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.pdf"
-    }
-  ]
+  "subscription_provided_papers": [],
+  "subscription_pending_papers": []
 }
