@@ -329,6 +329,10 @@ def handle_mcp_request(request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             hits = search_index_data(query, top_k)
             if not hits:
                 formatted_text = f"未在本地文獻庫中找到與『{query}』直接相關的段落。"
+            elif isinstance(hits, list) and len(hits) > 0 and "error" in hits[0]:
+                formatted_text = f"❌ [檢索失敗] {hits[0].get('error')}"
+            elif isinstance(hits, list) and len(hits) > 0 and "message" in hits[0]:
+                formatted_text = f"ℹ️ {hits[0].get('message')}"
             else:
                 lines = [f"### 針對關鍵字『{query}』之檢索結果（Top {len(hits)} 筆）：\n"]
                 for i, h in enumerate(hits, 1):

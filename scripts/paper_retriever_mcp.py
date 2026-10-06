@@ -48,7 +48,8 @@ if sys.platform == "win32":
 
 
 # 定義工作區目錄與雙檔常數
-PAPERS_DIR = Path("01_papers")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PAPERS_DIR = PROJECT_ROOT / "01_papers"
 EXTRACTED_DIR = PAPERS_DIR / "extracted_text"
 INDEX_FILE = PAPERS_DIR / "vector_index.json"          # 輕量結構化文字與元數據
 VECTORS_FILE = PAPERS_DIR / "vector_embeddings.npz"    # 二進位稠密向量矩陣

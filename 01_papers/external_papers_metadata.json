@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-10-01 11:37:38",
-  "total_ingested": 7,
+  "last_updated": "2026-10-06 16:14:46",
+  "total_ingested": 9,
   "papers": [
     {
       "id": "EXT-01",
@@ -106,6 +106,36 @@
       "service": "CrossRef",
       "file_size_kb": 790.6,
       "ingested_time": "2026-10-01 11:37:38"
+    },
+    {
+      "id": "EXT-08",
+      "filename": "2024_Luo_Large_Language_Model_Agent_A_Surve.pdf",
+      "filepath": "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\01_papers\\raw_pdf\\2024_Luo_Large_Language_Model_Agent_A_Surve.pdf",
+      "title": "Large Language Model Agent: A Survey on Methodology, Applications and Challenges",
+      "first_author": "Luo",
+      "year": "2024",
+      "source": "外部自尋文獻",
+      "doi": "",
+      "raw_doi": "arXiv:2503.21460v1",
+      "source_tag": "外部自尋",
+      "service": "LocalPDFExtraction",
+      "file_size_kb": 1434.1,
+      "ingested_time": "2026-10-06 16:14:46"
+    },
+    {
+      "id": "EXT-09",
+      "filename": "2024_Chowa_From_language_to_action_a_review_o.pdf",
+      "filepath": "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\01_papers\\raw_pdf\\2024_Chowa_From_language_to_action_a_review_o.pdf",
+      "title": "From language to action: a review of large language models as autonomous agents and tool users",
+      "first_author": "Chowa",
+      "year": "2024",
+      "source": "外部自尋文獻",
+      "doi": "https://doi.org/10.1007/s10462-025-11471-9",
+      "raw_doi": "10.1007/s10462-025-11471-9",
+      "source_tag": "外部自尋",
+      "service": "LocalPDFExtraction",
+      "file_size_kb": 4929.5,
+      "ingested_time": "2026-10-06 16:14:46"
     }
   ]
 }
