@@ -6,13 +6,11 @@ search_info:
   max_results: 10
   start_year: 2023
   end_year: 2026
-  quality_filter: true
-  excluded_by_filter: 1
 review_stats:
   total: 10
-  included: 0
-  excluded: 0
-  pending: 10
+  included: 3
+  excluded: 6
+  pending: 1
 ---
 # 候選文獻評估與品質篩選清單：candidate_papers_01.md
 
@@ -47,11 +45,11 @@ review_stats:
 
 ---
 
-## 2. [ ] Global, regional, and national burden of diabetes from 1990 to 2021, with projections of prevalence to 2050: a systematic analysis for the Global Burden of Disease Study 2021
+## 2. [-] Global, regional, and national burden of diabetes from 1990 to 2021, with projections of prevalence to 2050: a systematic analysis for the Global Burden of Disease Study 2021
 
 - **發表來源 (Source)**：`The Lancet`
 - **作者與年份**：Ong (2023) | **被引用數**：4668 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1016/s0140-6736(23)01301-6
 - **摘要 (Abstract)**：
@@ -59,11 +57,11 @@ review_stats:
 
 ---
 
-## 3. [ ] Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy
+## 3. [+] Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy
 
 - **發表來源 (Source)**：`International Journal of Information Management`
 - **作者與年份**：Dwivedi (2023) | **被引用數**：4365 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[+]` 採納納入 (Included)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1016/j.ijinfomgt.2023.102642
 - **摘要 (Abstract)**：
@@ -71,11 +69,11 @@ review_stats:
 
 ---
 
-## 4. [ ] Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models
+## 4. [-] Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models
 
 - **發表來源 (Source)**：`PLOS Digital Health`
 - **作者與年份**：Kung (2023) | **被引用數**：3867 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1371/journal.pdig.0000198
 - **摘要 (Abstract)**：
@@ -83,11 +81,11 @@ review_stats:
 
 ---
 
-## 5. [ ] 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines
+## 5. [-] 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines
 
 - **發表來源 (Source)**：`Circulation`
 - **作者與年份**：Joglar (2023) | **被引用數**：2712 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1161/cir.0000000000001193
 - **摘要 (Abstract)**：
@@ -95,11 +93,11 @@ review_stats:
 
 ---
 
-## 6. [ ] GPT-4 Technical Report
+## 6. [-] GPT-4 Technical Report
 
 - **發表來源 (Source)**：`arXiv (Cornell University)`
 - **作者與年份**：OpenAI (2023) | **被引用數**：2490 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.4230/lipics.cosit.2024.11
 - **摘要 (Abstract)**：
@@ -107,11 +105,11 @@ review_stats:
 
 ---
 
-## 7. [ ] Students’ voices on generative AI: perceptions, benefits, and challenges in higher education
+## 7. [+] Students’ voices on generative AI: perceptions, benefits, and challenges in higher education
 
 - **發表來源 (Source)**：`International Journal of Educational Technology in Higher Education`
 - **作者與年份**：Chan (2023) | **被引用數**：2230 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[+]` 採納納入 (Included)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1186/s41239-023-00411-8
 - **摘要 (Abstract)**：
@@ -119,11 +117,11 @@ review_stats:
 
 ---
 
-## 8. [ ] Interpreting Black-Box Models: A Review on Explainable Artificial Intelligence
+## 8. [-] Interpreting Black-Box Models: A Review on Explainable Artificial Intelligence
 
 - **發表來源 (Source)**：`Cognitive Computation`
 - **作者與年份**：Hassija (2023) | **被引用數**：2031 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1007/s12559-023-10179-8
 - **摘要 (Abstract)**：
@@ -131,11 +129,11 @@ review_stats:
 
 ---
 
-## 9. [ ] Foundation models for generalist medical artificial intelligence
+## 9. [-] Foundation models for generalist medical artificial intelligence
 
 - **發表來源 (Source)**：`Nature`
 - **作者與年份**：Moor (2023) | **被引用數**：1928 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[-]` 刪除排除 (Excluded)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1038/s41586-023-05881-4
 - **摘要 (Abstract)**：
@@ -143,11 +141,11 @@ review_stats:
 
 ---
 
-## 10. [ ] What if the devil is my guardian angel: ChatGPT as a case study of using chatbots in education
+## 10. [+] What if the devil is my guardian angel: ChatGPT as a case study of using chatbots in education
 
 - **發表來源 (Source)**：`Smart Learning Environments`
 - **作者與年份**：Tlili (2023) | **被引用數**：1855 次
-- **審查狀態**：`[ ]` 保留待定 (Pending)
+- **審查狀態**：`[+]` 採納納入 (Included)
 - **全文狀態**：[開放取用] Open Access 直連
 - **DOI 直連**：https://doi.org/10.1186/s40561-023-00237-x
 - **摘要 (Abstract)**：
