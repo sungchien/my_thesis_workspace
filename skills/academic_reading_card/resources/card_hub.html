@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學術閱讀卡片庫維護與統計中心 (Card Hub)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* 容器過渡與自訂滾動條 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.2); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.35); }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #2563eb;
+    }
+  </style>
+</head>
+<body class="bg-[#fbfbfa] text-[#1e293b] antialiased min-h-screen p-4 md:p-6 pb-24 selection:bg-[#bfdbfe] selection:text-[#1e3a8a]">
+
+  <!-- Top Hero Header: Warm White Card with Clean Borders -->
+  <header class="max-w-7xl mx-auto bg-white border border-[#e2e8f0] rounded-2xl p-6 shadow-sm mb-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#eff6ff] text-[#1e40af] border border-[#bfdbfe]">
+            文獻卡片庫系統
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f0fdf4] text-[#166534] border border-[#bbf7d0]">
+            純文字即時修訂
+          </span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-[#0f172a]">
+          學術文獻閱讀卡片庫維護與統計中心 (Card Hub)
+        </h1>
+        <p class="text-xs md:text-sm text-[#475569] mt-1 leading-relaxed">
+          掌握工作區七維卡片整理進度，支援「已整理文獻隨時再次閱讀修訂」與「待整理文獻一鍵產生提示詞」。
+        </p>
+      </div>
+
+      <!-- Quick Action Button -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="refreshData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] transition flex items-center gap-1.5 shadow-xs">
+          <span>🔄</span> 重新整理清單
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistics Overview Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-5 pt-4 border-t border-[#f1f5f9]">
+      <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-3.5">
+        <div class="text-xs font-medium text-[#64748b]">文獻總數</div>
+        <div class="text-xl md:text-2xl font-bold text-[#0f172a] mt-1" id="statTotal">25 <span class="text-xs font-normal text-[#64748b]">篇</span></div>
+      </div>
+
+      <div class="bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl p-3.5">
+        <div class="text-xs font-semibold text-[#166534] flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#16a34a]"></span> 已整理卡片
+        </div>
+        <div class="text-xl md:text-2xl font-bold text-[#166534] mt-1" id="statCompleted">1 <span class="text-xs font-normal text-[#64748b]">篇</span></div>
+      </div>
+
+      <div class="bg-[#fefce8] border border-[#fef08a] rounded-xl p-3.5">
+        <div class="text-xs font-semibold text-[#854d0e] flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#ca8a04]"></span> 待整理文獻
+        </div>
+        <div class="text-xl md:text-2xl font-bold text-[#854d0e] mt-1" id="statPending">24 <span class="text-xs font-normal text-[#64748b]">篇</span></div>
+      </div>
+
+      <div class="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-3.5">
+        <div class="text-xs font-semibold text-[#1e40af] flex justify-between">
+          <span>文獻整理進度</span>
+          <span id="statPercent" class="font-mono font-bold">4.0%</span>
+        </div>
+        <div class="w-full bg-[#e2e8f0] rounded-full h-2.5 mt-2.5 overflow-hidden">
+          <div class="bg-gradient-to-r from-[#2563eb] to-[#3b82f6] h-2.5 rounded-full transition-all duration-500" style="width: 4.0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="max-w-7xl mx-auto space-y-6">
+
+    <!-- View Switcher Tabs -->
+    <div class="flex items-center justify-between border-b border-[#e2e8f0] pb-2">
+      <div class="flex items-center gap-3">
+        <button type="button" id="tabCompletedBtn" onclick="switchTab('completed')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#f0fdf4] text-[#166534] border border-[#bbf7d0] transition flex items-center gap-2 shadow-xs">
+          <span>🟢 已整理卡片庫</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] bg-white text-[#166534] font-semibold border border-[#bbf7d0]">1</span>
+        </button>
+        <button type="button" id="tabPendingBtn" onclick="switchTab('pending')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0] transition flex items-center gap-2 shadow-xs">
+          <span>⏳ 待整理文獻清單</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] bg-[#f1f5f9] text-[#64748b] font-semibold">24</span>
+        </button>
+      </div>
+
+      <!-- Quick Search Filter -->
+      <div class="w-64">
+        <input type="text" id="searchInput" oninput="filterLists()" placeholder="搜尋作者、標題或關鍵字..." class="w-full text-xs bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg px-3 py-2 shadow-xs">
+      </div>
+    </div>
+
+    <!-- TAB 1: Completed Cards View -->
+    <section id="completedSection" class="space-y-4">
+      <div id="completedList" class="grid grid-cols-1 gap-4">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: Pending Papers View -->
+    <section id="pendingSection" class="space-y-4 hidden">
+      <div id="pendingList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: In-place Card Re-curator & Editor -->
+  <div id="editModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden flex items-center justify-center p-3 md:p-6">
+    <div class="bg-white border border-[#e2e8f0] rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-xl overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="p-4 md:p-5 border-b border-[#e2e8f0] flex items-center justify-between bg-[#f8fafc]">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#eff6ff] text-[#1e40af] border border-[#bfdbfe]">
+              文獻再次閱讀修訂模式
+            </span>
+            <span id="modalCardFilename" class="font-mono text-xs text-[#64748b]">card_name.md</span>
+          </div>
+          <h2 id="modalCardTitle" class="text-base font-bold text-[#0f172a]">論文標題</h2>
+        </div>
+        <button type="button" onclick="closeEditModal()" class="text-[#64748b] hover:text-[#0f172a] text-xl px-2 py-1 rounded-lg">✕</button>
+      </div>
+
+      <!-- Modal Body (7 Dimensions Plain Text Editor) -->
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        
+        <div class="p-3 bg-[#eff6ff] rounded-xl border border-[#bfdbfe] text-[#1e40af]">
+          💡 <strong>純文字填寫提示：</strong> 所有欄位直接輸入純文字即可，不需手動填寫 Markdown 符號（如 <code>- </code> 或 <code>##</code>）。系統存檔時會自動為您排版。
+        </div>
+
+        <!-- 第一維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第一維度：文獻基本資料與引用 (Metadata)</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[#475569] mb-1 font-medium">第一作者</label>
+              <input type="text" id="editFirstAuthor" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2">
+            </div>
+            <div>
+              <label class="block text-[#475569] mb-1 font-medium">發表年份</label>
+              <input type="text" id="editYear" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2">
+            </div>
+            <div>
+              <label class="block text-[#475569] mb-1 font-medium">BibTeX 引用代碼</label>
+              <input type="text" id="editBibtex" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第二維度：核心研究問題與理論框架 (Research Questions & Theories)</div>
+          <textarea id="editDim2" rows="3" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2.5 leading-relaxed" placeholder="直接輸入核心問題與理論依據，多項請換行..."></textarea>
+        </div>
+
+        <!-- 第三維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第三維度：研究設計與實證方法論 (Methodology & Context)</div>
+          <textarea id="editDim3" rows="3" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2.5 leading-relaxed" placeholder="輸入研究方法、對象樣本與測量工具..."></textarea>
+        </div>
+
+        <!-- 第四維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第四維度：關鍵實證數據與核心發現 (Empirical Findings)</div>
+          <textarea id="editDim4" rows="3" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2.5 leading-relaxed" placeholder="記錄統計檢定值或重要質性發現..."></textarea>
+        </div>
+
+        <!-- 第五維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第五維度：批判性審視與方法學盲點 (Critical Limitations)</div>
+          <textarea id="editDim5" rows="3" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2.5 leading-relaxed" placeholder="記錄研究限制與您的獨立批判觀點..."></textarea>
+        </div>
+
+        <!-- 第六維度 -->
+        <div class="p-4 rounded-xl bg-[#f0f9ff] border-2 border-[#bae6fd]">
+          <div class="font-bold text-[#0369a1] mb-2 flex items-center justify-between">
+            <span>第六維度：對自身論文研究的直接啟發 (Actionable Insights)</span>
+            <span class="text-[11px] font-normal text-[#0284c7]">可隨時追加重讀後的啟發</span>
+          </div>
+          <textarea id="editDim6" rows="5" class="w-full bg-white text-[#0f172a] border border-[#7dd3fc] rounded-lg p-3 leading-relaxed" placeholder="直接輸入這篇文獻對您論文開題與研究問題的指引與啟發..."></textarea>
+        </div>
+
+        <!-- 第七維度 -->
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+          <div class="font-bold text-[#0f172a] mb-2">第七維度：重要原文引述與出處錨點 (Key Quotes & Anchors)</div>
+          <textarea id="editDim7" rows="2" class="w-full bg-white text-[#0f172a] border border-[#cbd5e1] rounded-lg p-2.5 leading-relaxed" placeholder="直接貼上 1 至 3 段重要英文句子與頁碼..."></textarea>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-[#e2e8f0] flex items-center justify-between bg-[#f8fafc]">
+        <div class="text-xs text-[#64748b]">修改完成後點選儲存，系統將自動轉換為標準格式更新卡片檔案。</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-xs bg-white hover:bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] font-medium shadow-xs">
+            取消
+          </button>
+          <button type="button" onclick="saveModalChanges()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#1e40af] hover:bg-[#1d4ed8] text-white shadow-xs flex items-center gap-1.5">
+            💾 儲存並更新卡片檔案
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transition-all transform -translate-y-16 opacity-0 pointer-events-none">
+    <div id="toastBox" class="px-4 py-2.5 rounded-xl bg-[#0f172a] text-white text-xs font-semibold shadow-lg">
+      ✓ 完成
+    </div>
+  </div>
+
+  <script>
+    const HUB_DATA = {"root": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace", "total_papers": 25, "completed_count": 1, "pending_count": 24, "progress_percent": 4.0, "cards": [{"filename": "card_2024_Fabiano_AI_SLR_Optimization.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/02_notes/cards/card_2024_Fabiano_AI_SLR_Optimization.md", "mtime": "2026-10-09 16:44", "bibtex_key": "fabiano2024optimize", "title": "How to optimize the systematic review process using AI tools", "first_author": "Fabiano, Nicholas", "year": "2024", "journal": "JCPP Advances", "doi": "https://doi.org/10.1002/jcv2.12234", "source_md": "01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md", "tags": ["AI_Tools", "Systematic_Literature_Review", "Evidence_Synthesis", "Large_Language_Models", "Workflow_Optimization"], "created_date": "2026-10-09", "raw_content": "---\ntype: literature_card\ncard_version: 1.0\nbibtex_key: fabiano2024optimize\ntitle: \"How to optimize the systematic review process using AI tools\"\nfirst_author: \"Fabiano, Nicholas\"\nyear: 2024\njournal: \"JCPP Advances\"\ndoi: \"https://doi.org/10.1002/jcv2.12234\"\nsource_md: \"01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md\"\ntags: [AI_Tools, Systematic_Literature_Review, Evidence_Synthesis, Large_Language_Models, Workflow_Optimization]\ncreated_date: 2026-10-09\n---\n\n# 文獻卡片：Fabiano, Nicholas (2024) - How to optimize the systematic review process using AI tools\n\n## 1. 文獻元數據與引用標識 (Metadata)\n- 標準引用 (APA 7th)： Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. *JCPP Advances*, 4(2), e12234. https://doi.org/10.1002/jcv2.12234\n- 研究領域： 臨床流行病學 / 證據綜合方法學 (Evidence Synthesis Methodology) / 精神醫學與心理健康\n- 原始文件路徑： `01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md`\n\n## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)\n- 核心研究問題：\n- 面對指數型增長與高度異質複雜的學術文獻量，現有新興 AI 及大型語言模型（LLM）工具如何應用於文獻回顧（SLR）五大標準步驟（問題建構、文獻檢索、品質評估、證據總結、結果解釋）以最大化執行效率？\n- 在整合各類 AI 工具時，如何辨識並防範潛在的方法學偏差、資料黑盒子、捏造幻覺（Confabulation/Hallucination）與倫理歸責風險，以確保證據綜合的透明度、再現性與可信度？\n- 支撐理論框架：\n- 提供 SLR 生命週期的結構化映射骨幹（Framing the question, Finding relevant studies, Quality assessment, Summarizing evidence, Interpreting findings）。\n- 闡明以 Token、Self-Attention 與上下文關聯為基底的語意解析機制，作為現代 SLR 自動化工具（如 ChatGPT、ChatPDF 等）理解非結構化醫學與科學文本的技術底層。\n- 作為評估 AI 介入後方法學透明度、偏誤報告與再現性治理的規準架構。\n\n## 3. 研究設計與實證方法論 (Methodology & Context)\n- 研究方法： 方法學敘事性綜述與工具生態系評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。\n- 研究對象與樣本量：\n- 系統性盤點並分類評估了 23 款 應用於學術文獻回顧各階段的代表性專用 AI/NLP 工具與大型語言模型（涵蓋 ChatGPT、Elicit、DistillerSR、Covidence、Rayyan、RobotReviewer、ChatPDF、Scite.ai、Consensus、CitationChaser 等）。\n- 建構了橫跨 9 大文稿產出環節（Research question, Search key, Screening, Data extraction, Introduction, Abstract, Methods, Results, Discussion）的工具對應矩陣（Correlation Matrix, Table 2）。\n- 研究情境： 特別以精神醫學與兒童青少年心理健康領域為實務切入情境（強調診斷標準異質、病程波動、長未治療期等高複雜度背景下的文獻回顧挑戰）。\n- 測量/評估架構：\n- 依據 Cochrane Handbook、PRISMA 2020、PICO 架構及 ICMJE 作者署名準則，對各工具之「功能適用性」、「文獻追溯性（Traceability）」與「倫理合規性」進行多維度質性審查。\n\n## 4. 關鍵實證數據與核心發現 (Empirical Findings)\n- 量化統計結論：\n- 本文屬於方法學綜述（Methodological Review），未進行初級量化實驗或元分析效果量（Effect Size）計算（原文未提供初級統計數值如 $F/t/p$ 或 $\\eta_p^2$），但引述並錨定了關鍵基準數據：\n- 傳統 SLR 基準耗時： 從計畫註冊（Protocol registration）到正式出版平均耗時 67 週（約 1.3 年，範圍自 6 個月至 3 年，引自 Borah et al., 2017）。\n- AI 工具極限宣稱： 在高度自動化工具鏈輔助下，宣稱最快可將回顧週期極端縮短至 2 週（引自 Clark et al., 2020，作者警示此超快時程伴隨品質風險）。\n- 多資料庫智慧推薦： 輔助工具（如 SearchSmart）可橫跨 95 個 學術資料庫推薦最佳檢索來源。\n- 質性發現與生態矩陣：\n- 全流程工具滲透（Table 1 & Table 2）：\n- Elicit 與 ChatGPT 能有效進行發散性頭腦風暴與初版 PICO 拆解；\n- Xtrct（語意搜尋）、Thalia（概念消歧義，如區分 GAD 是廣泛性焦慮症還是麩胺酸去羧酶）、CitationChaser（正反向引用網絡自動構建）；\n- Covidence（主動學習變體依相關性排序）、Rayyan（PICO 四類語詞過濾）、DistillerSR（需少量樣本訓練的已驗證機器學習工具）；\n- RobotReviewer 能自動化提取 RCT 之 PICO 並預評 Cochrane Risk of Bias；ChatPDF / Humata / HeyGPT 等 PDF 互動工具支援以對話形式抽取樣本量與結局變項；\n- Scite.ai 與 Consensus 能為生成內容提供智慧引用追溯與科學共識比對；ChatGPT 能輔助編寫 R/Python 統計分析程式碼（如逐步羅吉斯迴歸）。\n- 核心實務定調： 現階段任何單一 AI 工具皆未具備獨立完成 SLR 的充分效度，必須依賴「人機協同（Human-in-the-loop）」作為品質控制樞紐。\n\n## 5. 批判性審視與方法學盲點 (Critical Limitations)\n- 作者承認之限制：\n- 生態演進過快： AI 工具生態系迭代極為迅速（每週皆有新工具發布），本綜述提供的工具矩陣屬當前橫斷面觀察，無法作為永久性的定論指南。\n- 工具未經效度檢驗： 許多新興 LLM 工具（如 ChatPDF、ForeFront）尚未在同行評審文獻中完成獨立的精確度效度驗證（Unvalidated Status），存在未被量化的系統性誤差。\n- 報告指引缺失： 缺乏普遍接受的 AI 報告指引（PRISMA-AI 尚在制定中），導致原始文獻在報告 AI 使用時高度異質且缺乏標準化。\n- 審查者獨立批判（對抗性審稿視角）：\n- 【內部效度與實證檢驗缺失（缺乏客觀基準測試 Benchmark）】： 本文本質上屬於「工具功能盤點與觀點性指南」，完全缺乏對各工具宣稱效能的客觀基準測試。例如文中盛讚 ChatPDF 與 Humata 可抽取結局數據，卻未提供具體的抽取準確率、數值失真率（Extraction Error Rate）或與人工抽取的 Kappa 一致性係數，容易使初學者誤以為該類工具已具備開箱即用的絕對可靠性。\n- 【結構性生態偏差與資源不平等陷阱（Commercial Paywall & Reproducibility Crisis）】： 文中推薦的頂級工具多數為商用付費軟體（如 DistillerSR、Covidence、Elicit 進階版、OpenAI 付費 API）。作者雖在倫理章節簡要提及付費牆（Paywall），但並未深入批判商業封閉模型對「科學重現性（Reproducibility）」造成的致命打擊——若研究者採用專利演算法或隨時可能停更的商用 SaaS 工具，後續審查者根本無法重現當初的篩選與抽取管線。\n- 【確認偏誤與自動化順從（Automation Bias & Confirmation Bias）】： 作者雖然警示「使用者指令可能誘發偏好偏誤」，但低估了研究者在面臨時間壓力時對 AI 產出的「自動化偏誤（Automation Bias）」。在缺乏強制性對抗式校驗機制（如雙盲比對）下，AI 輔助極易演變成偽裝成客觀證據的確認偏誤放大器。\n\n## 6. 對本研究 PROJECT.md 的直接啟發 (Actionable Insights)\n- 對 RQ1（教學設計與鷹架）的啟發：\n- 工具矩陣的階梯化教學引導： 可直接吸收 Fabiano 等人劃分的「五大階段工具矩陣」，為修課碩士生設計文獻探討的「漸進式鷹架任務清單」——第一階段禁止使用通用對話，限定使用 Elicit / Consensus 進行問題收斂與檢索式拓展；第二階段使用結構化模板輔助閱讀；避免學生在起步階段即濫用 ChatGPT 進行無意義的全文偽造。\n- 納入 PRISMA-AI 的方法學透明度要求： 要求學生在 11 月口試的 Chapter 3（研究方法）中，明確開闢一節揭露「AI 協作工具使用清單、提示詞版本、參數設定與人工驗證流程」，將工具使用轉化為研究方法學嚴謹度的加分項。\n- 對 RQ2（認知轉變與歷程）的啟發：\n- 理解「學習曲線 vs 效率回報」的認知負荷動態： Fabiano 特別指出「每種工具都有獨特的學習曲線，初期可能反而降低效率」。這對我們解釋學生在每週日記（`04_research_data/diaries/`）前期的挫折感與外在認知負荷上升提供了強力的理論參照點——初期的高負荷源於工具適應，後期才轉化為文獻深化的相關認知負荷。\n- 對 RQ3（人機協作瓶頸與幻覺障礙）的啟發：\n- 建立「反幻覺驗證 SOP（Anti-Confabulation SOP）」： 吸收 Fabiano 提出的概念，將「可追溯性（Traceability）」作為課堂實作的核心規範。要求學生凡是引用 AI 抽取的論點，必須強制透過 Scite.ai 或原文 Markdown 檢索錨定真實頁碼，直接破解學生「無法辨識假引用」與「被動接收輸出」的質性障礙。\n- 本研究可推進的空間（Research Gap）：\n- Fabiano 等人討論的工具全為「離線散裝的商用第三方 Web 工具」，各工具之間資料孤島嚴重，學生必須在不同網站間手動複製貼上。我們的論文實踐（PROJECT.md）所建構的「本機整合式 RAG 向量檢索 + MCP 工具鏈 + PRISMA 追蹤機制」正好填補了這個巨大鴻溝——實現所有文獻集中於本機工作區、完全可重現、零雲端隱私外洩且工具鏈無縫串接的下一代學術研究架構！\n\n## 7. 重要原文引述與出處錨點 (Key Quotes & Anchors)\n1. *\"AI tools have the potential to automate many of the routine and time‐consuming processes involved in traditional manual reviews, and to also assist with the writing and editing of the final manuscript, with unprecedented efficiency in the complex and numerous steps of systematic reviews, but at the same time with associated risks.\"*\n2. *\"— Section: Background, p. 2.\"*\n3. *\"Authors should always report all AI tools that have been used at each stage of the evidence synthesis process, the procedures used to ensure quality check, and detail settings and parameters of AI tools to ensure replicability as part of reporting in methods.\"*\n4. *\"— Section: Risks and limitations of AI tools, p. 8.\"*\n5. *\"Despite their potential benefits to efficiency and comprehensiveness, it is important to remember that these tools should only ever be guided from and used as a supplement to human content and clinical insight, quality check, manual review, writing, and evaluation.\"*\n6. *\"— Section: Conclusion, p. 9.\"*\n", "dim1": "- 標準引用 (APA 7th)： Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. *JCPP Advances*, 4(2), e12234. https://doi.org/10.1002/jcv2.12234\n- 研究領域： 臨床流行病學 / 證據綜合方法學 (Evidence Synthesis Methodology) / 精神醫學與心理健康\n- 原始文件路徑： `01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md`", "dim2": "- 核心研究問題：\n- 面對指數型增長與高度異質複雜的學術文獻量，現有新興 AI 及大型語言模型（LLM）工具如何應用於文獻回顧（SLR）五大標準步驟（問題建構、文獻檢索、品質評估、證據總結、結果解釋）以最大化執行效率？\n- 在整合各類 AI 工具時，如何辨識並防範潛在的方法學偏差、資料黑盒子、捏造幻覺（Confabulation/Hallucination）與倫理歸責風險，以確保證據綜合的透明度、再現性與可信度？\n- 支撐理論框架：\n- 提供 SLR 生命週期的結構化映射骨幹（Framing the question, Finding relevant studies, Quality assessment, Summarizing evidence, Interpreting findings）。\n- 闡明以 Token、Self-Attention 與上下文關聯為基底的語意解析機制，作為現代 SLR 自動化工具（如 ChatGPT、ChatPDF 等）理解非結構化醫學與科學文本的技術底層。\n- 作為評估 AI 介入後方法學透明度、偏誤報告與再現性治理的規準架構。", "dim3": "- 研究方法： 方法學敘事性綜述與工具生態系評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。\n- 研究對象與樣本量：\n- 系統性盤點並分類評估了 23 款 應用於學術文獻回顧各階段的代表性專用 AI/NLP 工具與大型語言模型（涵蓋 ChatGPT、Elicit、DistillerSR、Covidence、Rayyan、RobotReviewer、ChatPDF、Scite.ai、Consensus、CitationChaser 等）。\n- 建構了橫跨 9 大文稿產出環節（Research question, Search key, Screening, Data extraction, Introduction, Abstract, Methods, Results, Discussion）的工具對應矩陣（Correlation Matrix, Table 2）。\n- 研究情境： 特別以精神醫學與兒童青少年心理健康領域為實務切入情境（強調診斷標準異質、病程波動、長未治療期等高複雜度背景下的文獻回顧挑戰）。\n- 測量/評估架構：\n- 依據 Cochrane Handbook、PRISMA 2020、PICO 架構及 ICMJE 作者署名準則，對各工具之「功能適用性」、「文獻追溯性（Traceability）」與「倫理合規性」進行多維度質性審查。", "dim4": "- 量化統計結論：\n- 本文屬於方法學綜述（Methodological Review），未進行初級量化實驗或元分析效果量（Effect Size）計算（原文未提供初級統計數值如 $F/t/p$ 或 $\\eta_p^2$），但引述並錨定了關鍵基準數據：\n- 傳統 SLR 基準耗時： 從計畫註冊（Protocol registration）到正式出版平均耗時 67 週（約 1.3 年，範圍自 6 個月至 3 年，引自 Borah et al., 2017）。\n- AI 工具極限宣稱： 在高度自動化工具鏈輔助下，宣稱最快可將回顧週期極端縮短至 2 週（引自 Clark et al., 2020，作者警示此超快時程伴隨品質風險）。\n- 多資料庫智慧推薦： 輔助工具（如 SearchSmart）可橫跨 95 個 學術資料庫推薦最佳檢索來源。\n- 質性發現與生態矩陣：\n- 全流程工具滲透（Table 1 & Table 2）：\n- Elicit 與 ChatGPT 能有效進行發散性頭腦風暴與初版 PICO 拆解；\n- Xtrct（語意搜尋）、Thalia（概念消歧義，如區分 GAD 是廣泛性焦慮症還是麩胺酸去羧酶）、CitationChaser（正反向引用網絡自動構建）；\n- Covidence（主動學習變體依相關性排序）、Rayyan（PICO 四類語詞過濾）、DistillerSR（需少量樣本訓練的已驗證機器學習工具）；\n- RobotReviewer 能自動化提取 RCT 之 PICO 並預評 Cochrane Risk of Bias；ChatPDF / Humata / HeyGPT 等 PDF 互動工具支援以對話形式抽取樣本量與結局變項；\n- Scite.ai 與 Consensus 能為生成內容提供智慧引用追溯與科學共識比對；ChatGPT 能輔助編寫 R/Python 統計分析程式碼（如逐步羅吉斯迴歸）。\n- 核心實務定調： 現階段任何單一 AI 工具皆未具備獨立完成 SLR 的充分效度，必須依賴「人機協同（Human-in-the-loop）」作為品質控制樞紐。", "dim5": "- 作者承認之限制：\n- 生態演進過快： AI 工具生態系迭代極為迅速（每週皆有新工具發布），本綜述提供的工具矩陣屬當前橫斷面觀察，無法作為永久性的定論指南。\n- 工具未經效度檢驗： 許多新興 LLM 工具（如 ChatPDF、ForeFront）尚未在同行評審文獻中完成獨立的精確度效度驗證（Unvalidated Status），存在未被量化的系統性誤差。\n- 報告指引缺失： 缺乏普遍接受的 AI 報告指引（PRISMA-AI 尚在制定中），導致原始文獻在報告 AI 使用時高度異質且缺乏標準化。\n- 審查者獨立批判（對抗性審稿視角）：\n- 【內部效度與實證檢驗缺失（缺乏客觀基準測試 Benchmark）】： 本文本質上屬於「工具功能盤點與觀點性指南」，完全缺乏對各工具宣稱效能的客觀基準測試。例如文中盛讚 ChatPDF 與 Humata 可抽取結局數據，卻未提供具體的抽取準確率、數值失真率（Extraction Error Rate）或與人工抽取的 Kappa 一致性係數，容易使初學者誤以為該類工具已具備開箱即用的絕對可靠性。\n- 【結構性生態偏差與資源不平等陷阱（Commercial Paywall & Reproducibility Crisis）】： 文中推薦的頂級工具多數為商用付費軟體（如 DistillerSR、Covidence、Elicit 進階版、OpenAI 付費 API）。作者雖在倫理章節簡要提及付費牆（Paywall），但並未深入批判商業封閉模型對「科學重現性（Reproducibility）」造成的致命打擊——若研究者採用專利演算法或隨時可能停更的商用 SaaS 工具，後續審查者根本無法重現當初的篩選與抽取管線。\n- 【確認偏誤與自動化順從（Automation Bias & Confirmation Bias）】： 作者雖然警示「使用者指令可能誘發偏好偏誤」，但低估了研究者在面臨時間壓力時對 AI 產出的「自動化偏誤（Automation Bias）」。在缺乏強制性對抗式校驗機制（如雙盲比對）下，AI 輔助極易演變成偽裝成客觀證據的確認偏誤放大器。", "dim6": "- 對 RQ1（教學設計與鷹架）的啟發：\n- 工具矩陣的階梯化教學引導： 可直接吸收 Fabiano 等人劃分的「五大階段工具矩陣」，為修課碩士生設計文獻探討的「漸進式鷹架任務清單」——第一階段禁止使用通用對話，限定使用 Elicit / Consensus 進行問題收斂與檢索式拓展；第二階段使用結構化模板輔助閱讀；避免學生在起步階段即濫用 ChatGPT 進行無意義的全文偽造。\n- 納入 PRISMA-AI 的方法學透明度要求： 要求學生在 11 月口試的 Chapter 3（研究方法）中，明確開闢一節揭露「AI 協作工具使用清單、提示詞版本、參數設定與人工驗證流程」，將工具使用轉化為研究方法學嚴謹度的加分項。\n- 對 RQ2（認知轉變與歷程）的啟發：\n- 理解「學習曲線 vs 效率回報」的認知負荷動態： Fabiano 特別指出「每種工具都有獨特的學習曲線，初期可能反而降低效率」。這對我們解釋學生在每週日記（`04_research_data/diaries/`）前期的挫折感與外在認知負荷上升提供了強力的理論參照點——初期的高負荷源於工具適應，後期才轉化為文獻深化的相關認知負荷。\n- 對 RQ3（人機協作瓶頸與幻覺障礙）的啟發：\n- 建立「反幻覺驗證 SOP（Anti-Confabulation SOP）」： 吸收 Fabiano 提出的概念，將「可追溯性（Traceability）」作為課堂實作的核心規範。要求學生凡是引用 AI 抽取的論點，必須強制透過 Scite.ai 或原文 Markdown 檢索錨定真實頁碼，直接破解學生「無法辨識假引用」與「被動接收輸出」的質性障礙。\n- 本研究可推進的空間（Research Gap）：\n- Fabiano 等人討論的工具全為「離線散裝的商用第三方 Web 工具」，各工具之間資料孤島嚴重，學生必須在不同網站間手動複製貼上。我們的論文實踐（PROJECT.md）所建構的「本機整合式 RAG 向量檢索 + MCP 工具鏈 + PRISMA 追蹤機制」正好填補了這個巨大鴻溝——實現所有文獻集中於本機工作區、完全可重現、零雲端隱私外洩且工具鏈無縫串接的下一代學術研究架構！", "dim7": "1. *\"AI tools have the potential to automate many of the routine and time‐consuming processes involved in traditional manual reviews, and to also assist with the writing and editing of the final manuscript, with unprecedented efficiency in the complex and numerous steps of systematic reviews, but at the same time with associated risks.\"*\n2. *\"— Section: Background, p. 2.\"*\n3. *\"Authors should always report all AI tools that have been used at each stage of the evidence synthesis process, the procedures used to ensure quality check, and detail settings and parameters of AI tools to ensure replicability as part of reporting in methods.\"*\n4. *\"— Section: Risks and limitations of AI tools, p. 8.\"*\n5. *\"Despite their potential benefits to efficiency and comprehensiveness, it is important to remember that these tools should only ever be guided from and used as a supplement to human content and clinical insight, quality check, manual review, writing, and evaluation.\"*\n6. *\"— Section: Conclusion, p. 9.\"*"}], "completed_papers": [{"filename": "2024_Fabiano_How_to_optimize_the_systematic_revi.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md", "stem": "2024_Fabiano_How_to_optimize_the_systematic_revi", "title": "2024 Fabiano How to optimize the systematic revi", "size_kb": 59.5, "mtime": "2026-10-01 22:12", "card": {"filename": "card_2024_Fabiano_AI_SLR_Optimization.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/02_notes/cards/card_2024_Fabiano_AI_SLR_Optimization.md", "mtime": "2026-10-09 16:44", "bibtex_key": "fabiano2024optimize", "title": "How to optimize the systematic review process using AI tools", "first_author": "Fabiano, Nicholas", "year": "2024", "journal": "JCPP Advances", "doi": "https://doi.org/10.1002/jcv2.12234", "source_md": "01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md", "tags": ["AI_Tools", "Systematic_Literature_Review", "Evidence_Synthesis", "Large_Language_Models", "Workflow_Optimization"], "created_date": "2026-10-09", "raw_content": "---\ntype: literature_card\ncard_version: 1.0\nbibtex_key: fabiano2024optimize\ntitle: \"How to optimize the systematic review process using AI tools\"\nfirst_author: \"Fabiano, Nicholas\"\nyear: 2024\njournal: \"JCPP Advances\"\ndoi: \"https://doi.org/10.1002/jcv2.12234\"\nsource_md: \"01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md\"\ntags: [AI_Tools, Systematic_Literature_Review, Evidence_Synthesis, Large_Language_Models, Workflow_Optimization]\ncreated_date: 2026-10-09\n---\n\n# 文獻卡片：Fabiano, Nicholas (2024) - How to optimize the systematic review process using AI tools\n\n## 1. 文獻元數據與引用標識 (Metadata)\n- 標準引用 (APA 7th)： Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. *JCPP Advances*, 4(2), e12234. https://doi.org/10.1002/jcv2.12234\n- 研究領域： 臨床流行病學 / 證據綜合方法學 (Evidence Synthesis Methodology) / 精神醫學與心理健康\n- 原始文件路徑： `01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md`\n\n## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)\n- 核心研究問題：\n- 面對指數型增長與高度異質複雜的學術文獻量，現有新興 AI 及大型語言模型（LLM）工具如何應用於文獻回顧（SLR）五大標準步驟（問題建構、文獻檢索、品質評估、證據總結、結果解釋）以最大化執行效率？\n- 在整合各類 AI 工具時，如何辨識並防範潛在的方法學偏差、資料黑盒子、捏造幻覺（Confabulation/Hallucination）與倫理歸責風險，以確保證據綜合的透明度、再現性與可信度？\n- 支撐理論框架：\n- 提供 SLR 生命週期的結構化映射骨幹（Framing the question, Finding relevant studies, Quality assessment, Summarizing evidence, Interpreting findings）。\n- 闡明以 Token、Self-Attention 與上下文關聯為基底的語意解析機制，作為現代 SLR 自動化工具（如 ChatGPT、ChatPDF 等）理解非結構化醫學與科學文本的技術底層。\n- 作為評估 AI 介入後方法學透明度、偏誤報告與再現性治理的規準架構。\n\n## 3. 研究設計與實證方法論 (Methodology & Context)\n- 研究方法： 方法學敘事性綜述與工具生態系評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。\n- 研究對象與樣本量：\n- 系統性盤點並分類評估了 23 款 應用於學術文獻回顧各階段的代表性專用 AI/NLP 工具與大型語言模型（涵蓋 ChatGPT、Elicit、DistillerSR、Covidence、Rayyan、RobotReviewer、ChatPDF、Scite.ai、Consensus、CitationChaser 等）。\n- 建構了橫跨 9 大文稿產出環節（Research question, Search key, Screening, Data extraction, Introduction, Abstract, Methods, Results, Discussion）的工具對應矩陣（Correlation Matrix, Table 2）。\n- 研究情境： 特別以精神醫學與兒童青少年心理健康領域為實務切入情境（強調診斷標準異質、病程波動、長未治療期等高複雜度背景下的文獻回顧挑戰）。\n- 測量/評估架構：\n- 依據 Cochrane Handbook、PRISMA 2020、PICO 架構及 ICMJE 作者署名準則，對各工具之「功能適用性」、「文獻追溯性（Traceability）」與「倫理合規性」進行多維度質性審查。\n\n## 4. 關鍵實證數據與核心發現 (Empirical Findings)\n- 量化統計結論：\n- 本文屬於方法學綜述（Methodological Review），未進行初級量化實驗或元分析效果量（Effect Size）計算（原文未提供初級統計數值如 $F/t/p$ 或 $\\eta_p^2$），但引述並錨定了關鍵基準數據：\n- 傳統 SLR 基準耗時： 從計畫註冊（Protocol registration）到正式出版平均耗時 67 週（約 1.3 年，範圍自 6 個月至 3 年，引自 Borah et al., 2017）。\n- AI 工具極限宣稱： 在高度自動化工具鏈輔助下，宣稱最快可將回顧週期極端縮短至 2 週（引自 Clark et al., 2020，作者警示此超快時程伴隨品質風險）。\n- 多資料庫智慧推薦： 輔助工具（如 SearchSmart）可橫跨 95 個 學術資料庫推薦最佳檢索來源。\n- 質性發現與生態矩陣：\n- 全流程工具滲透（Table 1 & Table 2）：\n- Elicit 與 ChatGPT 能有效進行發散性頭腦風暴與初版 PICO 拆解；\n- Xtrct（語意搜尋）、Thalia（概念消歧義，如區分 GAD 是廣泛性焦慮症還是麩胺酸去羧酶）、CitationChaser（正反向引用網絡自動構建）；\n- Covidence（主動學習變體依相關性排序）、Rayyan（PICO 四類語詞過濾）、DistillerSR（需少量樣本訓練的已驗證機器學習工具）；\n- RobotReviewer 能自動化提取 RCT 之 PICO 並預評 Cochrane Risk of Bias；ChatPDF / Humata / HeyGPT 等 PDF 互動工具支援以對話形式抽取樣本量與結局變項；\n- Scite.ai 與 Consensus 能為生成內容提供智慧引用追溯與科學共識比對；ChatGPT 能輔助編寫 R/Python 統計分析程式碼（如逐步羅吉斯迴歸）。\n- 核心實務定調： 現階段任何單一 AI 工具皆未具備獨立完成 SLR 的充分效度，必須依賴「人機協同（Human-in-the-loop）」作為品質控制樞紐。\n\n## 5. 批判性審視與方法學盲點 (Critical Limitations)\n- 作者承認之限制：\n- 生態演進過快： AI 工具生態系迭代極為迅速（每週皆有新工具發布），本綜述提供的工具矩陣屬當前橫斷面觀察，無法作為永久性的定論指南。\n- 工具未經效度檢驗： 許多新興 LLM 工具（如 ChatPDF、ForeFront）尚未在同行評審文獻中完成獨立的精確度效度驗證（Unvalidated Status），存在未被量化的系統性誤差。\n- 報告指引缺失： 缺乏普遍接受的 AI 報告指引（PRISMA-AI 尚在制定中），導致原始文獻在報告 AI 使用時高度異質且缺乏標準化。\n- 審查者獨立批判（對抗性審稿視角）：\n- 【內部效度與實證檢驗缺失（缺乏客觀基準測試 Benchmark）】： 本文本質上屬於「工具功能盤點與觀點性指南」，完全缺乏對各工具宣稱效能的客觀基準測試。例如文中盛讚 ChatPDF 與 Humata 可抽取結局數據，卻未提供具體的抽取準確率、數值失真率（Extraction Error Rate）或與人工抽取的 Kappa 一致性係數，容易使初學者誤以為該類工具已具備開箱即用的絕對可靠性。\n- 【結構性生態偏差與資源不平等陷阱（Commercial Paywall & Reproducibility Crisis）】： 文中推薦的頂級工具多數為商用付費軟體（如 DistillerSR、Covidence、Elicit 進階版、OpenAI 付費 API）。作者雖在倫理章節簡要提及付費牆（Paywall），但並未深入批判商業封閉模型對「科學重現性（Reproducibility）」造成的致命打擊——若研究者採用專利演算法或隨時可能停更的商用 SaaS 工具，後續審查者根本無法重現當初的篩選與抽取管線。\n- 【確認偏誤與自動化順從（Automation Bias & Confirmation Bias）】： 作者雖然警示「使用者指令可能誘發偏好偏誤」，但低估了研究者在面臨時間壓力時對 AI 產出的「自動化偏誤（Automation Bias）」。在缺乏強制性對抗式校驗機制（如雙盲比對）下，AI 輔助極易演變成偽裝成客觀證據的確認偏誤放大器。\n\n## 6. 對本研究 PROJECT.md 的直接啟發 (Actionable Insights)\n- 對 RQ1（教學設計與鷹架）的啟發：\n- 工具矩陣的階梯化教學引導： 可直接吸收 Fabiano 等人劃分的「五大階段工具矩陣」，為修課碩士生設計文獻探討的「漸進式鷹架任務清單」——第一階段禁止使用通用對話，限定使用 Elicit / Consensus 進行問題收斂與檢索式拓展；第二階段使用結構化模板輔助閱讀；避免學生在起步階段即濫用 ChatGPT 進行無意義的全文偽造。\n- 納入 PRISMA-AI 的方法學透明度要求： 要求學生在 11 月口試的 Chapter 3（研究方法）中，明確開闢一節揭露「AI 協作工具使用清單、提示詞版本、參數設定與人工驗證流程」，將工具使用轉化為研究方法學嚴謹度的加分項。\n- 對 RQ2（認知轉變與歷程）的啟發：\n- 理解「學習曲線 vs 效率回報」的認知負荷動態： Fabiano 特別指出「每種工具都有獨特的學習曲線，初期可能反而降低效率」。這對我們解釋學生在每週日記（`04_research_data/diaries/`）前期的挫折感與外在認知負荷上升提供了強力的理論參照點——初期的高負荷源於工具適應，後期才轉化為文獻深化的相關認知負荷。\n- 對 RQ3（人機協作瓶頸與幻覺障礙）的啟發：\n- 建立「反幻覺驗證 SOP（Anti-Confabulation SOP）」： 吸收 Fabiano 提出的概念，將「可追溯性（Traceability）」作為課堂實作的核心規範。要求學生凡是引用 AI 抽取的論點，必須強制透過 Scite.ai 或原文 Markdown 檢索錨定真實頁碼，直接破解學生「無法辨識假引用」與「被動接收輸出」的質性障礙。\n- 本研究可推進的空間（Research Gap）：\n- Fabiano 等人討論的工具全為「離線散裝的商用第三方 Web 工具」，各工具之間資料孤島嚴重，學生必須在不同網站間手動複製貼上。我們的論文實踐（PROJECT.md）所建構的「本機整合式 RAG 向量檢索 + MCP 工具鏈 + PRISMA 追蹤機制」正好填補了這個巨大鴻溝——實現所有文獻集中於本機工作區、完全可重現、零雲端隱私外洩且工具鏈無縫串接的下一代學術研究架構！\n\n## 7. 重要原文引述與出處錨點 (Key Quotes & Anchors)\n1. *\"AI tools have the potential to automate many of the routine and time‐consuming processes involved in traditional manual reviews, and to also assist with the writing and editing of the final manuscript, with unprecedented efficiency in the complex and numerous steps of systematic reviews, but at the same time with associated risks.\"*\n2. *\"— Section: Background, p. 2.\"*\n3. *\"Authors should always report all AI tools that have been used at each stage of the evidence synthesis process, the procedures used to ensure quality check, and detail settings and parameters of AI tools to ensure replicability as part of reporting in methods.\"*\n4. *\"— Section: Risks and limitations of AI tools, p. 8.\"*\n5. *\"Despite their potential benefits to efficiency and comprehensiveness, it is important to remember that these tools should only ever be guided from and used as a supplement to human content and clinical insight, quality check, manual review, writing, and evaluation.\"*\n6. *\"— Section: Conclusion, p. 9.\"*\n", "dim1": "- 標準引用 (APA 7th)： Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. *JCPP Advances*, 4(2), e12234. https://doi.org/10.1002/jcv2.12234\n- 研究領域： 臨床流行病學 / 證據綜合方法學 (Evidence Synthesis Methodology) / 精神醫學與心理健康\n- 原始文件路徑： `01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md`", "dim2": "- 核心研究問題：\n- 面對指數型增長與高度異質複雜的學術文獻量，現有新興 AI 及大型語言模型（LLM）工具如何應用於文獻回顧（SLR）五大標準步驟（問題建構、文獻檢索、品質評估、證據總結、結果解釋）以最大化執行效率？\n- 在整合各類 AI 工具時，如何辨識並防範潛在的方法學偏差、資料黑盒子、捏造幻覺（Confabulation/Hallucination）與倫理歸責風險，以確保證據綜合的透明度、再現性與可信度？\n- 支撐理論框架：\n- 提供 SLR 生命週期的結構化映射骨幹（Framing the question, Finding relevant studies, Quality assessment, Summarizing evidence, Interpreting findings）。\n- 闡明以 Token、Self-Attention 與上下文關聯為基底的語意解析機制，作為現代 SLR 自動化工具（如 ChatGPT、ChatPDF 等）理解非結構化醫學與科學文本的技術底層。\n- 作為評估 AI 介入後方法學透明度、偏誤報告與再現性治理的規準架構。", "dim3": "- 研究方法： 方法學敘事性綜述與工具生態系評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。\n- 研究對象與樣本量：\n- 系統性盤點並分類評估了 23 款 應用於學術文獻回顧各階段的代表性專用 AI/NLP 工具與大型語言模型（涵蓋 ChatGPT、Elicit、DistillerSR、Covidence、Rayyan、RobotReviewer、ChatPDF、Scite.ai、Consensus、CitationChaser 等）。\n- 建構了橫跨 9 大文稿產出環節（Research question, Search key, Screening, Data extraction, Introduction, Abstract, Methods, Results, Discussion）的工具對應矩陣（Correlation Matrix, Table 2）。\n- 研究情境： 特別以精神醫學與兒童青少年心理健康領域為實務切入情境（強調診斷標準異質、病程波動、長未治療期等高複雜度背景下的文獻回顧挑戰）。\n- 測量/評估架構：\n- 依據 Cochrane Handbook、PRISMA 2020、PICO 架構及 ICMJE 作者署名準則，對各工具之「功能適用性」、「文獻追溯性（Traceability）」與「倫理合規性」進行多維度質性審查。", "dim4": "- 量化統計結論：\n- 本文屬於方法學綜述（Methodological Review），未進行初級量化實驗或元分析效果量（Effect Size）計算（原文未提供初級統計數值如 $F/t/p$ 或 $\\eta_p^2$），但引述並錨定了關鍵基準數據：\n- 傳統 SLR 基準耗時： 從計畫註冊（Protocol registration）到正式出版平均耗時 67 週（約 1.3 年，範圍自 6 個月至 3 年，引自 Borah et al., 2017）。\n- AI 工具極限宣稱： 在高度自動化工具鏈輔助下，宣稱最快可將回顧週期極端縮短至 2 週（引自 Clark et al., 2020，作者警示此超快時程伴隨品質風險）。\n- 多資料庫智慧推薦： 輔助工具（如 SearchSmart）可橫跨 95 個 學術資料庫推薦最佳檢索來源。\n- 質性發現與生態矩陣：\n- 全流程工具滲透（Table 1 & Table 2）：\n- Elicit 與 ChatGPT 能有效進行發散性頭腦風暴與初版 PICO 拆解；\n- Xtrct（語意搜尋）、Thalia（概念消歧義，如區分 GAD 是廣泛性焦慮症還是麩胺酸去羧酶）、CitationChaser（正反向引用網絡自動構建）；\n- Covidence（主動學習變體依相關性排序）、Rayyan（PICO 四類語詞過濾）、DistillerSR（需少量樣本訓練的已驗證機器學習工具）；\n- RobotReviewer 能自動化提取 RCT 之 PICO 並預評 Cochrane Risk of Bias；ChatPDF / Humata / HeyGPT 等 PDF 互動工具支援以對話形式抽取樣本量與結局變項；\n- Scite.ai 與 Consensus 能為生成內容提供智慧引用追溯與科學共識比對；ChatGPT 能輔助編寫 R/Python 統計分析程式碼（如逐步羅吉斯迴歸）。\n- 核心實務定調： 現階段任何單一 AI 工具皆未具備獨立完成 SLR 的充分效度，必須依賴「人機協同（Human-in-the-loop）」作為品質控制樞紐。", "dim5": "- 作者承認之限制：\n- 生態演進過快： AI 工具生態系迭代極為迅速（每週皆有新工具發布），本綜述提供的工具矩陣屬當前橫斷面觀察，無法作為永久性的定論指南。\n- 工具未經效度檢驗： 許多新興 LLM 工具（如 ChatPDF、ForeFront）尚未在同行評審文獻中完成獨立的精確度效度驗證（Unvalidated Status），存在未被量化的系統性誤差。\n- 報告指引缺失： 缺乏普遍接受的 AI 報告指引（PRISMA-AI 尚在制定中），導致原始文獻在報告 AI 使用時高度異質且缺乏標準化。\n- 審查者獨立批判（對抗性審稿視角）：\n- 【內部效度與實證檢驗缺失（缺乏客觀基準測試 Benchmark）】： 本文本質上屬於「工具功能盤點與觀點性指南」，完全缺乏對各工具宣稱效能的客觀基準測試。例如文中盛讚 ChatPDF 與 Humata 可抽取結局數據，卻未提供具體的抽取準確率、數值失真率（Extraction Error Rate）或與人工抽取的 Kappa 一致性係數，容易使初學者誤以為該類工具已具備開箱即用的絕對可靠性。\n- 【結構性生態偏差與資源不平等陷阱（Commercial Paywall & Reproducibility Crisis）】： 文中推薦的頂級工具多數為商用付費軟體（如 DistillerSR、Covidence、Elicit 進階版、OpenAI 付費 API）。作者雖在倫理章節簡要提及付費牆（Paywall），但並未深入批判商業封閉模型對「科學重現性（Reproducibility）」造成的致命打擊——若研究者採用專利演算法或隨時可能停更的商用 SaaS 工具，後續審查者根本無法重現當初的篩選與抽取管線。\n- 【確認偏誤與自動化順從（Automation Bias & Confirmation Bias）】： 作者雖然警示「使用者指令可能誘發偏好偏誤」，但低估了研究者在面臨時間壓力時對 AI 產出的「自動化偏誤（Automation Bias）」。在缺乏強制性對抗式校驗機制（如雙盲比對）下，AI 輔助極易演變成偽裝成客觀證據的確認偏誤放大器。", "dim6": "- 對 RQ1（教學設計與鷹架）的啟發：\n- 工具矩陣的階梯化教學引導： 可直接吸收 Fabiano 等人劃分的「五大階段工具矩陣」，為修課碩士生設計文獻探討的「漸進式鷹架任務清單」——第一階段禁止使用通用對話，限定使用 Elicit / Consensus 進行問題收斂與檢索式拓展；第二階段使用結構化模板輔助閱讀；避免學生在起步階段即濫用 ChatGPT 進行無意義的全文偽造。\n- 納入 PRISMA-AI 的方法學透明度要求： 要求學生在 11 月口試的 Chapter 3（研究方法）中，明確開闢一節揭露「AI 協作工具使用清單、提示詞版本、參數設定與人工驗證流程」，將工具使用轉化為研究方法學嚴謹度的加分項。\n- 對 RQ2（認知轉變與歷程）的啟發：\n- 理解「學習曲線 vs 效率回報」的認知負荷動態： Fabiano 特別指出「每種工具都有獨特的學習曲線，初期可能反而降低效率」。這對我們解釋學生在每週日記（`04_research_data/diaries/`）前期的挫折感與外在認知負荷上升提供了強力的理論參照點——初期的高負荷源於工具適應，後期才轉化為文獻深化的相關認知負荷。\n- 對 RQ3（人機協作瓶頸與幻覺障礙）的啟發：\n- 建立「反幻覺驗證 SOP（Anti-Confabulation SOP）」： 吸收 Fabiano 提出的概念，將「可追溯性（Traceability）」作為課堂實作的核心規範。要求學生凡是引用 AI 抽取的論點，必須強制透過 Scite.ai 或原文 Markdown 檢索錨定真實頁碼，直接破解學生「無法辨識假引用」與「被動接收輸出」的質性障礙。\n- 本研究可推進的空間（Research Gap）：\n- Fabiano 等人討論的工具全為「離線散裝的商用第三方 Web 工具」，各工具之間資料孤島嚴重，學生必須在不同網站間手動複製貼上。我們的論文實踐（PROJECT.md）所建構的「本機整合式 RAG 向量檢索 + MCP 工具鏈 + PRISMA 追蹤機制」正好填補了這個巨大鴻溝——實現所有文獻集中於本機工作區、完全可重現、零雲端隱私外洩且工具鏈無縫串接的下一代學術研究架構！", "dim7": "1. *\"AI tools have the potential to automate many of the routine and time‐consuming processes involved in traditional manual reviews, and to also assist with the writing and editing of the final manuscript, with unprecedented efficiency in the complex and numerous steps of systematic reviews, but at the same time with associated risks.\"*\n2. *\"— Section: Background, p. 2.\"*\n3. *\"Authors should always report all AI tools that have been used at each stage of the evidence synthesis process, the procedures used to ensure quality check, and detail settings and parameters of AI tools to ensure replicability as part of reporting in methods.\"*\n4. *\"— Section: Risks and limitations of AI tools, p. 8.\"*\n5. *\"Despite their potential benefits to efficiency and comprehensiveness, it is important to remember that these tools should only ever be guided from and used as a supplement to human content and clinical insight, quality check, manual review, writing, and evaluation.\"*\n6. *\"— Section: Conclusion, p. 9.\"*"}}], "pending_papers": [{"filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md", "stem": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT", "title": "2023 Dwivedi Opinion Paper  “So what if ChatGPT", "size_kb": 518.2, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2023_Guo_Automated_Paper_Screening_for_Clini.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Guo_Automated_Paper_Screening_for_Clini.md", "stem": "2023_Guo_Automated_Paper_Screening_for_Clini", "title": "2023 Guo Automated Paper Screening for Clini", "size_kb": 30.7, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2023_Hämäläinen_Evaluating_Large_Language_Models_in.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Hämäläinen_Evaluating_Large_Language_Models_in.md", "stem": "2023_Hämäläinen_Evaluating_Large_Language_Models_in", "title": "2023 Hämäläinen Evaluating Large Language Models in", "size_kb": 116.2, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Qureshı_Are_ChatGPT_and_large_language_mode.md", "stem": "2023_Qureshı_Are_ChatGPT_and_large_language_mode", "title": "2023 Qureshı Are ChatGPT and large language mode", "size_kb": 19.5, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2023_Schmidt_A_narrative_review_of_recent_tools.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Schmidt_A_narrative_review_of_recent_tools.md", "stem": "2023_Schmidt_A_narrative_review_of_recent_tools", "title": "2023 Schmidt A narrative review of recent tools", "size_kb": 69.8, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2023_Wu_Do_AI_chatbots_improve_students_lea.md", "stem": "2023_Wu_Do_AI_chatbots_improve_students_lea", "title": "2023 Wu Do AI chatbots improve students lea", "size_kb": 77.1, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Akpan_Conversational_and_generative_artif.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Akpan_Conversational_and_generative_artif.md", "stem": "2024_Akpan_Conversational_and_generative_artif", "title": "2024 Akpan Conversational and generative artif", "size_kb": 114.6, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Alfredo_Human-centred_learning_analytics_an.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Alfredo_Human-centred_learning_analytics_an.md", "stem": "2024_Alfredo_Human-centred_learning_analytics_an", "title": "2024 Alfredo Human-centred learning analytics an", "size_kb": 193.2, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md", "stem": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific", "title": "2024 Atkinson Cheap, Quick, and Rigorous Artific", "size_kb": 58.7, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Bolaños_Artificial_intelligence_for_literat.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Bolaños_Artificial_intelligence_for_literat.md", "stem": "2024_Bolaños_Artificial_intelligence_for_literat", "title": "2024 Bolaños Artificial intelligence for literat", "size_kb": 161.6, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Butson_AI_and_its_implications_for_researc.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Butson_AI_and_its_implications_for_researc.md", "stem": "2024_Butson_AI_and_its_implications_for_researc", "title": "2024 Butson AI and its implications for researc", "size_kb": 56.3, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_de_Melo_Beyond_Topic_Modeling_Comparative.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_de_Melo_Beyond_Topic_Modeling_Comparative.md", "stem": "2024_de_Melo_Beyond_Topic_Modeling_Comparative", "title": "2024 de Melo Beyond Topic Modeling Comparative", "size_kb": 37.7, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Dennstädt_Title_and_abstract_screening_for_li.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Dennstädt_Title_and_abstract_screening_for_li.md", "stem": "2024_Dennstädt_Title_and_abstract_screening_for_li", "title": "2024 Dennstädt Title and abstract screening for li", "size_kb": 66.0, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Giannakos_The_promise_and_challenges_of_gener.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Giannakos_The_promise_and_challenges_of_gener.md", "stem": "2024_Giannakos_The_promise_and_challenges_of_gener", "title": "2024 Giannakos The promise and challenges of gener", "size_kb": 150.3, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md", "stem": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi", "title": "2024 Kulkarni The Future of Research in an Artifi", "size_kb": 131.2, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Li_Improving_the_TENOR_of_Labeling_Re.md", "stem": "2024_Li_Improving_the_TENOR_of_Labeling_Re", "title": "2024 Li Improving the TENOR of Labeling Re", "size_kb": 76.5, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Ofori-Boateng_Towards_the_automation_of_systemati.md", "stem": "2024_Ofori-Boateng_Towards_the_automation_of_systemati", "title": "2024 Ofori-Boateng Towards the automation of systemati", "size_kb": 170.3, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Sharma_Self‐regulation_and_shared_regulati.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Sharma_Self‐regulation_and_shared_regulati.md", "stem": "2024_Sharma_Self‐regulation_and_shared_regulati", "title": "2024 Sharma Self‐regulation and shared regulati", "size_kb": 154.9, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Yan_Promises_and_challenges_of_generati.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Yan_Promises_and_challenges_of_generati.md", "stem": "2024_Yan_Promises_and_challenges_of_generati", "title": "2024 Yan Promises and challenges of generati", "size_kb": 72.6, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2024_Zhou_Unveiling_Students’_Experiences_and.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2024_Zhou_Unveiling_Students’_Experiences_and.md", "stem": "2024_Zhou_Unveiling_Students’_Experiences_and", "title": "2024 Zhou Unveiling Students’ Experiences and", "size_kb": 64.6, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2025_Li_Large_Language_Models_Struggle_to_D.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2025_Li_Large_Language_Models_Struggle_to_D.md", "stem": "2025_Li_Large_Language_Models_Struggle_to_D", "title": "2025 Li Large Language Models Struggle to D", "size_kb": 89.1, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2025_Scherbakov_The_emergence_of_large_language_mod.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2025_Scherbakov_The_emergence_of_large_language_mod.md", "stem": "2025_Scherbakov_The_emergence_of_large_language_mod", "title": "2025 Scherbakov The emergence of large language mod", "size_kb": 83.7, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md", "stem": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo", "title": "2026 Kok-Shun Agentopic A Generative AI Agent Wo", "size_kb": 44.1, "mtime": "2026-10-01 22:12", "card": null}, {"filename": "2026_Xu_Agent_Skills_for_Large_Language_Mod.md", "filepath": "C:/Users/Leo/Documents/GitHub/my_thesis_workspace/01_papers/extracted_text/2026_Xu_Agent_Skills_for_Large_Language_Mod.md", "stem": "2026_Xu_Agent_Skills_for_Large_Language_Mod", "title": "2026 Xu Agent Skills for Large Language Mod", "size_kb": 47.7, "mtime": "2026-10-01 22:12", "card": null}]};
+    let activeCard = null;
+
+    function cleanMarkdownToPlain(text) {
+      if (!text) return "";
+      return text.split('\n')
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(l => l.replace(/^#+\s*/, ''))
+        .map(l => l.replace(/^[-*]\s*(\*[^*]+\*[:：]\s*|\*[^*]+\*[:：]\s*)?/, ''))
+        .map(l => l.replace(/^\d+[\.、]\s*/, ''))
+        .map(l => l.replace(/\*\*([^*]+)\*\*/g, '$1'))
+        .map(l => l.replace(/^["“”'](.*)["“”']$/, '$1'))
+        .join('\n');
+    }
+
+    function renderCompleted() {
+      const container = document.getElementById('completedList');
+      if (!HUB_DATA.cards || HUB_DATA.cards.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-white rounded-2xl border border-[#e2e8f0] text-[#64748b]">
+            目前尚未整理任何卡片。請從「待整理文獻清單」選取論文開始整理！
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = HUB_DATA.cards.map((c, i) => `
+        <div class="bg-white border border-[#e2e8f0] rounded-2xl p-5 shadow-xs hover:border-[#cbd5e1] transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#f0fdf4] text-[#166534] border border-[#bbf7d0]">
+                  已整理卡片
+                </span>
+                <span class="font-mono text-xs text-[#64748b]">${c.filename}</span>
+                <span class="text-[11px] text-[#94a3b8]">🕒 ${c.mtime}</span>
+              </div>
+              <h3 class="text-base font-bold text-[#0f172a]">${c.title || c.filename}</h3>
+              <div class="text-xs text-[#64748b] mt-1">
+                👤 作者：<span class="text-[#0f172a] font-medium">${c.first_author || '未標註'}</span> (${c.year || ''}) | 
+                📄 原文：<code class="text-[#2563eb] font-mono text-[11px]">${c.source_md || '無標籤'}</code>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openEditModal(${i})" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1e40af] border border-[#bfdbfe] transition flex items-center gap-1.5 shadow-xs">
+                ✏️ 再次閱讀並修改
+              </button>
+              <button type="button" onclick="copyCardMarkdown(${i})" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] transition flex items-center gap-1 shadow-xs">
+                📋 複製
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlight Preview (Dimension 6 Insights) -->
+          <div class="mt-3.5 pt-3 border-t border-[#f1f5f9] text-xs">
+            <div class="text-[#1e40af] font-semibold mb-1 flex items-center gap-1">
+              <span>💡 第六維度摘要（對自身研究的直接啟發）：</span>
+            </div>
+            <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-3 text-[#334155] leading-relaxed line-clamp-3 whitespace-pre-line">
+              ${cleanMarkdownToPlain(c.dim6).slice(0, 260) + '...' || '尚未撰寫啟發'}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPending() {
+      const container = document.getElementById('pendingList');
+      if (!HUB_DATA.pending_papers || HUB_DATA.pending_papers.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-2 p-8 text-center bg-white rounded-2xl border border-[#e2e8f0] text-[#166534]">
+            🎉 所有文獻皆已整理成標準卡片！
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = HUB_DATA.pending_papers.map((p, i) => `
+        <div class="bg-white border border-[#e2e8f0] rounded-2xl p-4.5 shadow-xs hover:border-[#cbd5e1] transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#fefce8] text-[#854d0e] border border-[#fef08a]">
+                待整理 (${p.size_kb} KB)
+              </span>
+              <span class="text-[11px] text-[#64748b] font-mono">${p.filename.split('_')[0] || ''}</span>
+            </div>
+            <h4 class="text-sm font-bold text-[#0f172a] leading-snug mb-1">${p.title}</h4>
+            <code class="block text-[11px] font-mono text-[#64748b] truncate mb-3">${p.filename}</code>
+          </div>
+
+          <div class="pt-3 border-t border-[#f1f5f9] flex items-center justify-between">
+            <span class="text-[11px] text-[#64748b]">尚未建立卡片</span>
+            <button type="button" onclick="copyPromptForPaper('${p.filename}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1e40af] border border-[#bfdbfe] transition flex items-center gap-1.5 shadow-xs">
+              🚀 複製建立指令
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      const cSec = document.getElementById('completedSection');
+      const pSec = document.getElementById('pendingSection');
+      const cBtn = document.getElementById('tabCompletedBtn');
+      const pBtn = document.getElementById('tabPendingBtn');
+
+      if (tab === 'completed') {
+        cSec.classList.remove('hidden');
+        pSec.classList.add('hidden');
+        cBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-[#f0fdf4] text-[#166534] border border-[#bbf7d0] transition flex items-center gap-2 shadow-xs";
+        pBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0] transition flex items-center gap-2 shadow-xs";
+      } else {
+        cSec.classList.add('hidden');
+        pSec.classList.remove('hidden');
+        cBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0] transition flex items-center gap-2 shadow-xs";
+        pBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-[#fefce8] text-[#854d0e] border border-[#fef08a] transition flex items-center gap-2 shadow-xs";
+      }
+    }
+
+    function openEditModal(idx) {
+      activeCard = HUB_DATA.cards[idx];
+      if (!activeCard) return;
+
+      document.getElementById('modalCardFilename').innerText = activeCard.filename;
+      document.getElementById('modalCardTitle').innerText = activeCard.title || activeCard.filename;
+
+      document.getElementById('editFirstAuthor').value = activeCard.first_author || '';
+      document.getElementById('editYear').value = activeCard.year || '';
+      document.getElementById('editBibtex').value = activeCard.bibtex_key || '';
+
+      document.getElementById('editDim2').value = cleanMarkdownToPlain(activeCard.dim2 || '');
+      document.getElementById('editDim3').value = cleanMarkdownToPlain(activeCard.dim3 || '');
+      document.getElementById('editDim4').value = cleanMarkdownToPlain(activeCard.dim4 || '');
+      document.getElementById('editDim5').value = cleanMarkdownToPlain(activeCard.dim5 || '');
+      document.getElementById('editDim6').value = cleanMarkdownToPlain(activeCard.dim6 || '');
+      document.getElementById('editDim7').value = cleanMarkdownToPlain(activeCard.dim7 || '');
+
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      activeCard = null;
+    }
+
+    function saveModalChanges() {
+      if (!activeCard) return;
+      activeCard.first_author = document.getElementById('editFirstAuthor').value;
+      activeCard.year = document.getElementById('editYear').value;
+      activeCard.bibtex_key = document.getElementById('editBibtex').value;
+
+      activeCard.dim2 = document.getElementById('editDim2').value;
+      activeCard.dim3 = document.getElementById('editDim3').value;
+      activeCard.dim4 = document.getElementById('editDim4').value;
+      activeCard.dim5 = document.getElementById('editDim5').value;
+      activeCard.dim6 = document.getElementById('editDim6').value;
+      activeCard.dim7 = document.getElementById('editDim7').value;
+
+      const updatedMd = rebuildMarkdown(activeCard);
+      activeCard.raw_content = updatedMd;
+
+      navigator.clipboard.writeText(updatedMd).then(() => {
+        showToast("✓ 卡片修改內容已複製到剪貼簿！可直接存檔。");
+      });
+
+      const blob = new Blob([updatedMd], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = activeCard.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      closeEditModal();
+      renderCompleted();
+    }
+
+    function formatPlainToBullets(plain) {
+      if (!plain || !plain.trim()) return "  - (未填寫)";
+      return plain.trim().split('\n')
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(l => l.startsWith('-') || l.startsWith('*') ? `  ${l}` : `  - ${l}`)
+        .join('\n');
+    }
+
+    function rebuildMarkdown(c) {
+      return `---
+type: literature_card
+card_version: 1.0
+bibtex_key: ${c.bibtex_key}
+title: "${c.title.replace(/"/g, '')}"
+first_author: "${c.first_author}"
+year: ${c.year}
+journal: "${c.journal.replace(/"/g, '')}"
+doi: "${c.doi}"
+source_md: "${c.source_md}"
+tags: [${c.tags.join(', ')}]
+created_date: ${c.created_date || '2026-10-09'}
+---
+
+# 文獻卡片：${c.first_author} (${c.year}) - ${c.title}
+
+## 1. 文獻元數據與引用標識 (Metadata)
+${c.dim1}
+
+## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)
+${formatPlainToBullets(c.dim2)}
+
+## 3. 研究設計與實證方法論 (Methodology & Context)
+${formatPlainToBullets(c.dim3)}
+
+## 4. 關鍵實證數據與核心發現 (Empirical Findings)
+${formatPlainToBullets(c.dim4)}
+
+## 5. 批判性審視與方法學盲點 (Critical Limitations)
+${formatPlainToBullets(c.dim5)}
+
+## 6. 對本研究 PROJECT.md 的直接啟發 (Actionable Insights)
+${formatPlainToBullets(c.dim6)}
+
+## 7. 重要原文引述與出處錨點 (Key Quotes & Anchors)
+${formatPlainToBullets(c.dim7)}
+`;
+    }
+
+    function copyCardMarkdown(idx) {
+      const c = HUB_DATA.cards[idx];
+      if (!c) return;
+      navigator.clipboard.writeText(c.raw_content).then(() => {
+        showToast(`✓ 已複製 ${c.filename} 的 Markdown！`);
+      });
+    }
+
+    function copyPromptForPaper(fn) {
+      const prompt = `請使用 academic-reading-card Skill，幫我為 01_papers/extracted_text/${fn} 產生審核面板，協助我進行數據核對並親筆撰寫第 6 維度，確認後存入 02_notes/cards/。`;
+      navigator.clipboard.writeText(prompt).then(() => {
+        showToast("✓ 已複製建立卡片提示詞！請貼入對話框發送。");
+      });
+    }
+
+    function filterLists() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!q) {
+        renderCompleted();
+        renderPending();
+        return;
+      }
+      const filteredCompleted = HUB_DATA.cards.filter(c => 
+        c.filename.toLowerCase().includes(q) || 
+        (c.title && c.title.toLowerCase().includes(q)) ||
+        (c.first_author && c.first_author.toLowerCase().includes(q))
+      );
+      const filteredPending = HUB_DATA.pending_papers.filter(p =>
+        p.filename.toLowerCase().includes(q) ||
+        (p.title && p.title.toLowerCase().includes(q))
+      );
+
+      const cContainer = document.getElementById('completedList');
+      cContainer.innerHTML = filteredCompleted.map((c, i) => `
+        <div class="bg-white border border-[#e2e8f0] rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-[#0f172a]">${c.title}</h3>
+            <button onclick="openEditModal(${i})" class="text-xs bg-[#eff6ff] text-[#1e40af] px-3 py-1.5 rounded-lg border border-[#bfdbfe]">修改</button>
+          </div>
+        </div>
+      `).join('') || '<div class="text-[#64748b] text-xs p-4">無符合之已整理卡片</div>';
+
+      const pContainer = document.getElementById('pendingList');
+      pContainer.innerHTML = filteredPending.map(p => `
+        <div class="bg-white border border-[#e2e8f0] rounded-2xl p-4">
+          <h4 class="font-bold text-[#0f172a] text-xs">${p.title}</h4>
+          <button onclick="copyPromptForPaper('${p.filename}')" class="mt-2 text-xs bg-[#eff6ff] text-[#1e40af] px-2.5 py-1 rounded border border-[#bfdbfe]">複製指令</button>
+        </div>
+      `).join('') || '<div class="text-[#64748b] text-xs p-4">無符合之待整理文獻</div>';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastBox').innerText = msg;
+      t.classList.remove('opacity-0', '-translate-y-16');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.remove('opacity-100', 'translate-y-0');
+        t.classList.add('-translate-y-16');
+      }, 3000);
+    }
+
+    function refreshData() {
+      showToast("請在終端機執行 python manage_cards.py --dashboard 更新資料");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCompleted();
+      renderPending();
+    });
+  </script>
+</body>
+</html>
