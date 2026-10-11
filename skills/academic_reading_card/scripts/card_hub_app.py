@@ -10,8 +10,26 @@ Academic Reading Card Hub & Multi-Field Editor
 import os
 import sys
 import re
+import json
 from pathlib import Path
 from datetime import datetime
+
+# 將 scripts 目錄加入 sys.path，以利調用 extract_pdf_to_md 與 paper_retriever_mcp
+_CURRENT_DIR = Path(__file__).resolve().parent
+_WORKSPACE_ROOT = _CURRENT_DIR.parent.parent.parent  # skills -> academic_reading_card -> scripts -> root
+_SCRIPTS_DIR = _WORKSPACE_ROOT / "scripts"
+if _SCRIPTS_DIR.exists() and str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+try:
+    import extract_pdf_to_md
+except Exception:
+    extract_pdf_to_md = None
+
+try:
+    import paper_retriever_mcp
+except Exception:
+    paper_retriever_mcp = None
 
 try:
     import streamlit as st
@@ -577,9 +595,11 @@ search_term = st.sidebar.text_input("🔍 關鍵字篩選", placeholder="輸入�
 st.title("學術文獻閱讀卡片庫維護與統計中心")
 st.caption("支援在瀏覽器中直接檢閱各維度子項目、編輯並自動回寫本機卡片。直接輸入純文字資料，系統會自動轉換為標準結構。")
 
-tab_completed, tab_pending = st.tabs([
+tab_completed, tab_pending, tab_pdf, tab_rag = st.tabs([
     f"🟢 已整理卡片庫 ({len(cards)} 篇)",
-    f"⏳ 待整理文獻清單 ({len(pending)} 篇)"
+    f"⏳ 待整理文獻清單 ({len(pending)} 篇)",
+    "📄 PDF 轉譯為 Markdown",
+    "🧠 RAG 向量索引庫維護"
 ])
 
 # ----------------------------------------------------
@@ -629,41 +649,41 @@ with tab_completed:
                 edit_dim2_rqs = st.text_area("研究試圖解答的核心問題", value=target_card.get("dim2_rqs", ""), height=120)
                 
                 st.markdown("<p class='field-hint'><b>子項目 2：支撐理論框架 (Theoretical Lens)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：論文採用的核心理論模型、架構及操作化解釋。")
+                st.caption("提示：論文採用的核心理論模型及操作化解釋。若為文獻綜述 (SLR)、技術工具開發或立場論文且原文無特定理論框架，請填寫「無特定單一理論框架」或「無」，切勿強行硬套。")
                 edit_dim2_theories = st.text_area("支撐理論模型與概念架構", value=target_card.get("dim2_theories", ""), height=120)
 
             # --- 第三維度 ---
             with st.expander("第三維度：研究設計與實證方法論 (Methodology & Context)", expanded=False):
                 st.markdown("<p class='field-hint'><b>子項目 1：研究方法 (Research Method)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：如準實驗設計、質性個案研究、問卷調查法、混合研究法或系統性文獻回顧等。")
+                st.caption("提示：如準實驗設計、質性個案研究、問卷調查法、混合研究法或系統性文獻回顧 (SLR / PRISMA) 等。")
                 edit_dim3_method = st.text_area("研究方法與設計類型", value=target_card.get("dim3_method", ""), height=70)
 
                 st.markdown("<p class='field-hint'><b>子項目 2：研究對象與樣本量 (Participants & Sample)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：樣本數 N、年齡、性別比例、修課或背景分佈。")
+                st.caption("提示：受試者樣本數 N、年齡、性別。若為文獻綜述請填寫「文獻樣本量：N = XX 篇」；若為概念論述或技術系統請填寫「不適用」。")
                 edit_dim3_sample = st.text_area("受試對象與樣本特徵", value=target_card.get("dim3_sample", ""), height=80)
 
                 st.markdown("<p class='field-hint'><b>子項目 3：研究情境 (Context & Setting)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：介入時間長度、實體課堂或線上實驗環境等。")
+                st.caption("提示：介入時間長度與環境。文獻綜述或桌面研究請填寫「不適用（桌面文獻回顧，無實體介入情境）」。")
                 edit_dim3_context = st.text_area("實驗/調查之具體情境與脈絡", value=target_card.get("dim3_context", ""), height=70)
 
                 st.markdown("<p class='field-hint'><b>子項目 4：測量工具與評估規準 (Instruments & Measures)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：具體使用的量表全稱、信度 Cronbach's α、效度指標或評估規準。")
+                st.caption("提示：具體量表全稱與信效度。若未使用心理量表（如質性訪談、系統日誌或文獻綜述）請填寫「無量表測量工具」或「不適用」，切勿捏造量表。")
                 edit_dim3_instruments = st.text_area("測量工具與信效度架構", value=target_card.get("dim3_instruments", ""), height=80)
 
             # --- 第四維度 ---
             with st.expander("第四維度：關鍵實證數據與核心發現 (Empirical Findings)", expanded=True):
                 st.markdown("<p class='field-hint'><b>子項目 1：量化統計結論 (Quantitative Findings)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：具體統計檢定值（如 F, t, p, 效果量 η_p^2, Cohen's d 等）。立場論文或綜述若無論證數據請如實註明。")
+                st.caption("提示：具體統計檢定值（如 F, t, p, 效果量 η_p^2 等）。純質性研究、立場文或非統計性綜述請誠實填寫「無量化統計檢定」，嚴禁虛構數值。")
                 edit_dim4_quantitative = st.text_area("量化統計指標與數據", value=target_card.get("dim4_quantitative", ""), height=120)
 
                 st.markdown("<p class='field-hint'><b>子項目 2：質性發現與核心主題 (Qualitative Findings / Key Themes)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：核心編碼主題（Themes）與關鍵質性脈絡、重要實證結論。")
+                st.caption("提示：核心編碼主題與關鍵質性脈絡。純量化實驗無質性資料請填寫「無質性編碼資料」。")
                 edit_dim4_qualitative = st.text_area("質性發現、主題矩陣與核心結論", value=target_card.get("dim4_qualitative", ""), height=130)
 
             # --- 第五維度 ---
             with st.expander("第五維度：批判性審視與方法學盲點 (Critical Limitations)", expanded=True):
                 st.markdown("<p class='field-hint'><b>子項目 1：作者承認之限制 (Author-Reported Limitations)</b></p>", unsafe_allow_html=True)
-                st.caption("提示：論文 Limitations 章節作者所提及的各項限制。")
+                st.caption("提示：論文 Limitations 章節作者所提及的各項限制。若原文無獨立限制章節請註明。")
                 edit_dim5_author_limits = st.text_area("作者自陳之研究限制", value=target_card.get("dim5_author_limits", ""), height=110)
 
                 st.markdown("<p class='field-hint'><b>子項目 2：審查者獨立批判（對抗性審稿視角） (Adversarial Critique)</b></p>", unsafe_allow_html=True)
@@ -673,15 +693,15 @@ with tab_completed:
             # --- 第六維度 ---
             with st.expander("第六維度：對自身論文研究的直接啟發 (Actionable Insights for My Thesis)", expanded=True):
                 st.markdown("<p class='field-hint'><b>子項目 1：對 RQ1（教學設計與鷹架）的啟發</b></p>", unsafe_allow_html=True)
-                st.caption("提示：具體借鑑之教學設計、介入流程或警惕避免之處。")
+                st.caption("提示：具體借鑑或警惕。若該文與 RQ1 無直接關聯，請直接填寫「與本 RQ 無直接關聯」，絕不強行牽強硬湊。")
                 edit_dim6_rq1 = st.text_area("對個人研究問題 RQ1 的啟發", value=target_card.get("dim6_rq1", ""), height=90)
 
                 st.markdown("<p class='field-hint'><b>子項目 2：對 RQ2（認知歷程與轉變）的啟發</b></p>", unsafe_allow_html=True)
-                st.caption("提示：量表、日誌、測量工具或認知歷程之參考價值。")
+                st.caption("提示：量表、日誌、測量工具或認知歷程之參考。若與 RQ2 無直接關聯，請直接填寫「與本 RQ 無直接關聯」。")
                 edit_dim6_rq2 = st.text_area("對個人研究問題 RQ2 的啟發", value=target_card.get("dim6_rq2", ""), height=90)
 
                 st.markdown("<p class='field-hint'><b>子項目 3：對 RQ3（人機協同瓶頸與實務障礙）的啟發（選填）</b></p>", unsafe_allow_html=True)
-                st.caption("提示：協同瓶頸、反幻覺查核或質性阻礙之應對。")
+                st.caption("提示：人機協同瓶頸、反幻覺查核之借鑑。若與 RQ3 無直接關聯，請填寫「與本 RQ 無直接關聯」或留空。")
                 edit_dim6_rq3 = st.text_area("對個人研究問題 RQ3 的啟發", value=target_card.get("dim6_rq3", ""), height=90)
 
                 st.markdown("<p class='field-hint'><b>子項目 4：本研究可推進的空間（Research Gap）</b></p>", unsafe_allow_html=True)
@@ -785,3 +805,232 @@ with tab_pending:
                     st.caption("建立卡片提示語：")
                     st.code(prompt_text, language="text")
                 st.markdown("---")
+
+# ----------------------------------------------------
+# 頁籤 3: PDF 轉譯為 Markdown (raw_pdf -> extracted_text)
+# ----------------------------------------------------
+with tab_pdf:
+    st.subheader("📄 文獻 PDF 轉譯與文字清洗 (extract_pdf_to_md)")
+    st.caption("將 `01_papers/raw_pdf/` 的文獻原件轉譯為結構化 Markdown，自動移除 References 龐大引用列表與排版雜音，輸出至 `01_papers/extracted_text/`。")
+
+    raw_pdf_dir = root_dir / "01_papers" / "raw_pdf"
+    extracted_text_dir = root_dir / "01_papers" / "extracted_text"
+
+    raw_pdfs = sorted(list(raw_pdf_dir.glob("*.pdf"))) if raw_pdf_dir.exists() else []
+    extracted_mds = sorted(list(extracted_text_dir.glob("*.md"))) if extracted_text_dir.exists() else []
+
+    extracted_stems = {m.stem for m in extracted_mds}
+    unconverted_pdfs = [p for p in raw_pdfs if p.stem not in extracted_stems]
+
+    # 狀態統計卡片
+    col_pdf1, col_pdf2, col_pdf3 = st.columns(3)
+    col_pdf1.metric("在庫原始 PDF", f"{len(raw_pdfs)} 篇")
+    col_pdf2.metric("已轉譯 Markdown", f"{len(extracted_mds)} 篇")
+    col_pdf3.metric("待轉譯 PDF", f"{len(unconverted_pdfs)} 篇")
+
+    st.markdown("---")
+
+    # 批次或全量操作按鈕
+    col_btn1, col_btn2 = st.columns([1, 1])
+
+    with col_btn1:
+        st.markdown("##### 🚀 批次增量轉譯（僅處理未轉譯者）")
+        st.caption("自動比對檔名，僅針對尚未產生 Markdown 的 PDF 進行解析與文字清洗。")
+        if st.button("▶ 執行增量轉譯 (未轉譯 PDF)", key="btn_convert_unconverted", use_container_width=True):
+            if not unconverted_pdfs:
+                st.info("目前所有原始 PDF 皆已完成轉譯！無需重複轉換。")
+            elif not extract_pdf_to_md:
+                st.error("找不到 `scripts/extract_pdf_to_md.py` 模組，請確認 scripts 目錄配置。")
+            else:
+                progress_bar = st.progress(0.0)
+                status_text = st.empty()
+                success_cnt = 0
+                extracted_text_dir.mkdir(parents=True, exist_ok=True)
+
+                for idx, pdf_p in enumerate(unconverted_pdfs, 1):
+                    status_text.text(f"[{idx}/{len(unconverted_pdfs)}] 正在轉譯：{pdf_p.name} ...")
+                    target_md = extracted_text_dir / f"{pdf_p.stem}.md"
+                    ok = extract_pdf_to_md.convert_single_pdf(pdf_p, target_md)
+                    if ok:
+                        success_cnt += 1
+                    progress_bar.progress(idx / len(unconverted_pdfs))
+
+                status_text.empty()
+                st.success(f"✓ 轉譯完成！成功將 {success_cnt}/{len(unconverted_pdfs)} 篇 PDF 轉為純淨 Markdown。")
+                st.rerun()
+
+    with col_btn2:
+        st.markdown("##### 🔄 全量重新轉譯（覆寫現有 Markdown）")
+        st.caption("重新解析 raw_pdf/ 下的所有 PDF 檔案並覆寫既有文字。")
+        if st.button("⚠ 全量重新轉譯所有 PDF", key="btn_convert_all", use_container_width=True):
+            if not raw_pdfs:
+                st.warning("`01_papers/raw_pdf/` 中無任何 PDF 檔案！")
+            elif not extract_pdf_to_md:
+                st.error("找不到 `scripts/extract_pdf_to_md.py` 模組。")
+            else:
+                progress_bar = st.progress(0.0)
+                status_text = st.empty()
+                success_cnt = 0
+                extracted_text_dir.mkdir(parents=True, exist_ok=True)
+
+                for idx, pdf_p in enumerate(raw_pdfs, 1):
+                    status_text.text(f"[{idx}/{len(raw_pdfs)}] 正在轉譯：{pdf_p.name} ...")
+                    target_md = extracted_text_dir / f"{pdf_p.stem}.md"
+                    ok = extract_pdf_to_md.convert_single_pdf(pdf_p, target_md)
+                    if ok:
+                        success_cnt += 1
+                    progress_bar.progress(idx / len(raw_pdfs))
+
+                status_text.empty()
+                st.success(f"✓ 全量轉譯完成！共成功產出 {success_cnt}/{len(raw_pdfs)} 篇純淨 Markdown。")
+                st.rerun()
+
+    st.markdown("---")
+    st.markdown("##### 📋 在庫 PDF 清單與轉譯對照表")
+    if not raw_pdfs:
+        st.info("目前 `01_papers/raw_pdf/` 中尚無文獻檔案。請先透過文獻下載流程下載 PDF。")
+    else:
+        pdf_display_data = []
+        for p in raw_pdfs:
+            is_done = p.stem in extracted_stems
+            target_md = extracted_text_dir / f"{p.stem}.md"
+            md_size_str = f"{round(target_md.stat().st_size / 1024, 1)} KB" if is_done and target_md.exists() else "--"
+            pdf_display_data.append({
+                "狀態": "✅ 已轉譯" if is_done else "⏳ 待轉譯",
+                "PDF 檔名": p.name,
+                "大小 (KB)": round(p.stat().st_size / 1024, 1),
+                "轉譯 Markdown 大小": md_size_str
+            })
+        st.dataframe(pdf_display_data, use_container_width=True)
+
+# ----------------------------------------------------
+# 頁籤 4: RAG 向量索引庫維護 (vector_index & embeddings)
+# ----------------------------------------------------
+with tab_rag:
+    st.subheader("🧠 本機 RAG 向量索引庫維護與檢索 (paper_retriever_mcp)")
+    st.caption("基於 `BAAI/bge-base-en-v1.5`（768 維嵌入模型）建構雙檔解耦索引：結構文字儲存於 `vector_index.json`，密集向量矩陣儲存於 `vector_embeddings.npz`。")
+
+    idx_file = root_dir / "01_papers" / "vector_index.json"
+    vec_file = root_dir / "01_papers" / "vector_embeddings.npz"
+    extracted_text_dir = root_dir / "01_papers" / "extracted_text"
+
+    existing_mds = sorted(list(extracted_text_dir.glob("*.md"))) if extracted_text_dir.exists() else []
+
+    # 讀取當前索引狀態
+    idx_exists = idx_file.exists() and vec_file.exists()
+    indexed_files = set()
+    total_chunks = 0
+    model_name = "BAAI/bge-base-en-v1.5"
+    idx_updated_time = "--"
+
+    if idx_exists:
+        try:
+            with open(idx_file, "r", encoding="utf-8") as f:
+                idx_meta = json.load(f)
+            total_chunks = len(idx_meta.get("chunks", []))
+            indexed_files = set(idx_meta.get("metadata", {}).get("file_states", {}).keys())
+            model_name = idx_meta.get("metadata", {}).get("embedding_model", model_name)
+            idx_updated_time = idx_meta.get("metadata", {}).get("last_updated", idx_meta.get("metadata", {}).get("updated_at", "--"))
+        except Exception:
+            pass
+
+    existing_md_names = {p.name for p in existing_mds}
+    unindexed_mds = existing_md_names - indexed_files
+
+    # 指標卡片
+    col_rag1, col_rag2, col_rag3, col_rag4 = st.columns(4)
+    col_rag1.metric("已索引篇數", f"{len(indexed_files)} 篇")
+    col_rag2.metric("待增量編碼篇數", f"{len(unindexed_mds)} 篇")
+    col_rag3.metric("總段落向量數 (Chunks)", f"{total_chunks} 塊")
+    col_rag4.metric("索引狀態", "🟢 最新" if len(unindexed_mds) == 0 and idx_exists else "🟡 待更新")
+
+    st.caption(f"嵌入模型：`{model_name}` | 索引最後更新時間：`{idx_updated_time}`")
+
+    st.markdown("---")
+
+    # 索引操作按鈕
+    col_idx1, col_idx2 = st.columns([1, 1])
+
+    with col_idx1:
+        st.markdown("##### ⚡ 增量更新向量索引 (Incremental Build)")
+        st.caption("僅針對新增或修改的 Markdown 文獻進行向量編碼，已編碼文獻 0 耗時直接沿用快取。")
+        if st.button("▶ 執行增量更新 (推薦)", key="btn_build_incremental", use_container_width=True):
+            if not existing_mds:
+                st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案，請先執行 PDF 轉譯！")
+            elif not paper_retriever_mcp:
+                st.error("找不到 `scripts/paper_retriever_mcp.py` 模組，請確認環境設定。")
+            else:
+                with st.spinner("正在進行語意切塊與 BGE 稠密向量計算，請稍候..."):
+                    try:
+                        res = paper_retriever_mcp.build_index_data(force=False)
+                        if res.get("status") == "success":
+                            st.success(f"✓ 索引更新成功！本次新編碼段落：{res.get('encoded_chunks', res.get('chunks_encoded', 0))} 塊 | 索引總段落數：{res.get('total_chunks', 0)} 塊。")
+                            st.rerun()
+                        else:
+                            st.error(f"建立索引失敗：{res.get('message')}")
+                    except Exception as err:
+                        st.error(f"執行時發生錯誤：{err}")
+
+    with col_idx2:
+        st.markdown("##### 🔁 強制全量重新建置 (Force Rebuild)")
+        st.caption("忽略快取，強制重新切割所有 Markdown 段落並計算 768 維稠密向量矩陣。")
+        if st.button("⚠ 強制全量重新建置", key="btn_build_force", use_container_width=True):
+            if not existing_mds:
+                st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案！")
+            elif not paper_retriever_mcp:
+                st.error("找不到 `scripts/paper_retriever_mcp.py` 模組。")
+            else:
+                with st.spinner("正在強制全量重新編碼所有文獻段落，請稍候..."):
+                    try:
+                        res = paper_retriever_mcp.build_index_data(force=True)
+                        if res.get("status") == "success":
+                            st.success(f"✓ 全量重建成功！共編碼 {res.get('encoded_chunks', res.get('chunks_encoded', 0))} 塊段落向量。")
+                            st.rerun()
+                        else:
+                            st.error(f"重建索引失敗：{res.get('message')}")
+                    except Exception as err:
+                        st.error(f"執行時發生錯誤：{err}")
+
+    st.markdown("---")
+
+    # 即時語意檢索測試區
+    st.markdown("##### 🔍 即時 RAG 語意檢索測試 (Semantic Search Test)")
+    st.caption("測試向量索引的檢索品質：輸入英文或中文關鍵概念，系統自動以 BGE 餘弦相似度比對出最相關之論文原文段落與出處。")
+
+    col_q1, col_q2 = st.columns([4, 1])
+    with col_q1:
+        test_query = st.text_input("輸入檢索查詢詞：", placeholder="例如：cognitive load measurement instruments 或 scaffolding AI agents", label_visibility="collapsed")
+    with col_q2:
+        top_k = st.number_input("返回段落數", min_value=1, max_value=10, value=3)
+
+    if st.button("🔍 執行語意檢索", key="btn_run_search"):
+        if not test_query.strip():
+            st.warning("請先輸入查詢詞！")
+        elif not idx_exists:
+            st.error("尚未建立向量索引庫！請先點擊上方按鈕建立索引。")
+        elif not paper_retriever_mcp:
+            st.error("找不到 `scripts/paper_retriever_mcp.py` 模組。")
+        else:
+            with st.spinner("正在計算向量並檢索文獻段落..."):
+                try:
+                    search_res = paper_retriever_mcp.search_index_data(test_query.strip(), top_k=top_k)
+                    if isinstance(search_res, list) and search_res and "error" in search_res[0]:
+                        st.error(f"檢索錯誤：{search_res[0]['error']}")
+                    else:
+                        results = search_res if isinstance(search_res, list) else search_res.get("results", [])
+                        if not results:
+                            st.info("未檢索到相關文獻段落。")
+                        else:
+                            st.markdown(f"**檢索完成！共找到 {len(results)} 個高相關性段落：**")
+                            for r_idx, chunk in enumerate(results, 1):
+                                sim = chunk.get("relevance_score", chunk.get("similarity", 0.0))
+                                fname = chunk.get("source_paper", chunk.get("file", "未知文獻"))
+                                sec = chunk.get("section", "未標記章節")
+                                txt = chunk.get("content", chunk.get("text", ""))
+
+                                with st.expander(f"【{r_idx}】文獻：`{fname}` | 章節：`{sec}` (餘弦相似度: {sim:.4f})", expanded=(r_idx == 1)):
+                                    st.markdown(f"**出處錨點：** `{fname} > {sec}`")
+                                    st.text_area("段落原文內容", value=txt, height=130, key=f"rag_res_{r_idx}", disabled=True)
+                except Exception as err:
+                    st.error(f"檢索過程發生錯誤：{err}")
+
