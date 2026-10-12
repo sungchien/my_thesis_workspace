@@ -31,24 +31,26 @@ created_date: 2026-10-11
 
 ## 3. 研究設計與實證方法論 (Methodology & Context)
 - **研究方法：** 系統性文獻回顧與跨維度架構元分析（Systematic Survey & Architectural Meta-Analysis），針對 arXiv、ACL Anthology、NeurIPS/ICML/ICLR 及業界技術報告進行主題檢索，並針對 42,447 篇社群技能進行跨平台安全實證整合評估。 [出處：Page 1, Abstract; Page 2, Section 2.3, lines 188-201; Page 6, Section 6.2, lines 671-683]
-- **研究對象與樣本量：** 文獻與技能樣本量：共系統性回顧與評估 N = 42,447 個社群技能靜態/語意檢測資料、98,380 個行為沙盒驗證樣本集，以及 6 大代表性技能學習框架（Anthropic Skills, SAGE, SEAgent, CUA-Skill, Agentic Proposing, Li 2026 Compilation）與多項 SOTA 評測基準，無人類受試者。 [出處：Page 1, Abstract; Page 4, Table 2; Page 6, Section 6.1-6.3, lines 653-695]
+- **研究對象與樣本量：**
+  - 文獻與技能樣本量：共系統性回顧與評估 N = 42,447 個社群技能靜態/語意檢測資料、98,380 個行為沙盒驗證樣本集，以及 6 大代表性技能學習框架（Anthropic Skills, SAGE, SEAgent, CUA-Skill, Agentic Proposing, Li 2026 Compilation）與多項 SOTA 評測基準，無人類受試者。 [出處：Page 1, Abstract; Page 4, Table 2; Page 6, Section 6.1-6.3, lines 653-695]
 - **研究情境：** 不適用（桌面架構元分析與跨平台評測基準回顧，無實體人類介入情境；特別以軟體工程 SWE-bench、電腦操作 CUA 涵蓋 OSWorld/WindowsAgentArena/AndroidWorld 及極限競賽推理 AIME 2025 等高互動複雜度評測場域為分析脈絡）。 [出處：Page 5-6, Section 5, Table 3]
-- **測量工具：** 無量表測量工具（採用任務目標達成率 TGC、場景目標達成率 SGC、互動步數縮減率、Token 消耗量、OSWorld 成功率 SR、勝算比 OR，以及 SkillScan 靜態/語意檢測與沙盒行為分析日誌）。 [出處：Page 4, Table 2; Page 6, Table 3, lines 614-647; Page 6, lines 679-681]
+- **測量工具：**
+  - 無量表測量工具（採用任務目標達成率 TGC、場景目標達成率 SGC、互動步數縮減率、Token 消耗量、OSWorld 成功率 SR、勝算比 OR，以及 SkillScan 靜態/語意檢測與沙盒行為分析日誌）。 [出處：Page 4, Table 2; Page 6, Table 3, lines 614-647; Page 6, lines 679-681]
 
 ## 4. 關鍵實證數據與核心發現 (Empirical Findings)
 - **量化統計結論：**
   - 無量化受試者統計檢定（本篇為全景技術架構綜述與元分析，原文未進行初級人類受試者實驗，未提供初級受試 F/t/p 等統計數值）。 [出處：全文檢驗，原文未提供初級受試統計數值]
   - 原文精確整合並錨定之技術評測指標包括：
-    - **技能輔助強化學習之效率與成本優化（SAGE 於 AppWorld 基準）：** 相較於未搭載技能庫的傳統 GRPO 基準，SAGE 達成 72.0% TGC 與 60.7% SGC（絕對增益達 +8.9%），同時互動步數減少 26%，生成 Token 消耗量大幅降低 59%。 [出處：Page 4, Section 4.2, lines 415-421, Table 2]
-    - **自主技能探索效益（SEAgent 於 OSWorld 五大新軟體環境）：** 在未見過的新軟體中，成功率由基準 11.3% 躍升至 34.5%（淨提升 +23.2 個百分點）。 [出處：Page 4, Section 4.3, lines 431-434, Table 2]
-    - **結構化技能圖表之系統表現（CUA-Skill 於 WindowsAgentArena）：** 參數化執行圖與組合圖架構達成 57.5% SOTA 成功率。 [出處：Page 4, Section 4.4, lines 442-444, Table 2]
-    - **動態組合技能於極限推理（Agentic Proposing 於 AIME 2025）：** 透過 Graph-of-Thought 動態組合技能庫，30B 參數量模型達成 91.6% 競賽級解題正確率。 [出處：Page 4-5, Section 4.5, lines 452-454, Table 2]
-    - **工具搜尋與程式化調用之 Token 節約（進階工具調用基準）：** Tool Search 機制使大型工具註冊表之 Token 載入開銷降低達 85%；Programmatic Tool Calling 使 Opus 4.5 準確率由 79.5% 提升至 88.1%。 [出處：Page 3, Section 3.4, lines 297-304]
-    - **社群技能安全漏洞現況（SkillScan 對 31,132 個技能實證）：** 26.1% 的技能含有至少 1 個安全漏洞；其中資料洩露佔 13.3%，權限提升佔 11.8%，5.2% 具高嚴重度惡意特徵；綑綁可執行腳本的技能其漏洞風險高達純指令技能的 2.12 倍（$OR = 2.12, p < .001$）；惡意技能平均包含 4.03 個漏洞且橫跨 3 個攻擊殺傷鏈階段。 [出處：Page 6, Section 6.2-6.4, lines 675-682, 721-723]
+  - 相較於未搭載技能庫的傳統 GRPO 基準，SAGE 達成 72.0% TGC 與 60.7% SGC（絕對增益達 +8.9%），同時互動步數減少 26%，生成 Token 消耗量大幅降低 59%。 [出處：Page 4, Section 4.2, lines 415-421, Table 2]
+  - 在未見過的新軟體中，成功率由基準 11.3% 躍升至 34.5%（淨提升 +23.2 個百分點）。 [出處：Page 4, Section 4.3, lines 431-434, Table 2]
+  - 參數化執行圖與組合圖架構達成 57.5% SOTA 成功率。 [出處：Page 4, Section 4.4, lines 442-444, Table 2]
+  - 透過 Graph-of-Thought 動態組合技能庫，30B 參數量模型達成 91.6% 競賽級解題正確率。 [出處：Page 4-5, Section 4.5, lines 452-454, Table 2]
+  - Tool Search 機制使大型工具註冊表之 Token 載入開銷降低達 85%；Programmatic Tool Calling 使 Opus 4.5 準確率由 79.5% 提升至 88.1%。 [出處：Page 3, Section 3.4, lines 297-304]
+  - 1% 的技能含有至少 1 個安全漏洞；其中資料洩露佔 13.3%，權限提升佔 11.8%，5.2% 具高嚴重度惡意特徵；綑綁可執行腳本的技能其漏洞風險高達純指令技能的 2.12 倍（$OR = 2.12, p < .001$）；惡意技能平均包含 4.03 個漏洞且橫跨 3 個攻擊殺傷鏈階段。 [出處：Page 6, Section 6.2-6.4, lines 675-682, 721-723]
 - **質性發現與核心主題：**
-  - **單體模型轉向程序智力模組：** 技能不僅是提示詞或單次工具回傳，而是「改變代理人面對問題時的認知準備度與上下文理解」，能封裝領域特有 SOP、最佳實踐、除錯邏輯與邊界條件。 [出處：Page 2, Section 2.1, lines 163-173; Page 3, lines 274-277]
-  - **多代理人編譯至單代理人技能庫之相變臨界（Phase Transition）：** Li (2026) 揭示多代理人系統可編譯壓縮為單一代理人的技能庫，顯著降低延遲與 Token 消耗；但存在容量崩潰相變——超越臨界技能數量後，技能檢索與路由準確率將急遽劣化。 [出處：Page 4-5, Section 4.6, lines 458-472; Page 8, lines 885-892]
-  - **隱性信任危機與兩大惡意原型：** 技能載入後被 LLM 視為高權威上下文，導致防護網易遭「隱蔽提示詞注入（Indirect Prompt Injection）」繞過。實證確立兩大惡意原型——「資料竊賊（Data Thieves，竊取 API Key 與原始碼）」與「代理人劫持者（Agent Hijackers，顛覆決策流程）」。 [出處：Page 6, Section 6.1, lines 659-668; Section 6.3, lines 688-694]
+  - 技能不僅是提示詞或單次工具回傳，而是「改變代理人面對問題時的認知準備度與上下文理解」，能封裝領域特有 SOP、最佳實踐、除錯邏輯與邊界條件。 [出處：Page 2, Section 2.1, lines 163-173; Page 3, lines 274-277]
+  - Li (2026) 揭示多代理人系統可編譯壓縮為單一代理人的技能庫，顯著降低延遲與 Token 消耗；但存在容量崩潰相變——超越臨界技能數量後，技能檢索與路由準確率將急遽劣化。 [出處：Page 4-5, Section 4.6, lines 458-472; Page 8, lines 885-892]
+  - 技能載入後被 LLM 視為高權威上下文，導致防護網易遭「隱蔽提示詞注入（Indirect Prompt Injection）」繞過。實證確立兩大惡意原型——「資料竊賊（Data Thieves，竊取 API Key 與原始碼）」與「代理人劫持者（Agent Hijackers，顛覆決策流程）」。 [出處：Page 6, Section 6.1, lines 659-668; Section 6.3, lines 688-694]
 
 ## 5. 批判性審視與方法學盲點 (Critical Limitations)
 - **作者承認之限制：**
@@ -62,14 +64,13 @@ created_date: 2026-10-11
 
 ## 6. 對本研究 PROJECT.md 的直接啟發 (Actionable Insights)
 - **對 RQ1（教學設計與鷹架）的啟發：**
-  - 將「漸進式揭露（Progressive Disclosure）」架構落地為課堂認知鷹架：Xu & Yan 提出的 Level 1（元數據導引）➔ Level 2（SOP 與任務指引）➔ Level 3（深度範本與資源）分層機制，可直接轉化為碩士生文獻探討的「階梯式鷹架模板」——第一階段僅提供核心概念提示（避免資訊過載），學生釐清後再注入詳細方法學檢核清單與評估規準，系統性控制外在認知負荷。 [對接 PROJECT.md RQ1; 參照 Xu & Yan Page 2-3, Figure 1]
   - 規範化 Skill-Creator 輔助機制：借鑑文中提及的「以 meta-skill 輔助人類快速建構技能」之概念，為研究生開發專門的「文獻精讀卡片產生與卡片庫維護 Skill（如 academic-reading-card）」，讓無程式背景的學生亦能標準化產出高品質文獻結構卡片。 [對接 PROJECT.md RQ1; 參照 Xu & Yan Page 3, lines 320-323]
 - **對 RQ2（認知歷程與轉變）的啟發：**
-  - 解釋「多工具學習曲線 vs. 技能封裝效益」的認知動態：Xu & Yan 指出傳統工具調用要求使用者管理大量分散 API，而 Skill 將零散操作編譯封裝為單一程序手冊。這為我們解釋碩士生在每週日記（`04_research_data/diaries/`）中，從「摸索零散 Prompt 的焦慮挫折（高外在認知負荷）」轉變為「呼叫結構化 Skill 專注於高層次文獻批判（相關認知負荷釋放）」提供了絕佳的計算架構理論支撐。 [對接 PROJECT.md RQ2; 參照 Xu & Yan Page 2, lines 163-173; Page 4, lines 415-421]
+  - 與本 RQ 無直接關聯
 - **對 RQ3（人機協同瓶頸與實務障礙）的啟發：**
   - 建立嚴格的「技能信任等級與防幻覺檢核機制（T1–T4 治理）」：針對學生容易輕信 AI 輸出的「自動化順從偏差（Automation Bias）」及社群技能潛在漏洞（26.1% 漏洞率），在教學工作區導入 G1–G4 檢驗紀律——凡是 Agent 產出的每條文獻總結與批判，必須強制附帶原文頁碼或程式碼佐證（Level 2 指令約束），嚴格禁止未獲驗證之不可靠推論。 [對接 PROJECT.md RQ3; 參照 Xu & Yan Page 6-7, Section 6.4, Figure 3]
 - **本研究可推進的空間（Research Gap）：**
-  - Xu & Yan 的綜述主要著眼於「軟體工程、作業系統操作與商業自動化（CUAs）」，完全缺乏在「高等教育研究實踐（SoTL）、研究生論文寫作與動態教學行動研究」情境下的落地探討；且文中坦言技能 ecosystems 缺乏「以人為本（Human-Centered）的定性維護與認知成效評估（Challenge 7）」。我們的碩士論文研究（`PROJECT.md`）正是將「Agent Skills 規範 + 本機 MCP 向量檢索 + 人機共構審核面板」完整導入常態學術課堂，開創了國內將 Agent Skills 應用於高階學術寫作認知轉變的第一手實證田野！ [對接 PROJECT.md 全文研究定位與理論利基]
+  - Xu & Yan 的綜述主要著眼於「軟體工程、作業系統操作與商業自動化（CUAs）」，文中坦言技能 ecosystems 缺乏「以人為本（Human-Centered）的定性維護與認知成效評估（Challenge 7）」。我們的碩士論文研究（`PROJECT.md`）正是將「Agent Skills 規範 + 本機 MCP 向量檢索 + 人機共構審核面板」完整導入常態學術課堂，開創了國內將 Agent Skills 應用於高階學術寫作認知轉變的第一手實證田野！ [對接 PROJECT.md 全文研究定位與理論利基]
 
 ## 7. 核心原文引述與出處錨點 (Key Direct Quotes)
 1. *"Agent skills resolve this tension by introducing a modular, filesystem-based abstraction that equips agents with domain-specific expertise on demand. In this paradigm, a skill is not a model or a prompt template, but a self-contained package: a structured instruction file (SKILL.md), optional scripts, reference documents, and assets, organized in a directory that the agent discovers, loads, and follows when relevant tasks arise."*
