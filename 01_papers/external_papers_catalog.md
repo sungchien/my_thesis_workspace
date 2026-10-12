@@ -16,8 +16,8 @@
 | EXT-05 | `2024_de_Melo_Beyond_Topic_Modeling_Comparative.pdf` | 2024 | de Melo | `Lecture Notes in Networks and Systems` | [https://doi.org/10.1007/978-3-031-66336-9_16](https://doi.org/10.1007/978-3-031-66336-9_16) | `外部自尋` |
 | EXT-06 | `2023_Schmidt_A_narrative_review_of_recent_tools.pdf` | 2023 | Schmidt | `Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen` | [https://doi.org/10.1016/j.zefq.2023.06.007](https://doi.org/10.1016/j.zefq.2023.06.007) | `外部自尋` |
 | EXT-07 | `2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.pdf` | 2024 | Atkinson | `Social Science Computer Review` | [https://doi.org/10.1177/08944393231196281](https://doi.org/10.1177/08944393231196281) | `外部自尋` |
-| EXT-08 | `2024_Luo_Large_Language_Model_Agent_A_Surve.pdf` | 2024 | Luo | `外部自尋文獻` | 無 DOI | `外部自尋` |
-| EXT-09 | `2024_Chowa_From_language_to_action_a_review_o.pdf` | 2024 | Chowa | `外部自尋文獻` | [https://doi.org/10.1007/s10462-025-11471-9](https://doi.org/10.1007/s10462-025-11471-9) | `外部自尋` |
+| EXT-08 | `2025_Luo_Large_Language_Model_Agent_A_Surve.pdf` | 2025 | Luo | `arXiv Preprint (2503.21460)` | [https://arxiv.org/abs/2503.21460v1](https://arxiv.org/abs/2503.21460v1) | `外部自尋` |
+| EXT-09 | `2026_Chowa_From_language_to_action_a_review_o.pdf` | 2026 | Chowa | `Artificial Intelligence Review` | [https://doi.org/10.1007/s10462-025-11471-9](https://doi.org/10.1007/s10462-025-11471-9) | `外部自尋` |
 
 ---
 
@@ -30,8 +30,8 @@
 5. de Melo (2024). Beyond Topic Modeling: Comparative Evaluation of Topic Interpretation by Large Language Models. *Lecture Notes in Networks and Systems*. https://doi.org/10.1007/978-3-031-66336-9_16
 6. Schmidt (2023). A narrative review of recent tools and innovations toward automating living systematic reviews and evidence syntheses. *Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen*. https://doi.org/10.1016/j.zefq.2023.06.007
 7. Atkinson (2024). Cheap, Quick, and Rigorous: Artificial Intelligence and the Systematic Literature Review. *Social Science Computer Review*. https://doi.org/10.1177/08944393231196281
-8. Luo (2024). Large Language Model Agent: A Survey on Methodology, Applications and Challenges. *外部自尋文獻*.
-9. Chowa (2024). From language to action: a review of large language models as autonomous agents and tool users. *外部自尋文獻*. https://doi.org/10.1007/s10462-025-11471-9
+8. Luo (2025). Large Language Model Agent: A Survey on Methodology, Applications and Challenges. *arXiv Preprint (2503.21460)*. https://arxiv.org/abs/2503.21460v1
+9. Chowa (2026). From language to action: a review of large language models as autonomous agents and tool users. *Artificial Intelligence Review*, 59, 71. https://doi.org/10.1007/s10462-025-11471-9
 
 ---
 
