@@ -1,23 +1,23 @@
 ---
 type: literature_card
 card_version: 1.0
-bibtex_key: luo2024llmagent
+bibtex_key: luo2025llmagent
 title: "Large Language Model Agent: A Survey on Methodology, Applications and Challenges"
 first_author: "Luo, Junyu"
-year: 2024
+year: 2025
 journal: "arXiv preprint arXiv:2503.21460"
 doi: "https://doi.org/10.48550/arXiv.2503.21460"
-source_md: "01_papers/extracted_text/2024_Luo_Large_Language_Model_Agent_A_Surve.md"
+source_md: "01_papers/extracted_text/2025_Luo_Large_Language_Model_Agent_A_Surve.md"
 tags: [LLM_Agents, Multi_Agent_Systems, Agent_Architecture, Tool_Use, Model_Context_Protocol, Survey]
 created_date: 2026-10-11
 ---
 
-# 文獻卡片：Luo, Junyu (2024) - 大語言模型代理人：方法論、應用與挑戰全景綜述
+# 文獻卡片：Luo, Junyu (2025) - 大語言模型代理人：方法論、應用與挑戰全景綜述
 
 ## 1. 文獻元數據與引用標識 (Metadata)
-- **標準引用 (APA 7th)：** Luo, J., Zhang, W., Yuan, Y., Zhao, Y., Yang, J., Gu, Y., Wu, B., Chen, B., Qiao, Z., Long, Q., Tu, R., Luo, X., Ju, W., Xiao, Z., Wang, Y., Xiao, M., Liu, C., Yuan, J., Zhang, S., Jin, Y., Zhang, F., Wu, X., Zhao, H., Tao, D., Yu, P. S., & Zhang, M. (2024). Large language model agent: A survey on methodology, applications and challenges. *arXiv preprint arXiv:2503.21460*. https://doi.org/10.48550/arXiv.2503.21460
+- **標準引用 (APA 7th)：** Luo, J., Zhang, W., Yuan, Y., Zhao, Y., Yang, J., Gu, Y., Wu, B., Chen, B., Qiao, Z., Long, Q., Tu, R., Luo, X., Ju, W., Xiao, Z., Wang, Y., Xiao, M., Liu, C., Yuan, J., Zhang, S., Jin, Y., Zhang, F., Wu, X., Zhao, H., Tao, D., Yu, P. S., & Zhang, M. (2025). Large language model agent: A survey on methodology, applications and challenges. *arXiv preprint arXiv:2503.21460*. https://doi.org/10.48550/arXiv.2503.21460
 - **研究領域：** 人工智慧 / 大語言模型代理人 (LLM Agents) / 多代理人系統 (Multi-Agent Systems) / 認知架構 [出處：Page 1, Abstract & Index Terms; Section 1]
-- **原始文件路徑：** `01_papers/extracted_text/2024_Luo_Large_Language_Model_Agent_A_Surve.md`
+- **原始文件路徑：** `01_papers/extracted_text/2025_Luo_Large_Language_Model_Agent_A_Surve.md`
 
 ## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)
 - **核心研究問題：**

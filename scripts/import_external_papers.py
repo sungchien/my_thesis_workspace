@@ -419,11 +419,11 @@ def fetch_datacite_metadata(doi: str) -> Optional[Dict[str, Any]]:
 def fetch_arxiv_metadata(arxiv_id: str) -> Optional[Dict[str, Any]]:
     """向 arXiv 官方 API 查詢預印本文獻元數據"""
     clean_id = re.sub(r'v\d+$', '', arxiv_id)
-    url = f"http://export.arxiv.org/api/query?id_list={urllib.parse.quote(clean_id)}&max_results=1"
+    url = f"https://export.arxiv.org/api/query?id_list={urllib.parse.quote(clean_id)}&max_results=1"
     headers = {"User-Agent": USER_AGENT_STR}
     try:
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=25) as resp:
             root = ET.fromstring(resp.read().decode("utf-8"))
             ns = {"atom": "http://www.w3.org/2005/Atom"}
             entry = root.find("atom:entry", ns)
@@ -437,7 +437,8 @@ def fetch_arxiv_metadata(arxiv_id: str) -> Optional[Dict[str, Any]]:
                     first_author = author_elem.text.strip().split()[-1]
 
                 published_elem = entry.find("atom:published", ns)
-                year = published_elem.text[:4] if published_elem is not None and published_elem.text else "2024"
+                default_yr = f"20{clean_id[:2]}" if len(clean_id) >= 2 and clean_id[:2].isdigit() else str(datetime.datetime.now().year)
+                year = published_elem.text[:4] if published_elem is not None and published_elem.text else default_yr
 
                 return {
                     "doi": f"https://arxiv.org/abs/{arxiv_id}",
@@ -735,17 +736,39 @@ def resolve_inbox_papers() -> List[Dict[str, Any]]:
         if not meta:
             final_title = extracted_title if extracted_title else f.stem.replace("_", " ")
             final_author = extracted_author.split(",")[0].split(";")[0].split()[-1] if extracted_author else "Author"
+
+            # 智慧推斷出版年份：優先由 arXiv ID (如 2503 -> 2025)、DOI 或首頁文字萃取
+            inferred_year = None
+            if arxiv_id:
+                m_yr = re.match(r'^(\d{2})\d{2}', arxiv_id)
+                if m_yr:
+                    inferred_year = f"20{m_yr.group(1)}"
+            if not inferred_year and doi:
+                m_doi = re.search(r'[-_/](202\d)[-_/.]', doi)
+                if m_doi:
+                    inferred_year = m_doi.group(1)
+            if not inferred_year:
+                m_stem = re.search(r'\b(202\d)\b', f.stem)
+                if m_stem:
+                    inferred_year = m_stem.group(1)
+            if not inferred_year and features.get("raw_text"):
+                m_text = re.findall(r'\b(202[0-9])\b', features.get("raw_text", "")[:2000])
+                if m_text:
+                    inferred_year = max(m_text)
+
+            final_year = inferred_year if inferred_year else str(datetime.datetime.now().year)
+
             meta = {
-                "doi": f"https://doi.org/{doi}" if doi else "",
+                "doi": f"https://doi.org/{doi}" if doi else (f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else ""),
                 "raw_doi": doi or (f"arXiv:{arxiv_id}" if arxiv_id else ""),
                 "title": final_title,
                 "first_author": final_author,
-                "year": "2024",
-                "source": "外部自尋文獻",
+                "year": final_year,
+                "source": f"arXiv Preprint ({arxiv_id})" if arxiv_id else "外部自尋文獻",
                 "service": "LocalPDFExtraction"
             }
             print(f"    ⚠️ 資料庫查無更完整記錄，直接採用 PDF 首頁探測成果建立基礎元數據。")
-            print(f"       題名：《{final_title[:50]}》 | 作者：{final_author}")
+            print(f"       題名：《{final_title[:50]}》 | 作者：{final_author} | 推斷年份：{final_year}")
 
         results.append({
             "original_file": f,
