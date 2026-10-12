@@ -1,17 +1,19 @@
 # 文獻獲取與訂閱追蹤紀錄報告：candidate_papers_01
 
-> **檢索主題**：`AI agent academic writing` | **最後更新時間**：`2026-09-24 09:26:47`
+> **檢索主題**：`AI agent academic writing` | **最後更新時間**：`2026-10-08 14:36:28`
 >
-> **【獲取總結】**：採納文獻共 **0** 篇，已入庫 **0** 篇（取得率：**0.0%**）
-> - 🟢 合法 Open Access 自動下載：**0** 篇
+> **【獲取總結】**：採納文獻共 **3** 篇，已入庫 **1** 篇（取得率：**33.3%**）
+> - 🟢 合法 Open Access 自動下載：**1** 篇
 > - 🔵 封閉訂閱期刊（研究者已自圖書館補全）：**0** 篇
-> - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**0** 篇
+> - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**2** 篇
 
 ---
 
 ## 一、已經自動下載之合法 Open Access (OA) PDF
 
-*目前無自動下載之 Open Access 文獻。*
+| 編號 | 論文篇名 | 第一作者與年份 | 發表來源 (Source) | 檔案大小 | 本機 PDF 檔案 |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| 3 | Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy | Dwivedi (2023) | `International Journal of Information Management` | 7634.0 KB | `01_papers/raw_pdf/2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf` |
 
 ---
 
@@ -23,7 +25,12 @@
 
 ## 三、尚未提供之訂閱文獻 PDF（待向校園圖書館調閱）
 
-🎉 *所有採納之訂閱文獻皆已全數入庫，無待調閱項目！*
+> 💡 **【研究者調閱指引】**：請透過大學圖書館電子資料庫整合查詢、校園 VPN 或 Google Scholar 尋找開放典藏版本，依據下方連結下載全文，並以**建議檔名**儲存至 `01_papers/raw_pdf/`。完成後執行 `python scripts/fetch_openalex.py track 01`，系統將自動感知並更新本追蹤表！
+
+| 編號 | 論文篇名 | 作者/年份 | 發表期刊 (Source) | 調閱與檢索連結 | 建議存放檔名 |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| 7 | Students’ voices on generative AI: perceptions, benefits, and challenges in higher education | Chan (2023) | `International Journal of Educational Technology in Higher Education` | [DOI 官網](https://doi.org/10.1186/s41239-023-00411-8) ｜ [Google Scholar 檢索](https://scholar.google.com/scholar?q=Students%E2%80%99%20voices%20on%20generative%20AI%3A%20perceptions%2C%20benefits%2C%20and%20challenges%20in%20higher%20education) | `2023_Chan_Students’_voices_on_generative_AI_.pdf` |
+| 10 | What if the devil is my guardian angel: ChatGPT as a case study of using chatbots in education | Tlili (2023) | `Smart Learning Environments` | [DOI 官網](https://doi.org/10.1186/s40561-023-00237-x) ｜ [Google Scholar 檢索](https://scholar.google.com/scholar?q=What%20if%20the%20devil%20is%20my%20guardian%20angel%3A%20ChatGPT%20as%20a%20case%20study%20of%20using%20chatbots%20in%20education) | `2023_Tlili_What_if_the_devil_is_my_guardian_an.pdf` |
 
 ---
 
