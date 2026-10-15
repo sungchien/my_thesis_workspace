@@ -1,6 +1,6 @@
 # 外部自尋文獻治理總目錄 (External Papers Catalog)
 
-> **最後更新時間**：`2026-10-06 16:14:46` | **自尋入庫總篇數**：`9 篇`
+> **最後更新時間**：`2026-10-15 15:47:40` | **自尋入庫總篇數**：`10 篇`
 > **目錄定位**：記錄未經 API 檢索、由指導教授交辦、研究者自尋或從博碩士論文網/預印本下載並經由元數據治理規範化入庫之文獻。
 
 ---
@@ -18,6 +18,7 @@
 | EXT-07 | `2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.pdf` | 2024 | Atkinson | `Social Science Computer Review` | [https://doi.org/10.1177/08944393231196281](https://doi.org/10.1177/08944393231196281) | `外部自尋` |
 | EXT-08 | `2025_Luo_Large_Language_Model_Agent_A_Surve.pdf` | 2025 | Luo | `arXiv Preprint (2503.21460)` | [https://arxiv.org/abs/2503.21460v1](https://arxiv.org/abs/2503.21460v1) | `外部自尋` |
 | EXT-09 | `2026_Chowa_From_language_to_action_a_review_o.pdf` | 2026 | Chowa | `Artificial Intelligence Review` | [https://doi.org/10.1007/s10462-025-11471-9](https://doi.org/10.1007/s10462-025-11471-9) | `外部自尋` |
+| EXT-10 | `2023_Chan_Students’_voices_on_generative_AI.pdf` | 2023 | Chan | `International Journal of Educational Technology in Higher Education` | [https://doi.org/10.1186/s41239-023-00411-8](https://doi.org/10.1186/s41239-023-00411-8) | `外部自尋` |
 
 ---
 
@@ -31,7 +32,8 @@
 6. Schmidt (2023). A narrative review of recent tools and innovations toward automating living systematic reviews and evidence syntheses. *Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen*. https://doi.org/10.1016/j.zefq.2023.06.007
 7. Atkinson (2024). Cheap, Quick, and Rigorous: Artificial Intelligence and the Systematic Literature Review. *Social Science Computer Review*. https://doi.org/10.1177/08944393231196281
 8. Luo (2025). Large Language Model Agent: A Survey on Methodology, Applications and Challenges. *arXiv Preprint (2503.21460)*. https://arxiv.org/abs/2503.21460v1
-9. Chowa (2026). From language to action: a review of large language models as autonomous agents and tool users. *Artificial Intelligence Review*, 59, 71. https://doi.org/10.1007/s10462-025-11471-9
+9. Chowa (2026). From language to action: a review of large language models as autonomous agents and tool users. *Artificial Intelligence Review*. https://doi.org/10.1007/s10462-025-11471-9
+10. Chan (2023). Students’ voices on generative AI: perceptions, benefits, and challenges in higher education. *International Journal of Educational Technology in Higher Education*. https://doi.org/10.1186/s41239-023-00411-8
 
 ---
 

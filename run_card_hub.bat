@@ -8,7 +8,18 @@ echo.
 
 cd /d "%~dp0"
 
-call C:\Users\Leo\anaconda3\Scripts\activate.bat
+rem 嘗試啟用 Anaconda / Miniconda 環境
+if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
+    call "%USERPROFILE%\anaconda3\Scripts\activate.bat"
+) else if exist "%LOCALAPPDATA%\anaconda3\Scripts\activate.bat" (
+    call "%LOCALAPPDATA%\anaconda3\Scripts\activate.bat"
+) else if exist "%USERPROFILE%\miniconda3\Scripts\activate.bat" (
+    call "%USERPROFILE%\miniconda3\Scripts\activate.bat"
+) else if exist "C:\ProgramData\anaconda3\Scripts\activate.bat" (
+    call "C:\ProgramData\anaconda3\Scripts\activate.bat"
+) else if exist "C:\anaconda3\Scripts\activate.bat" (
+    call "C:\anaconda3\Scripts\activate.bat"
+)
 
 python -m streamlit run skills\academic_reading_card\scripts\card_hub_app.py
 
