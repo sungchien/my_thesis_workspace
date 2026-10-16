@@ -338,18 +338,6 @@ article, two automated SLRs are currently being conducted on how governance sett
 
 The significant increase in the amount of published research has made conducting SLRs more timeconsuming and costly. Additionally, the demand for rigorous and transparent research further increases the costs of conducting an SLR, both monetarily and in time. This article has put forward a method for researchers, who have coding experience, to utilise AI and MLTs to reduce both the time and cost of synthesising and abstracting the data obtained through a SLR. In combining MLTs with DQA, this article has also provided a proof of concept regarding the utilisation of MLTs such as LDA Topic Modelling and researchers can synthesise and then perform abstraction on the data obtained during a SLR. Utilising this method the data uncovered during a SLR on how governance settings can enhance the resilience and sustainability of energy infrastructures, specifically the extracted data regarding the ‘Tier One Policy Problems’ has been synthesised, abstracted, and then briefly analysed. 
 
-## Acknowledgements 
-
-I would like to acknowledge that this research was made possible through the College of Arts, Law and Education Research Training Program Stipend provided by the Australian Federal Government and a top-up scholarship provided by the Australian Natural Hazards Research Australia. 
-
-## Declaration of Conflicting Interests 
-
-The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article. 
-
-## Funding 
-
-The author(s) disclosed receipt of the following financial support for the research, authorship, and/or publication of this article: This work was supported by the Natural Hazards Research Australia (Stipend scholarship). 
-
 ## Data Accessibility 
 
 The author confirms that the data supporting the findings of this study is available with its supplementary materials. 

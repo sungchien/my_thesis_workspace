@@ -4,8 +4,6 @@ Chan and Hu _Int J Educ Technol High Educ           (2023) 20:43_ https://doi.or
 
 ## **RESEARCH ARTICLE** 
 
-## **Open Access** 
-
 # Students’ voices on generative AI: perceptions, benefits, and challenges in higher education 
 
 Cecilia Ka Yuk Chan<sup>1*</sup> and Wenjie Hu<sup>1</sup> 
@@ -25,8 +23,6 @@ This study explores university students’ perceptions of generative AI (GenAI) 
 - A survey of 399 undergraduate and postgraduate students from various disciplines in Hong Kong revealed a generally positive attitude towards GenAI in teaching and learning. 
 
 - Insights from this study can inform policy development around the integration of GenAI technologies into higher education, helping to create well-informed guidelines and strategies for responsible and effective implementation. 
-
-> © The Author(s) 2023. **Open Access** This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http:// creat iveco mmons. org/ licen ses/ by/4. 0/. 
 
 Chan and Hu _Int J Educ Technol High Educ           (2023) 20:43_ 
 
@@ -295,77 +291,5 @@ Future research should address these limitations by employing larger, more diver
 
 Overall, there is a need for further research to better understand how best to integrate generative AI into higher education while minimizing potential risks related to privacy and security. By exploring these areas, we can ensure that these technologies are used responsibly and effectively in teaching and learning contexts. 
 
-##### **Acknowledgements** 
-
-The author wishes to thank the students who participated the survey. 
-
-##### **Author contributions** 
-
-CKYC: Conceptualization, Methodology, Validation, Investigation, Resources, Data curation, Writing—original, Writing— review & editing, Supervision, Project administration. WH: Methodology, Formal analysis, Investigation, Writing—original, Visualization. All authors read and approved the final manuscript. 
-
-##### **Funding** 
-
-No funding has been received for this study. 
-
-##### **Availability of data and materials** 
-
-The datasets used and/or analysed during the current study are available from the corresponding author on reasonable request. 
-
-#### **Declarations** 
-
-##### **Competing interests** 
-
-The author declares that one has no competing interests. 
-
-Received: 27 April 2023   Accepted: 23 June 2023 
-
-##### **References** 
-
-Abdelwahab, H. R., Rauf, A., & Chen, D. (2022). Business students’ perceptions of Dutch higher education institutions in preparing them for artificial intelligence work environments. _Industry and Higher Education, 37_ (1), 22–34. https:// doi. org/ 10. 1177/ 09504 22222 10876 14 
-
-Adiguzel, T., Kaya, M. H., & Cansu, F. K. (2023). Revolutionizing education with AI: Exploring the transformative potential of ChatGPT. _Contemporary Educational Technology, 15_ (3), ep429. https:// doi. org/ 10. 30935/ cedte ch/ 13152 Atlas, S. (2023). ChatGPT for higher education and professional development: A guide to conversational AI. https:// digit alcom mons. uri. edu/ cba_ facpu bs/ 548 
-
-Baidoo-Anu, D., & Ansah, L. O. (2023). Education in the era of generative artificial intelligence (AI): Understanding the potential benefits of ChatGPT in promoting teaching and learning. https:// doi. org/ 10. 2139/ ssrn. 43374 84 
-
-Bailey, D., Southam, A., & Costley, J. (2021). Digital storytelling with chatbots: Mapping L2 participation and perception patterns. _Interactive Technology and Smart Education, 18_ (1), 85–103. https:// doi. org/ 10. 1108/ ITSE- 08- 2020- 0170 Berg, C. (2023). The case for generative AI in scholarly practice. https:// papers. ssrn. com/ sol3/ papers. cfm? abstr act_ id= 44075 87 
-
-Bhattacharya, K., Bhattacharya, A. S., Bhattacharya, N., Yagnik, V. D., Garg, P., & Kumar, S. (2023). ChatGPT in surgical 
-
-practice—A new kid on the block. _Indian Journal of Surgery_ . https:// doi. org/ 10. 1007/ s12262- 023- 03727-x Biggs, J. (1999). What the student does: Teaching for enhanced learning. _Higher Education Research & Development, 18_ (1), 57–75. Biggs, J. B. (2011). _Teaching for quality learning at university: What the student does._ McGraw-Hill Education (UK). Bisdas, S., Topriceanu, C.-C., Zakrzewska, Z., Irimia, A.-V., Shakallis, L., Subhash, J., Casapu, M.-M., Leon-Rojas, J., Pinto dos Santos, D., Andrews, D. M., Zeicu, C., Bouhuwaish, A. M., Lestari, A. N., Abu-Ismail, L., Sadiq, A. S., Khamees, A., Mohammed, K. M. G., Williams, E., Omran, A. I., … Ebrahim, E. H. (2021). Artificial intelligence in medicine: A multinational multi-center survey on the medical and dental students’ perception. _Frontiers in Public Health, 9_ , 795284. https:// doi. org/ 10. 3389/ fpubh. 2021. 795284 
-
-- Biswas, S. (2023). ChatGPT and the future of medical writing. _Radiology, 307_ (2), e223312. https:// doi. org/ 10. 1148/ radiol. 223312 
-
-- Chan, C. K. Y., & Lee, K. K. W. (2023). The AI generation gap: Are Gen Z students more interested in adopting generative AI such as ChatGPT in teaching and learning than their Gen X and Millennial Generation teachers? https:// arxiv. org/ abs/ 2305. 02878 
-
-Chan and Hu _Int J Educ Technol High Educ           (2023) 20:43_ 
-
-Chan, C. K. Y., & Tsi, L. H. Y. (2023). The AI Revolution in Education: Will AI Replace or Assist Teachers in Higher Education? [Preprint]. arXiv. https:// arxiv. org/ abs/ 2305. 01185 Chan, C. K. Y., & Zhou, W. (2023). Deconstructing Student Perceptions of Generative AI (GenAI) through an Expectancy Value Theory (EVT)-based Instrument [Preprint]. arXiv. https:// arxiv. org/ abs/ 2305. 01186 Chan, C.K.Y. (2023a). Is AI changing the rules of academic misconduct? An in-depth look at students’ perceptions of ‘AI-giarism’. https:// arxiv. org/ abs/ 2306. 03358 Chan, C.K.Y. (2023b). A Comprehensive AI Policy Education Framework for University Teaching and Learning. https:// arxiv. org/ abs/ 2305. 00280 Chen, Y., Jensen, S., Albert, L. J., Gupta, S., & Lee, T. (2023). Artificial intelligence (AI) student assistants in the classroom: Designing chatbots to support student success. _Information Systems Frontiers, 25_ , 161–182. https:// doi. org/ 10. 1007/ s10796- 022- 10291-4 Crompton, H., & Burke, D. (2023). Artificial intelligence in higher education: The state of the field. _International Journal of Educational Technology in Higher Education, 20_ (1), 22. https:// doi. org/ 10. 1186/ s41239- 023- 00392-8 Dahmash, A. B., Alabdulkareem, M., Alfutais, A., Kamel, A. M., Alkholaiwi, F., Alshehri, S., Zahrani, Y. A., & Almoaiqel, M. (2020). Artificial intelligence in radiology: Does it impact medical students preference for radiology as their future career? _BJR Open, 2_ (1), 20200037. https:// doi. org/ 10. 1259/ bjro. 20200 037 Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. _MIS Quarterly, 13_ (3), 319–340. https:// doi. org/ 10. 2307/ 249008 Dehouche, N., & Dehouche, K. (2023). What’s in a text-to-image prompt: The potential of Stable Diffusion in visual arts education. https:// doi. org/ 10. 48550/ arXiv. 2301. 01902 Eggmann, F., Weiger, R., Zitzmann, N. U., & Blatz, M. B. (2023). Implications of large language models such as ChatGPT for dental medicine. _Journal of Esthetic and Restorative Dentistry_ . https:// doi. org/ 10. 1111/ jerd. 13046 Essel, H. B., Vlachopoulos, D., Tachie-Menson, A., Johnson, E. E., & Baah, P. K. (2022). The impact of a virtual teaching assistant (chatbot) on students’ learning in Ghanaian higher education. _International Journal of Educational Technology in Higher Education, 19_ , 57. https:// doi. org/ 10. 1186/ s41239- 022- 00362-6 Gayed, J. M., Carlon, M. K. J., Oriola, A. M., & Cross, J. S. (2022). Exploring an AI-based writing assistant’s impact on English language learners. _Computers and Education: Artificial Intelligence, 3_ , 100055. https:// doi. org/ 10. 1016/j. caeai. 2022. 100055 Gherhes, V., & Obrad, C. (2018). Technical and humanities students’ perspectives on the development and sustainability of artificial intelligence (AI). _Sustainability, 10_ (9), 3066. https:// doi. org/ 10. 3390/ su100 93066 Ghotbi, N., Ho, M. T., & Mantello, P. (2022). Attitude of college students towards ethical issues of artificial intelligence in an international university in Japan. _AI & Society, 37_ , 283–290. https:// doi. org/ 10. 1007/ s00146- 021- 01168-2 Gillissen, A., Kochanek, T., Zupanic, M., & Ehlers, J. (2022). Medical students’ perceptions towards digitalization and artificial intelligence: A mixed-methods study. _Healthcare, 10_ (4), 723. https:// doi. org/ 10. 3390/ healt hcare 10040 723 Gong, B., Nugent, J. P., Guest, W., Parker, W., Chang, P. J., Khosa, F., & Nicolaou, S. (2019). Influence of artificial intelligence on Canadian medical students’ preference for radiology specialty: A national survey study. _Academic Radiology, 26_ (4), 566–577. https:// doi. org/ 10. 1016/j. acra. 2018. 10. 007 Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., & Bengio, Y. (2014). Generative Adversarial Networks. arXiv preprint arXiv: 1406. 2661 Harrer, S. (2023). Attention is not all you need: The complicated case of ethically using large language models in healthcare and medicine. _eBioMedicine, 90_ , 104512. https:// doi. org/ 10. 1016/j. ebiom. 2023. 104512 Hew, K. F., Huang, W., Du, J., & Jia, C. (2023). Using chatbots to support student goal setting and social presence in fully online activities: Learner engagement and perceptions. _Journal of Computing in Higher Education, 35_ , 40–68. https:// doi. org/ 10. 1007/ s12528- 022- 09338-x Hu, K. (2023, February 2). ChatGPT sets record for fastest-growing user base—analyst note. Reuters. Retrieved from https:// www. reute rs. com/ techn ology/ chatg pt- sets- record- faste st- growi ng- user- base- analy st- note- 2023- 02- 01/ Jeffrey, T. (2020). Understanding college student perceptions of artificial intelligence. Systemics, _Cybernetics and Informatics, 18_ (2), 8–13. https:// www. iiisci. org/ journ al/ sci/ FullT ext. asp? var= & id= HB785 NN20 Jha, N., Shankar, P. R., Al-Betar, M. A., Mukhia, R., Hada, K., & Palaian, S. (2022). Undergraduate medical students’ and interns’ knowledge and perception of artificial intelligence in medicine. _Advances in Medical Education and Practice, 13_ , 927–937. https:// doi. org/ 10. 2147/ AMEP. S3685 19 Kingma, D. P., & Welling, M. (2013). Auto-Encoding Variational Bayes. arXiv preprint arXiv: 1312. 6114 Kitamura, F. C. (2023). ChatGPT is shaping the future of medical writing but still requires human judgment. _Radiology, 307_ (2), e230171. https:// doi. org/ 10. 1148/ radiol. 230171 Kumar, A. H. S. (2023). Analysis of ChatGPT tool to assess the potential of its utility for academic writing in biomedical domain. _BEMS Reports, 9_ (1), 24–30. https:// doi. org/ 10. 5530/ bems.9. 1.5 Landauer, T. K. (2003). Automatic essay assessment. _Assessment in Education: Principles, Policy & Practice, 10_ (3), 295–308. https:// doi. org/ 10. 1080/ 09695 94032 00014 8154 Lee, Y.-F., Hwang, G.-J., & Chen, P.-Y. (2022). Impacts of an AI-based chabot on college students’ after-class review, academic performance, self-efficacy, learning attitude, and motivation. _Educational Technology Research and Development, 70_ , 1843–1865. https:// doi. org/ 10. 1007/ s11423- 022- 10142-8 Lubowitz, J. H. (2023). ChatGPT, an artificial intelligence chatbot, is impacting medical literature. _Arthroscopy, 39_ (5), 1121–1122. https:// doi. org/ 10. 1016/j. arthro. 2023. 01. 015 Maerten, A.-S., & Soydaner, D. (2023). From paintbrush to pixel: A review of deep neural networks in AI-generated art. https:// doi. org/ 10. 48550/ arXiv. 2302. 10913 Mizumoto, A., & Eguchi, M. (2023). Exploring the potential of using an AI language model for automoated essay scoring. https:// doi. org/ 10. 2139/ ssrn. 43731 11 
-
-Mokmin, N. A. M., & Ibrahim, N. A. (2021). The evaluation of chatbot as a tool for health literacy education among undergraduate students. _Education and Information Technologies, 26_ , 6033–6049. https:// doi. org/ 10. 1007/ s10639- 021- 10542-y 
-
-Chan and Hu _Int J Educ Technol High Educ           (2023) 20:43_ 
-
-- Park, C. J., Yi, P. H., & Siegel, E. L. (2020). Medical student perspectives on the impact of artificial intelligence on the practice of medicine. _Current Problems in Diagnostic Radiology, 50_ (5), 614–619. https:// doi. org/ 10. 1067/j. cprad iol. 2020. 06. 011 
-
-- Peres, R., Shreier, M., Schweidel, D., & Sorescu, A. (2023). On ChatGPT and beyond: How generative artificial intelligence may affect research, teaching, and practice. _International Journal of Research in Marketing_ . https:// doi. org/ 10. 1016/j. ijres mar. 2023. 03. 001 
-
-- Sit, C., Srinivasan, R., Amlani, A., Muthuswamy, K., Azam, A., Monzon, L., & Poon, D. S. (2020). Attitudes and perceptions of UK medical students towards artificial intelligence and radiology: A mutilcentre survey. _Insights into Imaging_ . https:// doi. org/ 10. 1186/ s13244- 019- 0830-7 
-
-- Sumakul, D. T. Y. G., Hamied, F. A., & Sukyadi, D. (2020). Students’ perceptions of the use of AI in a writing class. _Advances in Social Science, Education and Humanities Research, 624_ . 52–57. https:// www. atlan tis- press. com/ artic le/ 12597 0061. pdf 
-
-- Terblanche, N., Molyn, J., Williams, K., & Maritz, J. (2022). Performance matters: Students’ perceptions of artificial intelligence coach adoption factors. _Coaching an International Journal of Theory Research and Practice, 16_ (1), 100–114. https:// doi. org/ 10. 1080/ 17521 882. 2022. 20942 78 
-
-- van Dis, E. A. M., Bollen, J., Zuidema, W., van Rooij, R., & Bockting, C. L. (2023). ChatGPT: Five priorities for research. _Nature, 614_ , 224–226. https:// doi. org/ 10. 1038/ d41586- 023- 00288-7 
-
-- Warschauer, M., Tseng, W., Yim, S., Webster, T., Jacob, S., Du, Q, & Tate, T. (2023). The affordances and contradictions of AIgenerated text for second language writers. https:// doi. org/ 10. 2139/ ssrn. 44043 80 
-
-- Yildiz Durak, H. (2023). Conversational agent-based guidance: Examining the effect of chatbot usage frequency and satisfaction on visual design self-efficacy, engagement, satisfaction, and learner autonomy. _Education and Information Technologies, 28_ , 471–488. https:// doi. org/ 10. 1007/ s10639- 022- 11149-7 
-
-- Yüzbaşioğlu, E. (2021). Attitudes and perceptions of dental students towards artificial intelligence. _Journal of Dental Education, 85_ (1), 60–68. https:// doi. org/ 10. 1002/ jdd. 12385 
-
-- Zhai, X. (2022). ChatGPT user experience: Implications for education. https:// doi. org/ 10. 2139/ ssrn. 43124 18 
-
-### **Publisher’s Note** 
-
-Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations. 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*

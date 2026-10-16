@@ -2,8 +2,6 @@ Tlili _et al. Smart Learning Environments           (2023) 10:15_ https://doi.or
 
 Smart Learning Environments 
 
-## **Open Access** 
-
 ## **RESEARCH** 
 
 # What if the devil is my guardian angel: ChatGPT as a case study of using chatbots in education 
@@ -15,8 +13,6 @@ Ahmed Tlili<sup>1</sup> , Boulus Shehata<sup>1</sup> , Michael Agyemang Adarkwah
 ### **Introduction** 
 
 _Can machines think?_ is a simple, yet a sophisticated question (Turing, 1950). In an effort to find an answer to this question, McCarthy et al. (1955) organized a scholarly event and coined the term "artificial intelligence” (AI) in 1955 to refer to machines and processes that imitate human cognition and make decisions like humans. At these times, the term [ro]bots are articulated for the first time in Čapek’s (1921) science fiction play; however, it was Asimov (1942, 1950) who visioned that these machines can transform into intelligent forms and introduced the Three Laws of Robotics to set the rules that bots should stick to and cannot be bypassed. Originally known as the imitation game, 
-
-> © The Author(s) 2023. **Open Access** This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http:// creat iveco mmons. org/ licen ses/ by/4. 0/. 
 
 Tlili _et al. Smart Learning Environments           (2023) 10:15_ 
 
@@ -328,147 +324,5 @@ The findings of this study have various implications. From a theoretical perspec
 
 It should be noted that this study has some limitations that should be acknowledged and further researched. For instance, this study mainly focused on early adopters of ChatGPT in education. It also relied on qualitative analysis without the use of quantitative analysis. Particularly, SNA provides a cross-sectional perspective and the tweets are limited to a specific time period including Tweets in English. Additionally, SNA with different search queries might lead to different results. Moreover, the number of participants involved in this study was limited (19 interviewees and 3 educators). However, despite these limitations, this study provided a solid ground for revealing the concerns about using chatbots, specifically ChatGPT, in education, among early adopters. Future research directions could focus on conducting one step forward by implementing ChatGPT within teaching practices, and investigating how human tutors and machines (ChatGPT) could work together to achieve an educational objective, as well as the changes and outcomes brought to the education field (e.g., evolutionary or revolutionary). 
 
-##### **Abbreviations** 
-
-AI Artificial intelligence GPT Generative pre-trained transformer ICT Information and communication technology SNA Social network analysis t-SNE T-distributed stochastic neighbor embedding 
-
-##### **Acknowledgements** 
-
-Not applicable. 
-
-##### **Author contributions** 
-
-Each author contributed evenly to this manuscript. All authors read and approved the final manuscript. 
-
-Tlili _et al. Smart Learning Environments           (2023) 10:15_ 
-
-##### **Funding** 
-
-Not applicable. 
-
-##### **Availability of data and materials** 
-
-Not applicable. 
-
-#### **Declarations** 
-
-##### **Competing interests** 
-
-The authors declare that they have no competing interests. 
-
-Received: 22 January 2023   Accepted: 17 February 2023 
-
-##### **References** 
-
-Altman, I., & Taylor, D. A. (1973). _Social penetration: The development of interpersonal relationships_ . Holt, Rinehart Winston. Asimov, I. (1942). _Runaround_ . Astounding Science Fiction Asimov, I. (1950). _I, Robot_ . Gnome Press. 
-
-Barredo Arrieta, A., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado, A., Garcia, S., Gil-Lopez, S., Molina, D., Benjamins, R., Chatila, R., & Herrera, F. (2020). Explainable artificial intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. _Information Fusion, 58_ , 82–115. https:// doi. org/ 10. 1016/j. inffus. 2019. 12. 012 Beccari, M. N., & Oliveira, T. L. (2011). A philosophical approach about user experience methodology. In _International_ 
-
-_Conference of Design, User Experience, and Usability_ (pp. 13–22). Springer, Berlin 
-
-Bozkurt, A. (2022). Biased binaries. _Postdigital Science and Education_ . https:// doi. org/ 10. 1007/ s42438- 022- 00385-2 Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., & Amodei, D. (2020). Language models are few-shot 
-
-learners. arXiv preprint arXiv: 2005. 14165. 
-
-Bulathwela, S., Perez-Ortiz, M., Yilmaz, E., & Shawe-Taylor, J. (2020). Truelearn: A family of bayesian algorithms to match lifelong learners to open educational resources. _Proceedings of the AAAI Conference on Artificial Intelligence, 34_ (01), 565–573. https:// doi. org/ 10. 1609/ aaai. v34i01. 5395 
-
-Čapek, K. (1921). _Rossum’s Universal Robots_ . 
-
-Cook, K. S., Cheshire, C., Rice, E. R., & Nakagawa, S. (2013). Social exchange theory. In _Handbook of social psychology_ (pp. 61–88). Springer, Dordrecht. 
-
-Durall, E., & Kapros, E. (2020). Co-design for a competency self-assessment Chatbot and survey in science education. In P. Zaphiris & A. Ioannou (Eds.), _Learning and collaboration technologies human and technology ecosystems HCII 2020 lecture notes in computer science._ Cham: Springer. 
-
-Erlingsson, C., & Brysiewicz, P. (2017). A hands-on guide to doing content analysis. _African Journal of Emergency Medicine, 7_ (3), 93–99. https:// doi. org/ 10. 1016/j. afjem. 2017. 08. 001 
-
-Firat, M. (2023). How chat GPT can transform autodidactic experiences and open education? https:// doi. org/ 10. 31219/ osf. io/ 9ge8m 
-
-Flick, U. (2009). _An introduction to qualitative research_ (4th ed.). SAGE. 
-
-Fryer, L. K., Nakao, K., & Thompson, A. (2019). Chatbot learning partners: Connecting learning experiences, interest and competence. _Computers in Human Behavior, 93_ , 279–289. https:// doi. org/ 10. 1016/j. chb. 2018. 12. 023 
-
-Giachanou, A., & Crestani, F. (2016). Like it or not: A survey of Twitter sentiment analysis methods. _ACM Computing Surveys (CSUR), 49_ (2), 1–41. 
-
-Guadamuz, A. (2016). The monkey selfie: Copyright lessons for originality in photographs and internet jurisdiction. _Internet Policy Review_ . https:// doi. org/ 10. 14763/ 2016.1. 398 
-
-Guadamuz, A. (2018). Can the monkey selfie case teach us anything about copyright law? _WIPO Magazine, 1_ , 40–46. 
-
-Hansen, D., Shneiderman, B., & Smith, M. A. (2010). _Analyzing social media networks with NodeXL: Insights from a connected world_ . Morgan Kaufmann. 
-
-Haque, M. U., Dharmadasa, I., Sworna, Z. T., Rajapakse, R. N., & Ahmad, H. (2022). _I think this is the most disruptive technology:_ 
-
-_Exploring sentiments of ChatGPT early adopters using Twitter data_ . arXiv preprint arXiv: 2212. 05856. 
-
-Harel, D., & Koren, Y. (2001). A Fast Multi-Scale Method for Drawing Large Graphs. In _Graph Drawing: 8th International Symposium, GD 2000._ Colonial Williamsburg, VA, USA, September 20–23, 2000, Proceedings (No. 1984, p. 183). Springer Science & Business Media. 
-
-Herft, A. (2023). A Teacher’s Prompt Guide to ChatGPT: Aligned with ’What Works Best’. CESE NSW "What Works Best in Practice. https:// drive. google. com/ file/d/ 15qAx nUzOw APwHz oaKBJ d8FAg iOZYc Ixq/ view? fbclid= IwAR2 fRdL5 ggq4zU- 81FiI 8j4BA Op5Hq WHC_ Ecy2s qKk4E iWXL0 FKa5G Vz5dE 
-
-Hudlicka, E. (2016). Virtual affective agents and therapeutic games. In Artificial intelligence in behavioral and mental health care (pp. 81–115). Academic Press. https:// doi. org/ 10. 1016/ B978-0- 12- 420248- 1. 00004-0 
-
-Inwood, B. (Ed.). (2003). _The Cambridge companion to the Stoics_ . Cambridge University Press. 
-
-Janssen, A., Grützner, L., & Breitner, M. H. (2021). Why do chatbots fail? A critical success factors analysis. _In International Conference on Information Systems (ICIS), Forty-Second International Conference on Information Systems_ 
-
-Kasneci, E., Seßler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., Kasneci, G. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. https:// doi. org/ 10. 35542/ osf. io/ 5er8f 
-
-King, M. R., & chatGPT. (2023). A conversation on artificial intelligence, chatbots, and plagiarism in higher education. _Cellular and Molecular Bioengineering, 16_ , 1–2. https:// doi. org/ 10. 1007/ s12195- 022- 00754-8 
-
-Kuhail, M. A., Alturki, N., Alramlawi, S., et al. (2023). Interacting with educational chatbots: A systematic review. _Education and Information Technologies, 28_ , 973–1018. https:// doi. org/ 10. 1007/ s10639- 022- 11177-3 
-
-Tlili _et al. Smart Learning Environments           (2023) 10:15_ 
-
-Kung, T. H., Cheatham, M., Medenilla, A., Sillos, C., De Leon, L., Elepaño, C., et al. (2023). Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models. _PLOS Digit Health, 2_ (2), e0000198. https:// doi. org/ 10. 1371/ journ al. pdig. 00001 98 
-
-Levinger, G. (1980). Toward the analysis of close relationships. _Journal of Experimental Social Psychology, 16_ (6), 510–544. https:// doi. org/ 10. 1016/ 0022- 1031(80) 90056-6 
-
-- Lieberman, M. (2023). _What Is ChatGPT and How Is It Used in Education?._ Education Week. https:// www. edweek. org/ techn ology/ what- is- chatg pt- and- how- is- it- used- in- educa tion/ 2023/ 01 
-
-McCarthy, J., Minsky, M., Rochester, N., & Shannon, C. (1955). A proposal for Dartmouth summer research project on artificial intelligence. _AI Magazine, 27_ , 12. 
-
-Mollick, E. R., & Mollick, L. (2022). New modes of learning enabled by AI chatbots: Three methods and assignments. _SSRN Electronic Journal_ . https:// doi. org/ 10. 2139/ ssrn. 43007 83 
-
-O’Connor, S., & ChatGPT,. (2023). Open artificial intelligence platforms in nursing education: Tools for academic progress or abuse? _Nurse Education in Practice, 66_ , 103537. https:// doi. org/ 10. 1016/j. nepr. 2022. 103537 
-
-Ofgang, E. (2022). _What is ChatGPT and how can you teach with it? Tips & tricks._ Tech & Learning. https:// www. techl earni ng. com/ how- to/ what- is- chatg pt- and- how- to- teach- with- it- tips- and- tricks 
-
-OpenAI. (2023). ChatGPT: Optimizing language models for dialogue. https:// openai. com/ blog/ chatg pt/ 
-
-Rainie, L. (2014). _The six types of Twitter conversations._ PewResearch. http:// www. pewre search. org/ fact- tank/ 2014/ 02/ 20/ the- six- types- of- twitt er- conve rsati ons/ 
-
-Rosati, E. (2017). The monkey selfie case and the concept of authorship: An EU perspective. _Journal of Intellectual Property Law & Practice, 12_ (12), 973–977. 
-
-Schmid, R. F., Bernard, R. M., Borokhovski, E., Tamim, R., Abrami, P. C., Wade, C. A., & Lowerison, G. (2009). Technology’s effect on achievement in higher education: A stage I meta-analysis of classroom applications. _Journal of Computing in Higher Education, 21_ , 95–109. https:// doi. org/ 10. 1007/ s12528- 009- 9021-8 
-
-Shen-Berro, J. (2023). New York City Schools blocked ChatGPT. Here’s what other large districts are doing. _Chalkbeat._ 
-
-https:// www. chalk beat. org/ 2023/1/ 6/ 23543 039/ chatg pt- school- distr icts- ban- block- artifi cial- intel ligen ce- open- ai 
-
-Skjuve, M., Følstad, A., Fostervold, K. I., & Brandtzaeg, P. B. (2022). A longitudinal study of human–chatbot relationships. 
-
-_International Journal of Human-Computer Studies, 168_ , 102903. https:// doi. org/ 10. 1016/j. ijhcs. 2022. 102903 
-
-Smith, M., Rainie, L., Shneiderman, B., & Himelboim, I. (2014). _Mapping Twitter Topic Networks: From Polarized Crowds to_ 
-
-_Community Clusters_ . PweInternet. http:// www. pewin ternet. org/ 2014/ 02/ 20/ mappi ng- twitt er- topic- netwo rks- frompolar ized- crowds- to- commu nity- clust ers/ 
-
-Stake, R. E. (1995). _The art of case study research: Perspective in practice_ . Sage. 
-
-Susnjak, T. (2022). ChatGPT: The end of online exam integrity?. arXiv preprint arXiv: 2212. 09292. 
-
-The Guardian. (2023). New York City schools ban AI chatbot ChatGPT. The Guardian. Retrieved from https:// www. thegu 
-
-ardian. com/ us- news/ 2023/ jan/ 06/ new- york- city- schoo ls- ban- ai- chatb ot- chatg pt 
-
-Thurmond, V. A. (2001). The point of triangulation. _Journal of Nursing Scholarship, 33_ (3), 253–258. https:// doi. org/ 10. 1111/j. 1547- 5069. 2001. 00253.x 
-
-Turing, A. (1950). Computing machinery and intelligence. _Mind A Quarterly Review of Psychology and Philosophy, 236_ , 433–460. https:// doi. org/ 10. 1093/ mind/ lix. 236. 433 
-
-van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. _Journal of Machine Learning Research, 9_ (2008), 2579–2605. 
-
-Yin, R. K. (1984). _Case study research: Design and methods_ . Sage. 
-
-Zhai, X. (2022). ChatGPT user experience: Implications for education. _SSRN Electronic Journal_ . https:// doi. org/ 10. 2139/ ssrn. 43124 18 
-
-### **Publisher’s Note** 
-
-Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations. 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*
