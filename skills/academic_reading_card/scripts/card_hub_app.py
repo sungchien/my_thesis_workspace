@@ -599,7 +599,7 @@ tab_completed, tab_pending, tab_pdf, tab_rag = st.tabs([
     f"🟢 已整理卡片庫 ({len(cards)} 篇)",
     f"⏳ 待整理文獻清單 ({len(pending)} 篇)",
     "📄 PDF 轉譯為 Markdown",
-    "🧠 RAG 向量索引庫維護"
+    "🧠 RAG 向量索引庫與全流程追蹤"
 ])
 
 # ----------------------------------------------------
@@ -775,7 +775,9 @@ with tab_completed:
                 
                 try:
                     target_card["path"].write_text(updated_md, encoding="utf-8")
-                    st.success(f"✓ 成功更新卡片檔案：`{target_card['path'].name}`！各子項目內容已直接覆寫至硬碟。")
+                    if paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
+                        paper_retriever_mcp.sync_pipeline_tracking()
+                    st.success(f"✓ 成功更新卡片檔案：`{target_card['path'].name}`！並已同步更新全流程狀態追蹤總表。")
                 except Exception as err:
                     st.error(f"寫入檔案時發生錯誤：{err}")
 
@@ -836,7 +838,7 @@ with tab_pdf:
     with col_btn1:
         st.markdown("##### 🚀 批次增量轉譯（僅處理未轉譯者）")
         st.caption("自動比對檔名，僅針對尚未產生 Markdown 的 PDF 進行解析與文字清洗。")
-        if st.button("▶ 執行增量轉譯 (未轉譯 PDF)", key="btn_convert_unconverted", use_container_width=True):
+        if st.button("▶ 執行增量轉譯 (未轉譯 PDF)", key="btn_convert_unconverted", width="stretch"):
             if not unconverted_pdfs:
                 st.info("目前所有原始 PDF 皆已完成轉譯！無需重複轉換。")
             elif not extract_pdf_to_md:
@@ -855,14 +857,17 @@ with tab_pdf:
                         success_cnt += 1
                     progress_bar.progress(idx / len(unconverted_pdfs))
 
+                if paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
+                    paper_retriever_mcp.sync_pipeline_tracking()
+
                 status_text.empty()
-                st.success(f"✓ 轉譯完成！成功將 {success_cnt}/{len(unconverted_pdfs)} 篇 PDF 轉為純淨 Markdown。")
+                st.success(f"✓ 轉譯完成！成功將 {success_cnt}/{len(unconverted_pdfs)} 篇 PDF 轉為純淨 Markdown，並已更新追蹤總表。")
                 st.rerun()
 
     with col_btn2:
         st.markdown("##### 🔄 全量重新轉譯（覆寫現有 Markdown）")
         st.caption("重新解析 raw_pdf/ 下的所有 PDF 檔案並覆寫既有文字。")
-        if st.button("⚠ 全量重新轉譯所有 PDF", key="btn_convert_all", use_container_width=True):
+        if st.button("⚠ 全量重新轉譯所有 PDF", key="btn_convert_all", width="stretch"):
             if not raw_pdfs:
                 st.warning("`01_papers/raw_pdf/` 中無任何 PDF 檔案！")
             elif not extract_pdf_to_md:
@@ -881,8 +886,11 @@ with tab_pdf:
                         success_cnt += 1
                     progress_bar.progress(idx / len(raw_pdfs))
 
+                if paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
+                    paper_retriever_mcp.sync_pipeline_tracking()
+
                 status_text.empty()
-                st.success(f"✓ 全量轉譯完成！共成功產出 {success_cnt}/{len(raw_pdfs)} 篇純淨 Markdown。")
+                st.success(f"✓ 全量轉譯完成！共成功產出 {success_cnt}/{len(raw_pdfs)} 篇純淨 Markdown，並已更新追蹤總表。")
                 st.rerun()
 
     st.markdown("---")
@@ -901,18 +909,19 @@ with tab_pdf:
                 "大小 (KB)": round(p.stat().st_size / 1024, 1),
                 "轉譯 Markdown 大小": md_size_str
             })
-        st.dataframe(pdf_display_data, use_container_width=True)
+        st.dataframe(pdf_display_data, width="stretch")
 
 # ----------------------------------------------------
-# 頁籤 4: RAG 向量索引庫維護 (vector_index & embeddings)
+# 頁籤 4: RAG 向量索引庫維護與全流程狀態追蹤
 # ----------------------------------------------------
 with tab_rag:
-    st.subheader("🧠 本機 RAG 向量索引庫維護與檢索 (paper_retriever_mcp)")
-    st.caption("基於 `BAAI/bge-base-en-v1.5`（768 維嵌入模型）建構雙檔解耦索引：結構文字儲存於 `vector_index.json`，密集向量矩陣儲存於 `vector_embeddings.npz`。")
+    st.subheader("🧠 本機 RAG 向量索引庫維護與全流程狀態追蹤 (paper_retriever_mcp)")
+    st.caption("基於 `BAAI/bge-base-en-v1.5`（768 維嵌入模型）建構雙檔解耦索引：結構文字儲存於 `vector_index.json`，密集向量矩陣儲存於 `vector_embeddings.npz`，並自動同步維護每篇文獻的 5 階段狀態（審核/入庫 ➔ PDF下載 ➔ PDF轉MD ➔ RAG索引 ➔ 閱讀卡片）。")
 
     idx_file = root_dir / "01_papers" / "vector_index.json"
     vec_file = root_dir / "01_papers" / "vector_embeddings.npz"
     extracted_text_dir = root_dir / "01_papers" / "extracted_text"
+    pipeline_json_file = root_dir / "01_papers" / "papers_pipeline_status.json"
 
     existing_mds = sorted(list(extracted_text_dir.glob("*.md"))) if extracted_text_dir.exists() else []
 
@@ -939,32 +948,49 @@ with tab_rag:
 
     # 指標卡片
     col_rag1, col_rag2, col_rag3, col_rag4 = st.columns(4)
-    col_rag1.metric("已索引篇數", f"{len(indexed_files)} 篇")
-    col_rag2.metric("待增量編碼篇數", f"{len(unindexed_mds)} 篇")
+    col_rag1.metric("已建立 RAG 索引篇數", f"{len(indexed_files)} 篇")
+    col_rag2.metric("待建立 RAG 索引篇數", f"{len(unindexed_mds)} 篇")
     col_rag3.metric("總段落向量數 (Chunks)", f"{total_chunks} 塊")
-    col_rag4.metric("索引狀態", "🟢 最新" if len(unindexed_mds) == 0 and idx_exists else "🟡 待更新")
+    col_rag4.metric("索引狀態", "🟢 最新" if len(unindexed_mds) == 0 and idx_exists else "🟡 待建立")
 
     st.caption(f"嵌入模型：`{model_name}` | 索引最後更新時間：`{idx_updated_time}`")
 
     st.markdown("---")
 
-    # 索引操作按鈕
+    # 索引操作按鈕（具備瀏覽器即時進度條）
     col_idx1, col_idx2 = st.columns([1, 1])
+    progress_container = st.container()
 
     with col_idx1:
-        st.markdown("##### ⚡ 增量更新向量索引 (Incremental Build)")
-        st.caption("僅針對新增或修改的 Markdown 文獻進行向量編碼，已編碼文獻 0 耗時直接沿用快取。")
-        if st.button("▶ 執行增量更新 (推薦)", key="btn_build_incremental", use_container_width=True):
+        st.markdown("##### ⚡ 增量更新向量索引 (基於狀態紀錄，推薦)")
+        st.caption("依據文獻索引紀錄，僅針對標記為「未建立 RAG 索引」的新文獻計算向量；已建索引文獻直接跳過（不受換電腦或檔案時間變動影響）。")
+        if st.button("▶ 執行增量更新 (推薦)", key="btn_build_incremental", width="stretch"):
             if not existing_mds:
                 st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案，請先執行 PDF 轉譯！")
             elif not paper_retriever_mcp:
                 st.error("找不到 `scripts/paper_retriever_mcp.py` 模組，請確認環境設定。")
             else:
-                with st.spinner("正在進行語意切塊與 BGE 稠密向量計算，請稍候..."):
+                with progress_container:
+                    p_bar = st.progress(0.0)
+                    p_text = st.empty()
+
+                    def on_progress_inc(ratio: float, msg: str):
+                        p_bar.progress(min(max(float(ratio), 0.0), 1.0))
+                        p_text.info(f"⏳ {msg}")
+
                     try:
-                        res = paper_retriever_mcp.build_index_data(force=False)
+                        res = paper_retriever_mcp.build_index_data(
+                            force=False,
+                            progress_callback=on_progress_inc
+                        )
                         if res.get("status") == "success":
-                            st.success(f"✓ 索引更新成功！本次新編碼段落：{res.get('encoded_chunks', res.get('chunks_encoded', 0))} 塊 | 索引總段落數：{res.get('total_chunks', 0)} 塊。")
+                            p_bar.progress(1.0)
+                            p_text.empty()
+                            st.success(
+                                f"✓ 索引更新成功！已建索引直接沿用：{res.get('cached_papers', 0)} 篇 | "
+                                f"本次新建 RAG 索引：{res.get('encoded_papers', 0)} 篇（{res.get('encoded_chunks', 0)} 塊） | "
+                                f"索引總段落數：{res.get('total_chunks', 0)} 塊。"
+                            )
                             st.rerun()
                         else:
                             st.error(f"建立索引失敗：{res.get('message')}")
@@ -973,18 +999,30 @@ with tab_rag:
 
     with col_idx2:
         st.markdown("##### 🔁 強制全量重新建置 (Force Rebuild)")
-        st.caption("忽略快取，強制重新切割所有 Markdown 段落並計算 768 維稠密向量矩陣。")
-        if st.button("⚠ 強制全量重新建置", key="btn_build_force", use_container_width=True):
+        st.caption("忽略既有索引紀錄，強制重新切割所有 Markdown 段落並計算 768 維稠密向量矩陣。")
+        if st.button("⚠ 強制全量重新建置", key="btn_build_force", width="stretch"):
             if not existing_mds:
                 st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案！")
             elif not paper_retriever_mcp:
                 st.error("找不到 `scripts/paper_retriever_mcp.py` 模組。")
             else:
-                with st.spinner("正在強制全量重新編碼所有文獻段落，請稍候..."):
+                with progress_container:
+                    p_bar = st.progress(0.0)
+                    p_text = st.empty()
+
+                    def on_progress_force(ratio: float, msg: str):
+                        p_bar.progress(min(max(float(ratio), 0.0), 1.0))
+                        p_text.info(f"⏳ {msg}")
+
                     try:
-                        res = paper_retriever_mcp.build_index_data(force=True)
+                        res = paper_retriever_mcp.build_index_data(
+                            force=True,
+                            progress_callback=on_progress_force
+                        )
                         if res.get("status") == "success":
-                            st.success(f"✓ 全量重建成功！共編碼 {res.get('encoded_chunks', res.get('chunks_encoded', 0))} 塊段落向量。")
+                            p_bar.progress(1.0)
+                            p_text.empty()
+                            st.success(f"✓ 全量重建成功！共編碼 {res.get('encoded_chunks', 0)} 塊段落向量，並已同步更新全流程狀態表。")
                             st.rerun()
                         else:
                             st.error(f"重建索引失敗：{res.get('message')}")
@@ -1034,3 +1072,45 @@ with tab_rag:
                 except Exception as err:
                     st.error(f"檢索過程發生錯誤：{err}")
 
+    st.markdown("---")
+
+    # 全專案文獻 5 階段狀態追蹤總表
+    col_tr1, col_tr2 = st.columns([3, 1])
+    with col_tr1:
+        st.markdown("##### 📊 全專案文獻 5 階段全流程狀態追蹤總表")
+        st.caption("自動整合 `candidate_papers_XX_tracking.md`、`external_papers_catalog.md` 與本機檔案庫，追蹤每篇文獻的：① 審核/入庫 ➔ ② PDF下載 ➔ ③ PDF轉MD ➔ ④ RAG索引 ➔ ⑤ 閱讀卡片，並輸出至 `01_papers/papers_pipeline_status.md`。")
+    with col_tr2:
+        if st.button("🔄 同步刷新全流程追蹤紀錄", key="btn_sync_pipeline", width="stretch"):
+            if paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
+                paper_retriever_mcp.sync_pipeline_tracking()
+                st.success("✓ 已同步更新所有追蹤報告與總表！")
+                st.rerun()
+
+    # 若尚未產生 papers_pipeline_status.json，自動首次生成
+    if not pipeline_json_file.exists() and paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
+        try:
+            paper_retriever_mcp.sync_pipeline_tracking()
+        except Exception:
+            pass
+
+    if pipeline_json_file.exists():
+        try:
+            pipe_data = json.loads(pipeline_json_file.read_text(encoding="utf-8"))
+            p_records = pipe_data.get("papers", [])
+            if p_records:
+                table_rows = []
+                for idx_p, r in enumerate(p_records, 1):
+                    table_rows.append({
+                        "序號": idx_p,
+                        "來源管道": r.get("origin", ""),
+                        "作者 (年份)": f"{r.get('first_author', '')} ({r.get('year', '')})" if r.get("first_author") else r.get("year", ""),
+                        "識別檔名 (Stem)": r.get("stem", ""),
+                        "① 審核/入庫": r.get("review_status", "✅ 已採納"),
+                        "② PDF下載": "✅ 已入庫" if r.get("pdf_downloaded") else "🟡 待調閱",
+                        "③ PDF轉MD": "✅ 已轉譯" if r.get("md_converted") else "❌ 未轉譯",
+                        "④ RAG索引": f"✅ 已建立 ({r.get('rag_chunks', 0)}塊)" if r.get("rag_indexed") else "❌ 未建立",
+                        "⑤ 閱讀卡片": f"✅ {r.get('card_filename')}" if r.get("card_created") else "⏳ 未建卡"
+                    })
+                st.dataframe(table_rows, width="stretch")
+        except Exception as e:
+            st.warning(f"讀取全流程狀態表失敗：{e}")

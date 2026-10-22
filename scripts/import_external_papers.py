@@ -574,6 +574,15 @@ def save_external_metadata(data: Dict[str, Any]):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
     render_external_catalog_md(data)
+    try:
+        from scripts.paper_retriever_mcp import sync_pipeline_tracking
+        sync_pipeline_tracking()
+    except Exception:
+        try:
+            import paper_retriever_mcp
+            paper_retriever_mcp.sync_pipeline_tracking()
+        except Exception:
+            pass
 
 
 def render_external_catalog_md(data: Dict[str, Any]):

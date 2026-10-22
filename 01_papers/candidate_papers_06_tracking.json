@@ -8,7 +8,10 @@
     "total_included": 0,
     "oa_downloaded": 0,
     "subscription_provided": 0,
-    "subscription_pending": 0
+    "subscription_pending": 0,
+    "md_converted": 0,
+    "rag_indexed": 0,
+    "card_created": 0
   },
   "oa_downloaded_papers": [],
   "subscription_provided_papers": [],

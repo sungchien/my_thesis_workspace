@@ -8,7 +8,10 @@
     "total_included": 6,
     "oa_downloaded": 6,
     "subscription_provided": 0,
-    "subscription_pending": 0
+    "subscription_pending": 0,
+    "md_converted": 6,
+    "rag_indexed": 6,
+    "card_created": 1
   },
   "oa_downloaded_papers": [
     {
@@ -21,7 +24,14 @@
       "pdf_filename": "2024_Bolaños_Artificial_intelligence_for_literat.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Bolaños_Artificial_intelligence_for_literat.pdf",
       "file_size_kb": 2155.3,
-      "download_time": "2026-10-01 21:24:57"
+      "download_time": "2026-10-01 21:24:57",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Bolaños_Artificial_intelligence_for_literat.md",
+      "rag_indexed": true,
+      "rag_chunks": 49,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 4,
@@ -33,7 +43,14 @@
       "pdf_filename": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Qureshı_Are_ChatGPT_and_large_language_mode.pdf",
       "file_size_kb": 851.5,
-      "download_time": "2026-10-01 21:24:57"
+      "download_time": "2026-10-01 21:24:57",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.md",
+      "rag_indexed": true,
+      "rag_chunks": 4,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 5,
@@ -45,7 +62,14 @@
       "pdf_filename": "2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Guo_Automated_Paper_Screening_for_Clini.pdf",
       "file_size_kb": 9763.9,
-      "download_time": "2026-10-01 21:24:57"
+      "download_time": "2026-10-01 21:24:57",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Guo_Automated_Paper_Screening_for_Clini.md",
+      "rag_indexed": true,
+      "rag_chunks": 14,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 6,
@@ -57,7 +81,14 @@
       "pdf_filename": "2024_Dennstädt_Title_and_abstract_screening_for_li.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Dennstädt_Title_and_abstract_screening_for_li.pdf",
       "file_size_kb": 1646.9,
-      "download_time": "2026-10-01 22:05:20"
+      "download_time": "2026-10-01 22:05:20",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Dennstädt_Title_and_abstract_screening_for_li.md",
+      "rag_indexed": true,
+      "rag_chunks": 14,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 7,
@@ -69,7 +100,14 @@
       "pdf_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2025_Scherbakov_The_emergence_of_large_language_mod.pdf",
       "file_size_kb": 1946.3,
-      "download_time": "2026-09-25 09:02:08"
+      "download_time": "2026-09-25 09:02:08",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.md",
+      "rag_indexed": true,
+      "rag_chunks": 16,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 8,
@@ -81,7 +119,14 @@
       "pdf_filename": "2024_Fabiano_How_to_optimize_the_systematic_revi.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Fabiano_How_to_optimize_the_systematic_revi.pdf",
       "file_size_kb": 231.7,
-      "download_time": "2026-10-01 22:07:17"
+      "download_time": "2026-10-01 22:07:17",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Fabiano_How_to_optimize_the_systematic_revi.md",
+      "rag_indexed": true,
+      "rag_chunks": 11,
+      "card_created": true,
+      "card_filename": "card_2024_Fabiano_AI_SLR_Optimization.md"
     }
   ],
   "subscription_provided_papers": [],

@@ -430,6 +430,15 @@ def save_and_render_tracking(tracking_data: Dict[str, Any]):
 
     with open(md_path, "w", encoding="utf-8") as mf:
         mf.write("\n".join(lines))
+    try:
+        from scripts.paper_retriever_mcp import sync_pipeline_tracking
+        sync_pipeline_tracking()
+    except Exception:
+        try:
+            import paper_retriever_mcp
+            paper_retriever_mcp.sync_pipeline_tracking()
+        except Exception:
+            pass
 
 
 def sync_tracking_from_candidate(seq_id: str, candidate_file: Path):

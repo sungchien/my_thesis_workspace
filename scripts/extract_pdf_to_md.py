@@ -401,6 +401,15 @@ def convert_batch_pdfs(batch_arg: Optional[str] = None) -> int:
             print(f"  • [{m['index']}] {m['first_author']} ({m['year']}) - {m['title'][:50]}...")
             print(f"    建議手動存放檔名：01_papers/raw_pdf/{m['expected_filename']}")
 
+    try:
+        from scripts.paper_retriever_mcp import sync_pipeline_tracking
+        sync_pipeline_tracking()
+    except Exception:
+        try:
+            import paper_retriever_mcp
+            paper_retriever_mcp.sync_pipeline_tracking()
+        except Exception:
+            pass
     print(f"\n[完成] 批次 [{seq}] 轉譯作業結束！成功轉譯 {converted_count} 篇純淨 Markdown。")
     print(f"📁 儲存路徑：{EXTRACTED_TEXT_DIR}\n")
     return converted_count
@@ -435,6 +444,15 @@ def convert_all_pdfs() -> int:
         else:
             print(f"   [失敗] 解析失敗：{pdf_path.name}")
 
+    try:
+        from scripts.paper_retriever_mcp import sync_pipeline_tracking
+        sync_pipeline_tracking()
+    except Exception:
+        try:
+            import paper_retriever_mcp
+            paper_retriever_mcp.sync_pipeline_tracking()
+        except Exception:
+            pass
     print(f"\n[完成] 全量轉譯完成！共成功產出 {success_count} 篇 Markdown。存放於：{EXTRACTED_TEXT_DIR}\n")
     return success_count
 

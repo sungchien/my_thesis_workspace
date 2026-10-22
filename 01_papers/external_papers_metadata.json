@@ -15,7 +15,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef Title Search",
       "file_size_kb": 7627.2,
-      "ingested_time": "2026-09-30 05:47:25"
+      "ingested_time": "2026-09-30 05:47:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "rag_indexed": true,
+      "rag_chunks": 20,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-02",
@@ -30,7 +37,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef Title Search",
       "file_size_kb": 805.4,
-      "ingested_time": "2026-09-30 05:47:25"
+      "ingested_time": "2026-09-30 05:47:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "rag_indexed": true,
+      "rag_chunks": 22,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-03",
@@ -45,7 +59,14 @@
       "source_tag": "外部自尋",
       "service": "DataCite",
       "file_size_kb": 694.7,
-      "ingested_time": "2026-09-30 05:47:25"
+      "ingested_time": "2026-09-30 05:47:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2026_Xu_Agent_Skills_for_Large_Language_Mod.md",
+      "rag_indexed": true,
+      "rag_chunks": 10,
+      "card_created": true,
+      "card_filename": "card_2026_Xu_Agent_Skills_for_Large_Language_Mod.md"
     },
     {
       "id": "EXT-04",
@@ -60,7 +81,14 @@
       "source_tag": "外部自尋",
       "service": "arXiv",
       "file_size_kb": 914.7,
-      "ingested_time": "2026-09-30 05:47:25"
+      "ingested_time": "2026-09-30 05:47:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md",
+      "rag_indexed": true,
+      "rag_chunks": 16,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-05",
@@ -75,7 +103,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef Title Search",
       "file_size_kb": 1493.6,
-      "ingested_time": "2026-09-30 05:47:25"
+      "ingested_time": "2026-09-30 05:47:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_de_Melo_Beyond_Topic_Modeling_Comparative.md",
+      "rag_indexed": true,
+      "rag_chunks": 16,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-06",
@@ -90,7 +125,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef",
       "file_size_kb": 1286.1,
-      "ingested_time": "2026-10-01 11:37:38"
+      "ingested_time": "2026-10-01 11:37:38",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Schmidt_A_narrative_review_of_recent_tools.md",
+      "rag_indexed": true,
+      "rag_chunks": 11,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-07",
@@ -105,7 +147,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef",
       "file_size_kb": 790.6,
-      "ingested_time": "2026-10-01 11:37:38"
+      "ingested_time": "2026-10-01 11:37:38",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md",
+      "rag_indexed": true,
+      "rag_chunks": 18,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-08",
@@ -120,7 +169,14 @@
       "source_tag": "外部自尋",
       "service": "arXiv",
       "file_size_kb": 1434.1,
-      "ingested_time": "2026-10-06 16:14:46"
+      "ingested_time": "2026-10-06 16:14:46",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2025_Luo_Large_Language_Model_Agent_A_Surve.md",
+      "rag_indexed": true,
+      "rag_chunks": 26,
+      "card_created": true,
+      "card_filename": "card_2025_Luo_LLM_Agent_Survey.md"
     },
     {
       "id": "EXT-09",
@@ -135,7 +191,14 @@
       "source_tag": "外部自尋",
       "service": "Springer",
       "file_size_kb": 4929.5,
-      "ingested_time": "2026-10-06 16:14:46"
+      "ingested_time": "2026-10-06 16:14:46",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2026_Chowa_From_language_to_action_a_review_o.md",
+      "rag_indexed": true,
+      "rag_chunks": 64,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "id": "EXT-10",
@@ -150,7 +213,14 @@
       "source_tag": "外部自尋",
       "service": "CrossRef",
       "file_size_kb": 1318.3,
-      "ingested_time": "2026-10-15 15:47:40"
+      "ingested_time": "2026-10-15 15:47:40",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Chan_Students’_voices_on_generative_AI.md",
+      "rag_indexed": true,
+      "rag_chunks": 86,
+      "card_created": false,
+      "card_filename": ""
     }
   ]
 }

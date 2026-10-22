@@ -8,7 +8,10 @@
     "total_included": 4,
     "oa_downloaded": 4,
     "subscription_provided": 0,
-    "subscription_pending": 0
+    "subscription_pending": 0,
+    "md_converted": 4,
+    "rag_indexed": 4,
+    "card_created": 0
   },
   "oa_downloaded_papers": [
     {
@@ -21,7 +24,14 @@
       "pdf_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf",
       "file_size_kb": 7634.0,
-      "download_time": "2026-09-25 11:44:25"
+      "download_time": "2026-09-25 11:44:25",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md",
+      "rag_indexed": true,
+      "rag_chunks": 63,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 3,
@@ -33,7 +43,14 @@
       "pdf_filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2023_Wu_Do_AI_chatbots_improve_students_lea.pdf",
       "file_size_kb": 2389.7,
-      "download_time": "2026-10-01 21:58:58"
+      "download_time": "2026-10-01 21:58:58",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2023_Wu_Do_AI_chatbots_improve_students_lea.md",
+      "rag_indexed": true,
+      "rag_chunks": 25,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 5,
@@ -45,7 +62,14 @@
       "pdf_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Giannakos_The_promise_and_challenges_of_gener.pdf",
       "file_size_kb": 1365.1,
-      "download_time": "2026-09-25 12:05:59"
+      "download_time": "2026-09-25 12:05:59",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Giannakos_The_promise_and_challenges_of_gener.md",
+      "rag_indexed": true,
+      "rag_chunks": 28,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "index": 6,
@@ -57,7 +81,14 @@
       "pdf_filename": "2024_Yan_Promises_and_challenges_of_generati.pdf",
       "pdf_path": "01_papers\\raw_pdf\\2024_Yan_Promises_and_challenges_of_generati.pdf",
       "file_size_kb": 634.7,
-      "download_time": "2026-09-25 11:47:21"
+      "download_time": "2026-09-25 11:47:21",
+      "pdf_downloaded": true,
+      "md_converted": true,
+      "md_filename": "2024_Yan_Promises_and_challenges_of_generati.md",
+      "rag_indexed": true,
+      "rag_chunks": 26,
+      "card_created": false,
+      "card_filename": ""
     }
   ],
   "subscription_provided_papers": [],

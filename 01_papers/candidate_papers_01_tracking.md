@@ -1,19 +1,22 @@
-# 文獻獲取與訂閱追蹤紀錄報告：candidate_papers_01
+# 文獻獲取與全流程追蹤紀錄報告：candidate_papers_01
 
 > **檢索主題**：`AI agent academic writing` | **最後更新時間**：`2026-10-08 14:36:28`
 >
-> **【獲取總結】**：採納文獻共 **3** 篇，已入庫 **1** 篇（取得率：**33.3%**）
+> **【全流程進度總結】**：採納文獻共 **3** 篇，已入庫 PDF **1** 篇（取得率：**33.3%**）
 > - 🟢 合法 Open Access 自動下載：**1** 篇
 > - 🔵 封閉訂閱期刊（研究者已自圖書館補全）：**0** 篇
 > - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**2** 篇
+> - 📄 已完成 PDF 轉 Markdown：**1 / 1** 篇
+> - 🧠 已建立 RAG 向量索引：**1 / 1** 篇
+> - 🗂️ 已建立標準閱讀卡片：**0 / 1** 篇
 
 ---
 
 ## 一、已經自動下載之合法 Open Access (OA) PDF
 
-| 編號 | 論文篇名 | 第一作者與年份 | 發表來源 (Source) | 檔案大小 | 本機 PDF 檔案 |
-| :---: | :--- | :---: | :--- | :---: | :--- |
-| 3 | Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy | Dwivedi (2023) | `International Journal of Information Management` | 7634.0 KB | `01_papers/raw_pdf/2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf` |
+| 編號 | 論文篇名 | 作者/年份 | 檔案大小 | PDF 入庫 | PDF 轉 MD | RAG 索引 | 閱讀卡片 |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 3 | Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy | Dwivedi (2023) | 7634.0 KB | ✅ `2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.pdf` | ✅ 已轉譯 | ✅ 已索引 (63塊) | ⏳ 未建卡 |
 
 ---
 

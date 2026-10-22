@@ -1,11 +1,14 @@
-# 文獻獲取與訂閱追蹤紀錄報告：candidate_papers_06
+# 文獻獲取與全流程追蹤紀錄報告：candidate_papers_06
 
 > **檢索主題**：`(Generative AI OR AI-assisted OR AI Agent) AND (Cognitive Load OR Self-Efficacy OR Motivation OR Information Seeking) AND (Graduate Students OR Thesis Writing OR Research Process)` | **最後更新時間**：`2026-10-01 16:42:21`
 >
-> **【獲取總結】**：採納文獻共 **0** 篇，已入庫 **0** 篇（取得率：**0.0%**）
+> **【全流程進度總結】**：採納文獻共 **0** 篇，已入庫 PDF **0** 篇（取得率：**0.0%**）
 > - 🟢 合法 Open Access 自動下載：**0** 篇
 > - 🔵 封閉訂閱期刊（研究者已自圖書館補全）：**0** 篇
 > - 🟡 封閉訂閱期刊（尚未提供 / 待向圖書館調閱）：**0** 篇
+> - 📄 已完成 PDF 轉 Markdown：**0 / 0** 篇
+> - 🧠 已建立 RAG 向量索引：**0 / 0** 篇
+> - 🗂️ 已建立標準閱讀卡片：**0 / 0** 篇
 
 ---
 
