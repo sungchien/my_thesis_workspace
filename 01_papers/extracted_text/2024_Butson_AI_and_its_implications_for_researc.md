@@ -52,8 +52,6 @@ The dialectical approach we employ in this article traces its roots to ancient p
 
 > CONTACT Russell Butson russell.butson@otago.ac.nz Higher Education Development Centre, University of Otago, Dunedin, New Zealand 
 
-> © 2024 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group 
-
 > This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial-NoDerivatives License (http://creativecommons.org/licenses/by-nc-nd/4.0/), which permits non-commercial re-use, distribution, and reproduction in any medium, provided the original work is properly cited, and is not altered, transformed, or built upon in any way. The terms on which this article has been published allow the posting of the Accepted Manuscript in a repository by the author(s) or with their consent. 
 
 564 R. BUTSON AND R. SPRONKEN-SMITH 
@@ -218,17 +216,6 @@ stakeholders. It is not about reaching a final verdict, but about keeping the di
 
 As academics, we have a collective responsibility to shepherd this technological revolution in a direction that is consistent with our values. Whether we lean towards Russell’s enthusiastic endorsement, align with Rachel’s cautious scepticism, or find a different path altogether, the choices we make today will shape the academic landscape for generations to come. The challenge, then, is to maintain an ongoing, adaptive dialogue that allows us to continually reassess and redefine our relationship with AI as it evolves. This is not just a technological imperative, but an ethical, epistemological, and existential one as well. 
 
-### Acknowledgements 
-
-We would like to acknowledge the use of Dimensions, Scite, Elicit and ChatGPT (OpenAI). 
-
 ### Disclosure statement 
 
 No potential conflict of interest was reported by the author(s). 
-
-### ORCID 
-
-Russell Butson http://orcid.org/0000-0003-4039-4035 Rachel Spronken-Smith http://orcid.org/0000-0002-0630-8909 
-
----
-*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*

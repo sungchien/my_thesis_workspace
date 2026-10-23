@@ -332,10 +332,6 @@ To facilitate this, standards for interoperability and data exchange between too
 
 are sufficiently flexible to adapt to changing needs and are reported in a transparent manner. There are several ways to make living reviews more feasible, most (but not all) focusing on automation and efficiency of the review process. The use of dedicated staff or crowd resources, development of automated update and monitoring systems, and the use of simplification and standardized methods are just some approaches that may help to speed up processes. Pre-prints or dedicated web-presences for automatic dissemination of in-progress evidence updates, rather than solely relying on peer-reviewed journal publications, are important to make the effort of undertaking living evidence synthesis a worthwhile endeavour. Despite offering basic living review functionalities, the RobotReviewer tool family and the four existing end-user tools (NestedKnowledge, SWIFT-ActiveScreener, DistillerSR, EPPI-Reviewer) that cover most of the workflow should still be further developed. Areas with research potential are broader evidence retrieval from different data sources, integrating automation beyond active-learning for screening, grouping multiple papers based on the same cohort of patients (or follow-up publications) under a single study, pre-print matching, and ensuring interoperability using clearly defined data-exchange standards to facilitate the creation of data sharing and dissemination pipelines. 
 
-## Conflict of interest 
-
-LS: This project is funded by the National Institute for Health and Care Research (NIHR) [HSRIC-2016-10009/Innovation Observatory]. The views expressed are those of the author(s) and not necessarily those of the NIHR or the Department of Health and Social Care. LS is furthermore affiliated with Sciome, LLC. Sciome’s software products are among the tools discussed in this review. All other authors declare that there is no conflict of interest. 
-
 ## Limitations 
 
 ## CRediT author statement 

@@ -6,10 +6,6 @@ Renjun Xu ReDiscovery Hangzhou, China rux@zju.edu.cn
 
 The transition from monolithic language models to modular, skill-equipped agents marks a defining shift in how large language models (LLMs) are deployed in practice. Rather than encoding all procedural knowledge within model weights, agent skills—composable packages of instructions, code, and resources that agents load on demand—enable dynamic capability extension without retraining. It is formalized in a paradigm of <mark>progressive disclosure,</mark> portable skill definitions, and integration with the Model Context Protocol (MCP). This survey provides a comprehensive treatment of the agent skills landscape, as it has rapidly evolved during the last few months. We organize the field along four axes: (i) ar- <mark>chitectural foundations</mark> , examining the SKILL.md specification, progressive context loading, and the complementary roles of skills and MCP; (ii) <mark>skill acquisition,</mark> covering reinforcement learning with skill libraries (SAGE), autonomous skill discovery (SEAgent), and compositional skill synthesis; (iii) deployment at scale, emphasizing <mark>computer-use agents (CUAs)</mark> while situating them alongside software-engineering, web, tool-use, and embodied-agent benchmarks; and (iv) security, where recent empirical analyses report that 26.1% of community-contributed skills contain vulnerabilities, motivating our proposed <mark>Skill Trust and Lifecycle Governance Framework</mark> —a four-tier, gate-based permission model that maps skill provenance to graduated deployment capabilities. We identify seven open challenges—from cross-platform skill portability to capability-based permission models—and propose a research agenda for realizing trustworthy, selfimproving skill ecosystems. Unlike prior surveys that broadly 
 
-Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page. Copyrights for components of this work owned by others than the author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or republish, to post on servers or to redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org. _AgentSkills ’26, San Jose, USA_ 
-
-© 2026 Copyright held by the owner/author(s). Publication rights licensed to ACM. 
-
 > ACM ISBN 978-x-xxxx-xxxx-x/YYYY/MM 
 
 Yang Yan 
@@ -23,10 +19,6 @@ cover LLM agents or tool use, this work focuses specifically on the emerging ski
 **_CCS Concepts:_** • **Computing methodologies** → **Machine learning** ; _Natural language processing_ ; • **Software and its engineering** → Software development techniques. 
 
 **_Keywords:_** Agent skills, large language models, tool use, computer-use agents, Model Context Protocol, skill libraries, agentic AI, progressive disclosure, security 
-
-#### **ACM Reference Format:** 
-
-Renjun Xu and Yang Yan. 2026. Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward. In _Proceedings of ACM CAIS 2026 Workshop AgentSkills (AgentSkills ’26)._ ACM, New York, NY, USA, 9 pages. https://doi.org/10.48550/ arXiv.2602.12430 
 
 ## **1 Introduction** 
 
@@ -311,81 +303,5 @@ This survey has traced the skill paradigm across four dimensions: architectural 
 
 The path forward requires simultaneous advances in multiple directions: more principled skill learning algorithms that produce inspectable artifacts, robust permission models that maintain usability, evaluation frameworks that assess skill quality rather than merely task completion, and governance structures that balance openness with safety. The agent skills paradigm is young, but its trajectory suggests it will be central to how humanity collaborates with AI systems in the years ahead. 
 
-## **References** 
-
-- [1] Saaket Agashe et al. 2025. Agent S2: A Compositional GeneralistSpecialist Framework for Computer Use Agents. _arXiv preprint arXiv:2504.00906_ (2025). 
-
-- [2] Anthropic. 2024. Introducing the Model Context Protocol. https: //www.anthropic.com/news/model-context-protocol. Nov 2024. 
-
-- [3] Anthropic. 2025. Agent Skills Open Standard. https://agentskills.io. Open standard specification. 
-
-- [4] Anthropic. 2025. Demystifying Evals for AI Agents. https://www. anthropic.com/engineering/demystifying-evals-for-ai-agents. 
-
-- [5] Anthropic. 2025. Donating the Model Context Protocol and Establishing the Agentic AI Foundation. https: //www.anthropic.com/news/donating-the-model-context-protocoland-establishing-of-the-agentic-ai-foundation. Dec 9, 2025. 
-
-- [6] Anthropic. 2025. Introducing Advanced Tool Use on the Claude Developer Platform. https://www.anthropic.com/engineering/advancedtool-use. Nov 24, 2025. 
-
-- [7] Anthropic. 2025. Introducing Agent Skills. https://www.anthropic. com/news/skills. Product Announcement, Oct 2025. 
-
-- [8] UC Berkeley. 2025. Berkeley Function-Calling Leaderboard. https: //gorilla.cs.berkeley.edu/leaderboard.html. (2025). ICML 2025. 
-
-- [9] Tianle Cai, Xuezhi Wang, Tengyu Ma, Xinyun Chen, and Denny Zhou. 2023. Large Language Models as Tool Makers. _arXiv preprint arXiv:2305.17126_ (2023). 
-
-- [10] Tianyi Chen et al. 2026. CUA-Skill: Develop Skills for Computer Using Agent. _arXiv preprint arXiv:2601.21123_ (2026). 
-
-- [11] Boyu Gou et al. 2025. UGround: Universal Visual Grounding for GUI Agents. In _International Conference on Learning Representations (ICLR)_ . Oral. 
-
-- [12] Xueyu Hu et al. 2025. OS Agents: A Survey on MLLM-based Agents for General Computing Devices Use. In _Proceedings of the Association for Computational Linguistics (ACL)_ . 
-
-- [13] Zhengbo Jiao et al. 2026. Agentic Proposing: Enhancing Large Language Model Reasoning via Compositional Skill Synthesis. _arXiv preprint arXiv:2602.03279_ (2026). 
-
-- [14] Carlos E. Jimenez et al. 2024. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? https://www.swebench.com/. 
-
-   - [16] Yi Liu et al. 2026. Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale. _arXiv preprint arXiv:2601.10338_ (2026). 
-
-   - [17] Yi Liu et al. 2026. Malicious Agent Skills in the Wild: A Large-Scale Security Empirical Study. _arXiv preprint arXiv:2602.06547_ (2026). 
-
-   - [18] Junyu Luo et al. 2025. Large Language Model Agent: A Survey on Methodology, Applications and Challenges. _arXiv preprint arXiv:2503.21460_ (2025). 
-
-   - [19] Model Context Protocol. 2025. Model Context Protocol Specification (2025-11-25). https://modelcontextprotocol.io/specification/2025-1125. 
-
-   - [20] Aske Plaat et al. 2025. Agentic Large Language Models: A Survey. _arXiv preprint arXiv:2503.23037_ (2025). 
-
-   - [21] Cheng Qian et al. 2024. CREATOR: Tool Creation for Disentangling Abstract and Concrete Reasonings of Large Language Models. In _Findings of EMNLP_ . 
-
-   - [22] Yujia Qin et al. 2025. UI-TARS: Pioneering Automated GUI Interaction with Native Agents. _arXiv preprint arXiv:2501.12326_ (2025). 
-
-   - [23] Changle Qu et al. 2025. Tool Learning with Large Language Models: A Survey. _Frontiers of Computer Science_ 19, 8 (2025). 
-
-   - [24] Timo Schick et al. 2024. Toolformer: Language Models Can Teach Themselves to Use Tools. (2024). 
-
-   - [25] David Schmotz, Sahar Abdelnabi, and Maksym Andriushchenko. 2025. Agent Skills Enable a New Class of Realistic and Trivially Simple Prompt Injections. _arXiv preprint arXiv:2510.26328_ (2025). 
-
-   - [26] Idan Shenfeld, Mehul Damani, et al. 2026. Self-Distillation Enables Continual Learning. _arXiv preprint arXiv:2601.19897_ (2026). 
-
-   - [27] Linxin Song et al. 2025. CoAct-1: Computer-using Agents with Coding as Actions. _arXiv preprint arXiv:2508.03923_ (2025). 
-
-   - [28] Zeyi Sun, Ziyu Liu, Yuhang Zang, Yuhang Cao, Xiaoyi Dong, Tong Wu, Dahua Lin, and Jiaqi Wang. 2025. SEAgent: Self-Evolving Computer Use Agent with Autonomous Learning from Experience. _arXiv preprint arXiv:2508.04700_ (2025). 
-
-   - [29] Guanzhi Wang et al. 2023. Voyager: An Open-Ended Embodied Agent with Large Language Models. _arXiv preprint arXiv:2305.16291_ (2023). 
-
-   - [30] Haoming Wang et al. 2025. UI-TARS-2 Technical Report: Advancing GUI Agent with Multi-Turn Reinforcement Learning. _arXiv preprint arXiv:2509.02544_ (2025). 
-
-   - [31] Jiongxiao Wang et al. 2025. Reinforcement Learning for Self-Improving Agent with Skill Library. _arXiv preprint arXiv:2512.17102_ (2025). 
-
-   - [32] Xinyuan Wang et al. 2025. OpenCUA: Open Foundations for ComputerUse Agents. In _Advances in Neural Information Processing Systems (NeurIPS)_ . Spotlight. 
-
-   - [33] Jing Wu et al. 2026. OS-Marathon: Benchmarking ComputerUse Agents on Long-Horizon Repetitive Tasks. _arXiv preprint arXiv:2601.20650_ (2026). 
-
-   - [34] Qianhui Wu et al. 2025. GUI-Actor: Coordinate-Free Visual Grounding for GUI Agents. _arXiv preprint arXiv:2506.03143_ (2025). 
-
-   - [35] Tianbao Xie et al. 2025. Scaling Computer-Use Grounding via User Interface Decomposition and Synthesis. In _Advances in Neural Information Processing Systems (NeurIPS)_ . Spotlight. 
-
-   - [36] Xinbin Yuan et al. 2025. Enhancing Visual Grounding for GUI Agents via Self-Evolutionary Reinforcement Learning. _arXiv preprint arXiv:2505.12370_ (2025). 
-
-   - [37] Barry Zhang, Keith Lazuka, and Mahesh Murag. 2025. Equipping Agents for the Real World with Agent Skills. https://www.anthropic.com/engineering/equipping-agents-forthe-real-world-with-agent-skills. Anthropic Engineering Blog, Oct 2025. 
-
-   - [38] Chaoyun Zhang et al. 2024. Large Language Model-Brained GUI Agents: A Survey. _arXiv preprint arXiv:2411.18279_ (2024). Updated May 2025. 
-
-- [15] Xiaoxiao Li. 2026. When Single-Agent with Skills Replace Multi-Agent Systems and When They Fail. _arXiv preprint arXiv:2601.04748_ (2026). 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*

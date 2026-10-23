@@ -201,83 +201,11 @@ Several avenues for future research and development include refining the GPT API
 
 The GPT API shows potential as a valuable tool for improving the efficiency and consistency of clinical review paper inclusion/exclusion criteria selection. While there are limitations and challenges to its implementation, its performance in this study suggests that it could have a broader impact on clinical review paper writing and medical research. Future research and development should focus on refining the API’s performance, expanding its applications, and exploring its potential in other aspects of clinical research. 
 
-## **ACKNOWLEDGEMENTS** 
-
-We would like to acknowledge the following expert reviewers for providing the screening decisions in the review datasets used in this study and for agreeing to make the datasets publicly available: Abhinav Pillai, Mike Paget, Christopher Naugler, Kiyan Heybati, Fangwen Zhou, Myron Moskalyk, Saif Ali, Chi Yi Wong, Wenteng Hou, Umaima Abbas, Qi Kang Zuo, Emma Huang, Daniel Rayner, Cristian Garcia, Harikrishnaa Ba Ramaraju, Oswin Chang, Zachary Silver, Thanansayan Dhivagaran, Elena Zheng, Shayan Heybati. 
-
-## **CONFLICT OF INTEREST** 
-
-The authors declare that there is no conflict of interest. 
-
-## **FUNDING** 
-
-This study was not funded. 
-
 ## **CREDIT AUTHOR STATEMENT** 
 
 **Eddie Guo:** Conceptualization, methodology, software, formal analysis, investigation, writing - original draft, writing - review & editing, visualization, supervision, project administration; **Mehul Gupta:** Conceptualization, methodology, investigation, writing - original draft, writing - review & editing, supervision, project administration; **Jiawen Deng:** Methodology, software, formal analysis, investigation, data curation, writing - original draft, visualization; **Ye-Jean Park:** Methodology, formal analysis, investigation, data curation, writing - original draft, visualization; **Mike Paget:** Writing - reviewing & editing; **Christopher Naugler:** Writing - review & editing 
 
 12 
 
-## **References** 
-
-- [1] Sargeant JM, O’Connor AM. Scoping Reviews, Systematic Reviews, and MetaAnalysis: Applications in Veterinary Medicine. _Front Vet Sci_ 2020;7:11. 
-
-- [2] Garritty C, Stevens A, Hamel C, et al. Knowledge Synthesis in Evidence-Based Medicine. _Semin Nucl Med_ 2019;49(2):136–144. 
-
-- [3] Luchini C, Veronese N, Nottegar A, et al. Assessing the quality of studies in metaresearch: Review/guidelines on the most important quality assessment tools. _Pharm Stat_ 2021;20(1):185–195. 
-
-- [4] Gartlehner G, Affengruber L, Titscher V, et al. Single-reviewer abstract screening missed 13 percent of relevant studies: a crowd-based, randomized controlled trial. _J Clin Epidemiol_ 2020;121:20–28. 
-
-- [5] Fletcher J. What is heterogeneity and is it important? _BMJ_ 2007;334(7584):94–96. 
-
-- [6] Higgins JPT, Thomas J, Chandler J, et al., editors. Cochrane Handbook for Systematic Reviews of Interventions (v6.2). The Cochrane Collaboration, 2021. 
-
-- [7] Chai KEK, Lines RLJ, Gucciardi DF, et al. Research Screener: a machine learning tool to semi-automate abstract screening for systematic reviews. _Syst Rev_ 2021; 10(1):93. 
-
-- [8] Tuijn S, Janssens F, Robben P, et al. Reducing interrater variability and improving health care: a meta-analytical review. _J Eval Clin Pract_ 2012;18(4):887–895. 
-
-- [9] Rathbone J, Carter M, Hoffmann T, et al. Better duplicate detection for systematic reviewers: evaluation of Systematic Review Assistant-Deduplication Module. _Syst Rev_ 2015;4(1):6. 
-
-- [10] Polanin JR, Pigott TD, Espelage DL, et al. Best practice guidelines for abstract screening large-evidence systematic reviews and meta-analyses. _Res Synth Methods_ 2019;10(3):330–342. 
-
-- [11] Marshall IJ, Wallace BC. Toward systematic review automation: a practical guide to using machine learning tools in research synthesis. _Syst Rev_ 2019;8(1):163. 
-
-- [12] Marshall IJ, Trikalinos TA, Soboczenski F, et al. In a pilot study, automated realtime systematic review updates were feasible, accurate, and work-saving. _J Clin Epidemiol_ 2023;153:26–33. 
-
-- [13] Blaizot A, Veettil SK, Saidoung P, et al. Using artificial intelligence methods for systematic review in health sciences: A systematic review. _Res Synth Methods_ 2022; 13(3):353–362. 
-
-13 
-
-- [14] Marshall IJ, Kuiper J, Banner E, et al. Automating Biomedical Evidence Synthesis: RobotReviewer. _Proc Conf Assoc Comput Linguist Meet_ 2017;2017:7–12. 
-
-- [15] Marshall IJ, Nye B, Kuiper J, et al. Trialstreamer: A living, automatically updated database of clinical trial reports. _J Am Med Inform Assoc_ 2020;27(12):1903–1912. 
-
-- [16] Marshall IJ, Kuiper J, Wallace BC. RobotReviewer: evaluation of a system for automatically assessing bias in clinical trials. _J Am Med Inform Assoc_ 2016;23(1):193– 201. 
-
-- [17] Nye B, Nenkova A, Marshall I, et al. Trialstreamer: Mapping and Browsing Medical Evidence in Real-Time. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations. Association for Computational Linguistics, Online, 63–69. 
-
-- [18] Moreno-Garcia CF, Jayne C, Elyan E, et al. A novel application of machine learning and zero-shot classification methods for automated abstract screening in systematic reviews. _Decision Analytics Journal_ 2023;6(100162):100162. 
-
-- [19] Wallace BC, Trikalinos TA, Lau J, et al. Semi-automated screening of biomedical citations for systematic reviews. _BMC Bioinformatics_ 2010;11:55. 
-
-- [20] Ouzzani M, Hammady H, Fedorowicz Z, et al. Rayyan-a web and mobile app for systematic reviews. _Syst Rev_ 2016;5(1):210. 
-
-- [21] Olofsson H, Brolund A, Hellberg C, et al. Can abstract screening workload be reduced using text mining? User experiences of the tool Rayyan. _Res Synth Methods_ 2017;8(3):275–280. 
-
-- [22] Shree P. GPT models explained. Open AI’s GPT-1,GPT-2,GPT-3. `https://medium.com/walmartglobaltech/the-journey-of-open-ai-gptmodels-32d95b7b7fb2` , 2020. Accessed: 2023-4-19. 
-
-- [23] O’Mara-Eves A, Thomas J, McNaught J, et al. Using text mining for study identification in systematic reviews: a systematic review of current approaches. _Syst Rev_ 2015;4(1):5. 
-
-- [24] Zhang Y, Liang S, Feng Y, et al. Automation of literature screening using machine learning in medical evidence synthesis: a diagnostic test accuracy systematic review protocol. _Syst Rev_ 2022;11(1):11. 
-
-- [25] van de Schoot R, de Bruin J, Schram R, et al. An open source machine learning framework for efficient and transparent systematic reviews. _Nature Machine Intelligence_ 2021;3(2):125–133. 
-
-14 
-
-- [26] Fine-tuning a classifier to improve truthfulness. `https://help.openai.com/en/ articles/5528730-fine-tuning-a-classifier-to-improve-truthfulness` . Accessed: 2023-4-20. 
-
-- [27] What is the difference between the GPT-4 models? `https://help.openai.com/en/ articles/7127966-what-is-the-difference-between-the-gpt-4-models` . Accessed: 2023-4-19. 
-
-15 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*

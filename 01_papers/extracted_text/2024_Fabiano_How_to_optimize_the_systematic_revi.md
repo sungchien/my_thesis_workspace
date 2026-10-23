@@ -34,10 +34,6 @@ DOI: 10.1002/jcv2.12234
 
 > 12Department of Child and Adolescent Psychiatry, Charité ‐ Universitätsmedizin Berlin, Berlin, Germany 
 
-**Correspondence** 
-
-Marco Solmi. Email: msolmi@toh.ca 
-
 ## **Abstract** 
 
 Systematic reviews are a cornerstone for synthesizing the available evidence on a given topic. They simultaneously allow for gaps in the literature to be identified and provide direction for future research. However, due to the ever‐increasing volume and complexity of the available literature, traditional methods for conducting systematic reviews are less efficient and more time‐consuming. Numerous artificial intelligence (AI) tools are being released with the potential to optimize efficiency in academic writing and assist with various stages of the systematic review process including developing and refining search strategies, screening titles and abstracts for inclusion or exclusion criteria, extracting essential data from studies and summarizing findings. Therefore, in this article we provide an overview of the currently available tools and how they can be incorporated into the systematic review process to improve efficiency and quality of research synthesis. We emphasize that authors must report all AI tools that have been used at each stage to ensure replicability as part of reporting in methods. 
@@ -49,8 +45,6 @@ artificial intelligence, ChatGPT, evidence synthesis, large‐language models, s
 Nicholas Fabiano, Arnav Gupta and Nishaant Bhambra contributed equally to this paper. 
 
 This is an open access article under the terms of the Creative Commons Attribution License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited. 
-
-© 2024 The Authors. JCPP Advances published by John Wiley & Sons Ltd on behalf of Association for Child and Adolescent Mental Health. 
 
 **<u>-</u> 1 of 11** 
 
@@ -328,139 +322,15 @@ Ultimately, are pertinent <mark>ethical considerations</mark> with using AI tool
 
 efficiency and comprehensiveness, it is important to remember that these tools should only ever be guided from and used as a supplement to human content and clinical insight, quality check, manual review, writing, and evaluation. At each stage of the systematic review process, authors are obligated to cross‐verify the information provided by these tools, ensure the relevance and quality of the included papers, and apply their expert judgment to interpret and synthesize these findings. Caution must also be exercised to ensure tools aren't used in a manner that reinforce authors pre‐conceptions through preferential bias in acquiring information based on users command. AI tools, when combined with human expertise, have the potential to contribute to an efficient, comprehensive, and impactful systematic review. Further research is needed to evaluate the effectiveness, accuracy, validity and limitations of these AI tools, and to assess their impact on the quality and reliability of research synthesis. It is also of utmost importance that these tools be appropriately cited in the methods section of the paper for full transparency. 
 
-#### **AUTHOR CONTRIBUTIONS** 
-
-**Nicholas Fabiano** : Conceptualization; data curation; investigation; methodology; project administration; resources; supervision; validation; visualization; writing – original draft; writing – review & editing. **Arnav Gupta** : Conceptualization; data curation; methodology; project administration; resources; supervision; validation; writing – original draft; writing – review & editing. **Nishaant Bhambra** : Conceptualization; investigation; methodology; project administration; resources; writing – original draft; writing – review & editing. **Brandon Luu** : Conceptualization; methodology; writing – original draft; writing – review & editing. Stanley Wong: Conceptualization; data curation; methodology; resources; writing – original draft; writing – review & editing. **Muhammad Maaz** : Conceptualization; methodology; writing – original draft; writing – review & editing. **Jess G. Fiedorowicz** : Conceptualization; methodology; project administration; resources; supervision; writing – original draft; writing – review & editing. **Andrew L. Smith** : Methodology; supervision; writing – original draft; writing – review & editing. **Marco Solmi** : Conceptualization; methodology; project administration; resources; supervision; validation; writing – original draft; writing – review & editing. 
-
-#### **ACKNOWLEDGEMENTS** 
-
-None. 
-
-#### **CONFLICT OF INTEREST STATEMENT** 
-
-MM developed xtrct.app which was cited in this paper. MS received honoraria/has been a consultant for Abbvie, Angelini, Lundbeck, Otsuka, unrelated to this work. 
-
-#### **DATA AVAILABILITY STATEMENT** 
-
-Data sharing is not applicable to this article as no new data were created or analyzed in this study. 
-
-#### **ETHICS STATEMENT** 
-
 ## **CONCLUSION** 
 
 In conclusion, the integration of AI tools into the systematic review process has considerable potential to improve efficiency and streamline the research workflow. Despite their potential benefits to 
 
 Research ethics board approval for this type of research is waived at the University of Ottawa. 
 
-#### **ORCID** 
-
-_Nicholas Fabiano_ https://orcid.org/0000-0002-6873-5105 
-
 **10 of 11** 
 
 FABIANO ET AL. 
 
-#### **REFERENCES** 
-
-- Allot, A., Lee, K., Chen, Q., Luo, L., & Lu, Z. (2021). LitSuggest: A web‐based system for literature recommendation and curation using machine learning. _Nucleic Acids Research_ , _49_ (W1), W352–W358. https://doi. org/10.1093/nar/gkab326 
-
-- Bellato, A., Admani, M. A., Deak, C., Farhat, L. C., Fontana Antunes de Oliveira, M. C., Vasconcelos, R., Malanchini, M., Shephard, E., & Michelini, G. (2023a). Autonomic dysregulation and self‐injurious thoughts and behaviours in children and young people: A systematic review and meta‐analysis. _JCPP Advances_ , _3_ (3), e12148. https:// doi.org/10.1002/jcv2.12148 
-
-- Bellato, A., Cristea, I. A., Giovane, C. D., Fazel, S., Polanczyk, G. V., Solmi, M., & Larsson, H. (2023b). Evidence‐based child and adolescent mental health care: The role of high‐quality and transparently reported evidence synthesis studies. _JCPP Advances_ , _3_ (3), e12197. https://doi.org/10.1002/jcv2.12197 
-
-- Blaizot, A., Veettil, S. K., Saidoung, P., Moreno‐Garcia, C. F., Wiratunga, N., Aceves‐Martins, M., Lai, N. M., & Chaiyakunapruk, N. (2022). Using artificial intelligence methods for systematic review in health sciences: A systematic review. _Research Synthesis Methods_ , _13_ (3), 353–362. https://doi.org/10.1002/jrsm.1553 
-
-- Borah, R., Brown, A. W., Capers, P. L., & Kaiser, K. A. (2017). Analysis of the time and workers needed to conduct systematic reviews of medical 
-
-   - interventions using data from the PROSPERO registry. _BMJ Open_ , _7_ (2), e012545. https://doi.org/10.1136/bmjopen‐2016‐012545 
-
-- Cacciamani, G. E., Chu, T. N., Sanford, D. I., Abreu, A., Duddalwar, V., Oberai, A., Kuo, C.‐C. J., Liu, X., Denniston, A. K., Vasey, B., McCulloch, P., Wolff, R. F., Mallett, S., Mongan, J., Kahn, C. E., Sounderajah, V., Darzi, A., Dahm, P., Moons, K. G. M., …, & Hung, A. J. (2023). PRISMA AI reporting guidelines for systematic reviews and meta‐ analyses on AI in healthcare. _Nature Medicine_ , _29_ (1), 14–15. Article 1. https://doi.org/10.1038/s41591‐022‐02139‐w 
-
-- Chandra, K., Slater, B., & Ma, M. (2023). ResearchRabbit. [Computer software] 
-
-- ChatPDF ‐ Chat with any PDF!. (n.d.). Retrieved May 24, 2023, from https://www.chatpdf.com/ 
-
-- Clark, J., Glasziou, P., Mar, C. D., Bannach‐Brown, A., Stehlik, P., & Scott, A. M. (2020). A full systematic review was completed in 2 weeks using automation tools: A case study. _Journal of Clinical Epidemiology_ , _121_ , 81–90. https://doi.org/10.1016/j.jclinepi.2020.01.008 
-
-- Cohen, A. M., Smalheiser, N. R., McDonagh, M. S., Yu, C., Adams, C. E., Davis, J. M., & Yu, P. S. (2015). Automated confidence ranked classification of randomized controlled trial articles: An aid to evidence‐ based medicine. _Journal of the American Medical Informatics Association_ , _22_ (3), 707–717. https://doi.org/10.1093/jamia/ocu025 
-
-- Dicks, L. V., Walsh, J. C., & Sutherland, W. J. (2014). Organising evidence for environmental management decisions: A ‘4S’ hierarchy. _Trends in Ecology & Evolution_ , _29_ (11), 607–613. https://doi.org/10.1016/j.tree. 2014.09.004 
-
-- Dundar, H., & Lewis, D. R. (1998). Determinants of research productivity in higher education. _Research in Higher Education_ , _39_ (6), 607–631. https://doi.org/10.1023/A:1018705823763 
-
-- Fabiano, N., Gupta, A., Fiedorowicz, J. G., Firth, J., Stubbs, B., Vancampfort, D., Schuch, F. B., Carr, L. J., & Solmi, M. (2023). The effect of exercise on suicidal ideation and behaviors: A systematic review and meta‐ analysis of randomized controlled trials. _Journal of Affective Disorders_ , _330_ , 355–366. https://doi.org/10.1016/j.jad.2023.02.071 
-
-- Farid, A., Van Welie, M., Olson, E., Nebeker, B., & Salem, C. (2022). Consensus.app. [Computer software]. 
-
-- Gallifant, J., Zhang, J., Del Pilar Arias Lopez, M., Zhu, T., Camporota, L., Celi, L. A., & Formenti, F. (2022). Artificial intelligence for mechanical ventilation: Systematic review of design, reporting standards, and bias. _British Journal of Anaesthesia_ , _128_ (2), 343–351. https://doi.org/ 10.1016/j.bja.2021.09.025 
-
-- Golan, R., Reddy, R., Muthigi, A., & Ramasamy, R. (2023). Artificial intelligence in academic writing: A paradigm‐shifting technological advance. _Nature Reviews Urology_ , _20_ (6), 1–2. https://doi.org/10.1038/ s41585‐023‐00746‐x 
-
-- Gooch, P., Warren‐Jones, E., & Bonamin, B. (2023). Scholarcy. [Computer software]. 
-
-- Haddaway, N. R., Grainger, M. J., & Gray, C. T. (2021). citationchaser: An R package and Shiny app for forward and backward citations chasing in academic searching (0.0.3). [Computer software]. Zenodo. https:// doi.org/10.5281/ZENODO.4543513 
-
-- Hamel, C., Kelly, S. E., Thavorn, K., Rice, D. B., Wells, G. A., & Hutton, B. (2020). An evaluation of Distiller SR’s machine learning‐based prioritization tool for title/abstract screening – impact on reviewer‐ relevant outcomes. _BMC Medical Research Methodology_ , _20_ (1). https://doi.org/10.1186/s12874‐020‐01129‐1 
-
-- Hosseini, M., Resnik, D. B., & Holmes, K. (2023). The ethics of disclosing the use of artificial intelligence tools in writing scholarly manuscripts. _Research Ethics_ , _19_ (4), 449–465. https://doi.org/10.1177/ 17470161231180449 
-
-- Introducing ChatGPT. (n.d.). Retrieved May 24, 2023, from https://openai. com/blog/chatgpt 
-
-- Jye, S. T. (2023). HeyGPT. [Computer software]. 
-
-- Khajvandi, C., & Rasmuson, D. (2023). HumataAI. [Computer software]. 
-
-- Khan, K. S., Kunz, R., Kleijnen, J., & Antes, G. (2003). Five steps to con- 
-
-   - ducting a systematic review. _Journal of the Royal Society of Medicine_ , _96_ (3), 118–121. https://doi.org/10.1258/jrsm.96.3.118 
-
-- Kingdon, D. (2006). Health research funding. _BMJ: British Medical Journal_ , _332_ (7556), 1510. 
-
-- Lichtenberger, M. (2023). ChatPDF. [Computer software]. 
-
-- Maaz, M. (2023). Xtrct.app. [Computer software]. 
-
-- Marshall, I. J., Kuiper, J., & Wallace, B. C. (2016). RobotReviewer: Evalu- 
-
-   - ation of a system for automatically assessing bias in clinical trials. _Journal of the American Medical Informatics Association_ , _23_ (1), 193–201. https://doi.org/10.1093/jamia/ocv044 
-
-- Marshall, I. J., & Wallace, B. C. (2019). Toward systematic review automation: A practical guide to using machine learning tools in research synthesis. _Systematic Reviews_ , _8_ (1), 163. https://doi.org/10.1186/ s13643‐019‐1074‐9 
-
-- Nicholson, J. M., Mordaunt, M., Lopez, P., Uppala, A., Rosati, D., Rodrigues, N. P., Grabitz, P., & Rife, S. C. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning. _Quantitative Science Studies_ , _2_ (3), 882–898. https://doi. org/10.1162/qss_a_00146 
-
-- OpenAI. (2023). ChatGPT (May 24 version). [Computer software]. 
-
-- Ought. (2023). Elicit. [Computer software]. 
-
-- Ouzzani, M., Hammady, H., Fedorowicz, Z., & Elmagarmid, A. (2016). Rayyan—A web and mobile app for systematic reviews. _Systematic Reviews_ , _5_ (1), 210. https://doi.org/10.1186/s13643‐016‐0384‐4 
-
-- Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo‐Wilson, E., McDonald, S., …, & Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. _BMJ_ , _372_ , n71. https://doi.org/10. 1136/bmj.n71 
-
-- Pamplona, F., & Minozzo, L. (2022). Mind the Graph. [Computer software]. 
-
-- Park, D., Mao, H., Ling, D., Astbury, M., Saini, H., Ma, Y., & Chapke, H. (2019). JenniAI. [Computer software]. 
-
-- PDF GEAR TECH PTE. LTD. (n.d.). PDFGear (version 2023). [Computer software]. 
-
-- Petit, J., Gourlet, J., Puttili, F., Melin, A., Bigaré, M., & Sakhi, C. (2023). Wiseone.io. [Computer software]. 
-
-- Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I. (2019). Language models are unsupervised multitask learners. _OpenAI Blog_ , _1_ (8), 9. 
-
-- Search Smart Research Project. (2023). SearchSmart. [Computer software]. 
-
-- Smith, A. L., Greaves, F., & Panch, T. (2023). Hallucination or confabulation? Neuroanatomy as metaphor in large language models. _PLOS Digital Health_ , _2_ (11), e0000388. https://doi.org/10.1371/journal. pdig.0000388 
-
-- Solmi, M., Cortese, S., Vita, G., De Prisco, M., Radua, J., Dragioti, E., Köhler‐ Forsberg, O., Madsen, N. M., Rohde, C., Eudave, L., Aymerich, C., Pedruzo, B., Rodriguez, V., Rosson, S., Sabé, M., Hojlund, M., Catalan, A., de Luca, B., Fornaro, M., …, & Correll, C. U. (2023). An umbrella review of candidate predictors of response, remission, recovery, and 
-
-<u>-</u> **11 of 11** 
-
-AI TOOLS IN SYSTEMATIC REVIEWS 
-
-relapse across mental disorders. _Molecular Psychiatry_ , _28_ (9), 3671–3687. https://doi.org/10.1038/s41380‐023‐02298‐3 Soto, A. J., Przybyła, P., & Ananiadou, S. (2019). Thalia: Semantic search engine for biomedical abstracts. _Bioinformatics_ , _35_ (10), 1799–1801. https://doi.org/10.1093/bioinformatics/bty871 
-
-- Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In I. Guyon, U. V. Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, & R. Garnett (Eds.), _Advances in neural information processing systems_ (Vol. 30). Curran Associates, Inc. https://proceedings.neurips.cc/paper_ files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa‐ Paper.pdf 
-
-Veritas Health Innovation. (2023). Covidence.[Computer software]. Wang, C. (2018). Paper digest. [Computer software]. 
-
-**How to cite this article:** Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. _JCPP Advances_ , _4_ (2), e12234. https:// doi.org/10.1002/jcv2.12234 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*

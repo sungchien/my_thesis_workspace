@@ -4,8 +4,6 @@ Systematic Reviews
 
 ## **COMMENTARY** 
 
-## **Open Access** 
-
 # Are ChatGPT and large language models “the answer” to bringing us closer to systematic review automation? 
 
 Riaz Qureshi<sup>1,2*</sup> , Daniel Shaughnessy<sup>1</sup> , Kayden A. R. Gill<sup>2,3</sup> , Karen A. Robinson<sup>2,4</sup> , Tianjing Li<sup>1,2</sup> and Eitan Agai<sup>2</sup> 
@@ -29,8 +27,6 @@ In this commentary, we discuss ChatGPT and our perspectives on its utility to sy
 large sets of data that have already been, or are actively, categorized by users [2, 3]. Likewise, LLMs are trained to predict language and writing based on large datasets of written language, thereby learning contextual clues and what might be expected or predicted following a set of words (i.e., a prompt) [3–5]. For example, OpenAI’s GPT3.5 was trained on approximately 570 GB of text and is the original basis for ChatGPT [1, 6]. Depending on the prompt, LLMs can produce many different types of outputs. This has produced an explosion in the use of LLMs and ChatGPT, as well as creating controversy surrounding their applications [6]. 
 
 Conducting a systematic review is a complex and arduous process that takes a great deal of expertise and time. It is not uncommon for reviews to take over 12 months to complete and require upwards of $100,000 in effort when considering the time spent on searching (by information 
-
-> © The Author(s) 2023. **Open Access** This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http:// creat iveco mmons. org/ licen ses/ by/4. 0/. The Creative Commons Public Domain Dedication waiver (http:// creat iveco mmons. org/ publi cdoma in/ zero/1. 0/) applies to the data made available in this article, unless otherwise stated in a credit line to the data. 
 
 Qureshi _et al. Systematic Reviews           (2023) 12:72_ 
 
@@ -64,103 +60,5 @@ Despite the challenges with its use in systematic review tasks, ChatGPT was able
 
 In conclusion, we believe ChatGPT and other LLMs hold promise in being integrated into systematic reviews, but they are not yet able to be used with confidence in any way. We encourage others to attempt similar exploration and testing to understand the current limitations and capacity of ChatGPT and LLMs in the context of evidence synthesis. 
 
-### **Supplementary Information** 
-
-The online version contains supplementary material available at https:// doi. org/ 10. 1186/ s13643- 023- 02243-z. 
-
-**Additional file 1: SUPPLEMENT.** Detailed description of our experience and a link to the webinar recording. 
-
-##### **Acknowledgements** 
-
-We would like to thank the webinar attendees for their feedback and discussion of ChatGPT’s responses to our prompts. 
-
-##### **Authors’ contributions** 
-
-RQ and EA conceptualized the commentary and led the webinar discussed within. RQ drafted the manuscript. RQ, DS, and KG read the chat transcripts to identify themes. All authors critically revised the manuscript for content and approved the final version for publication. 
-
-**Funding** Not applicable. 
-
-##### **Availability of data and materials** 
-
-Data sharing is not applicable to this article as no datasets were generated or analyzed during the current study. 
-
-#### **Declarations** 
-
-**Ethics approval and consent to participate** Not applicable. 
-
-##### **Consent for publication** 
-
-Not applicable. 
-
-##### **Competing interests** 
-
-RQ, KG, TL, and KR provide consultative services to PICO Portal. EA is the founder and owner of PICO Portal. PICO Portal itself has no affiliation with ChatGPT. DS has no relevant interests. 
-
-Received: 21 March 2023   Accepted: 20 April 2023 
-
-- **References** 1. OpenAI. ChatGPT: optimizing language models for dialogue. OpenAI. Published 2023. Accessed 6 Feb 2023. https:// openai. com/ blog/ chatg pt/. 
-
-- 2. Ray S. A quick review of machine learning algorithms. In: Proceedings of the International Conference on Machine Learning, Big Data, Cloud and Parallel Computing: Trends, Prespectives and Prospects, COMITCon 2019. IEEE; 2019:35–39. 
-
-3. Mahesh B. Machine learning algorithms - a review. Int J Sci Res. 2018;18(8):381–6. https:// doi. org/ 10. 21275/ ART20 203995. 
-
-4. Drenik G. Large language models will define artificial intelligence. Forbes. Published online 2023. https:// www. forbes. com/ sites/ garyd renik/ 2023/ 01/ 11/ large- langu age- models- will- define- artifi cial- intel ligen ce/? sh= 69833 7a9b6 0f. 
-
-5. Wiggers K. The emerging types of language models and why they matter. TechCrunch. Published online 2022. https:// techc runch. com/ 2022/ 04/ 28/ the- emerg ing- types- of- langu age- models- and- why- they- matter/. 
-
-6. Shen Y, Heacock L, Elias J, Hentel K, Reig B, Shih G, Moy L. ChatGPT and other large language models are double-edged swords. Radiology. 2023;1. https:// doi. org/ 10. 1148/ radiol. 230163. 
-
-7. Michelson M, Reuter K. The significant cost of systematic reviews and meta-analyses: a call for greater involvement of machine learning to assess the promise of clinical trials. Contemp Clin Trials Commun. 2019;16:100443. https:// doi. org/ 10. 1016/j. conctc. 2019. 100443. 
-
-8. Borah R, Brown AW, Capers PL, Kaiser KA. Analysis of the time and workers needed to conduct systematic reviews of medical interventions using 
-
-Qureshi _et al. Systematic Reviews           (2023) 12:72_ 
-
-   - data from the PROSPERO registry. BMJ Open. 2017;7(2):e012545. https:// doi. org/ 10. 1136/ bmjop en- 2016- 012545. 
-
-9. Bullers K, Howard AM, Hanson A, Kearns WD, Orriola JJ, Polo RL, Sakmar KA. It takes longer than you think: librarian time spent on systematic review tasks. J Med Libr Assoc. 2018;106(2):198–207. https:// doi. org/ 10. 5195/ jmla. 2018. 323. 
-
-10. PICO Portal. Introducing PICO Portal. Published 2023. Accessed 10 Feb 2023. https:// picop ortal. org. 
-
-11. DistillerSR. DistillerSR smarter reviews: trusted evidence. DistillerSR. Published 2023. Accessed 10 Feb 2023. www. disti llersr. com. 
-
-12. Covidence. Covidence - better systematic review management. Covidence. Published 2023. Accessed 10 Feb 2023. https:// www. covid ence. org/. 
-
-13. Rayyan. Rayyan - Intelligent Systematic Review. Faster Systematic Reviews. Published 2023. www. rayyan. ai. 
-
-14. RobotReviewer. RobotReviewer - automating evidence synthesis. RobotReviewer. Published 2023. www. robot revie wer. net. 
-
-15. Kung TH, Cheatham M, Medenilla A, Sillos C, De Leon L, Elepaño C, Madriaga M, Aggabao R, Diaz-Candido G, Maningo J, Tseng V. Performance of ChatGPT on USMLE: potential for AI-assisted medical education using large language models. PLoS Digit Heal. 2023;2(2):e0000198. https:// doi. org/ 10. 1371/ journ al. pdig. 00001 98. 
-
-16. Lewis P, Ott M, Du J, Stoyanov V. Pretrained language models for biomedical and clinical tasks: understanding and extending the state-of-the-art. In: Proceedings Of the 3rd Clinical Natural Language Processing Workshop. 2020. p. 146–57. https:// doi. org/ 10. 18653/ v1/ 2020. clini calnlp- 1. 17. 
-
-17. Smerdon D. @dsmerdon. Twitter. Published 2023. Accessed 10 Feb 2023. https:// twitt er. com/ dsmer don/ status/ 16188 16703 92391 2704? lang= en. 
-
-18. Chen R. GPT-4. OpenAI. Published 2023. Accessed 4 Mar 2023. https:// openai. com/ resea rch/ gpt-4. 
-
-19. ICASR. International Collaboration for the Automation of Systematic Reviews. 2023. Accessed 4 Mar 2023. https:// icasr. github. io/. 
-
-20. Staiman A. Guest Post — Academic Publishers Are Missing the Point on ChatGPT ChatGPT as Author. The Scholarly Kitchen. Published online March 2023. https:// schol arlyk itchen. sspnet. org/ 2023/ 03/ 31/ guest- postacade mic- publi shers- are- missi ng- the- point- on- chatg pt/. 
-
-### **Publisher’s Note** 
-
-Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations. 
-
-Ready to submit your research?  Choose BMC and benefit from: 
-
-- fast, convenient online submission 
-
-- thorough peer review by experienced researchers in your field 
-
-- rapid publication on acceptance 
-
-- support for research data, including large and complex data types 
-
-- gold Open Access which fosters wider collaboration and increased citations 
-
-- maximum visibility for your research: over 100M website views per year 
-
-**At BMC, research is always in progress.** 
-
-**Learn more** biomedcentral.com/submissions 
-
+---
+*（備註：系統已自動截斷後續 References 引用列表，以維護上下文純淨度）*
