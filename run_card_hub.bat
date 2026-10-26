@@ -21,7 +21,8 @@ if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
     call "C:\anaconda3\Scripts\activate.bat"
 )
 
-python -m streamlit run skills\academic_reading_card\scripts\card_hub_app.py
+set PYTHONDONTWRITEBYTECODE=1
+python -B -m streamlit run skills\academic_reading_card\scripts\card_hub_app.py
 
 if errorlevel 1 (
     echo.
