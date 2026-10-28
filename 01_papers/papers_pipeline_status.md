@@ -1,13 +1,13 @@
 # 📊 全專案文獻處理全流程狀態追蹤總表 (Papers Pipeline Status)
 
-> **最後同步時間**：`2026-10-23 07:56:58`
+> **最後同步時間**：`2026-10-28 21:56:23`
 >
 > **【全流程五階段統計總覽】（共追蹤 29 篇文獻）**：
 > 1. 🔍 **已審核採納 / 外部入庫**：**29** 篇
 > 2. 📥 **已下載 / 入庫 PDF (`raw_pdf/`)**：**29 / 29** 篇
 > 3. 📄 **已轉譯 Markdown (`extracted_text/`)**：**29 / 29** 篇
 > 4. 🧠 **已建立 RAG 向量索引 (`vector_index.json`)**：**29 / 29** 篇
-> 5. 🗂️ **已建立標準閱讀卡片 (`02_notes/cards/`)**：**3 / 29** 篇
+> 5. 🗂️ **已建立標準閱讀卡片 (`02_notes/cards/`)**：**4 / 29** 篇
 
 ---
 
@@ -42,7 +42,7 @@
 | 25 | 外部自尋 (EXT-08) | Luo (2025) | `2025_Luo_Large_Language_Model_Agent_A_Surve` | ✅ 外部自尋 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (26塊) | ✅ `card_2025_Luo_LLM_Agent_Survey.md` |
 | 26 | 批次 05 (OA下載) | Scherbakov (2025) | `2025_Scherbakov_The_emergence_of_large_language_mod` | ✅ [+] 採納 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (16塊) | ⏳ 未建卡 |
 | 27 | 外部自尋 (EXT-09) | Chowa (2026) | `2026_Chowa_From_language_to_action_a_review_o` | ✅ 外部自尋 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (64塊) | ⏳ 未建卡 |
-| 28 | 外部自尋 (EXT-04) | Kok-Shun (2026) | `2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo` | ✅ 外部自尋 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (16塊) | ⏳ 未建卡 |
+| 28 | 外部自尋 (EXT-04) | Kok-Shun (2026) | `2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo` | ✅ 外部自尋 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (16塊) | ✅ `card_2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md` |
 | 29 | 外部自尋 (EXT-03) | Xu (2026) | `2026_Xu_Agent_Skills_for_Large_Language_Mod` | ✅ 外部自尋 | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已建立 (10塊) | ✅ `card_2026_Xu_Agent_Skills_for_Large_Language_Mod.md` |
 
 ---

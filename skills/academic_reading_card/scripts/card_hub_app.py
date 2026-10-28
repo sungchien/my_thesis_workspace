@@ -10,6 +10,7 @@ Academic Reading Card Hub & Multi-Field Editor
 import os
 import sys
 import re
+import inspect
 import json
 from pathlib import Path
 from datetime import datetime
@@ -36,6 +37,9 @@ try:
 except ImportError:
     print("請先安裝 streamlit 套件：pip install streamlit")
     sys.exit(1)
+
+# 相容不同版本的 Streamlit 寬度參數 (新版支援 width='stretch'，舊版如 1.40.x 使用 use_container_width=True)
+_STRETCH_KW = {"width": "stretch"} if "width" in inspect.signature(st.button).parameters else {"use_container_width": True}
 
 # 設定頁面配置
 st.set_page_config(
@@ -838,7 +842,7 @@ with tab_pdf:
     with col_btn1:
         st.markdown("##### 🚀 批次增量轉譯（僅處理未轉譯者）")
         st.caption("自動比對檔名，僅針對尚未產生 Markdown 的 PDF 進行解析與文字清洗。")
-        if st.button("▶ 執行增量轉譯 (未轉譯 PDF)", key="btn_convert_unconverted", width="stretch"):
+        if st.button("▶ 執行增量轉譯 (未轉譯 PDF)", key="btn_convert_unconverted", **_STRETCH_KW):
             if not unconverted_pdfs:
                 st.info("目前所有原始 PDF 皆已完成轉譯！無需重複轉換。")
             elif not extract_pdf_to_md:
@@ -867,7 +871,7 @@ with tab_pdf:
     with col_btn2:
         st.markdown("##### 🔄 全量重新轉譯（覆寫現有 Markdown）")
         st.caption("重新解析 raw_pdf/ 下的所有 PDF 檔案並覆寫既有文字。")
-        if st.button("⚠ 全量重新轉譯所有 PDF", key="btn_convert_all", width="stretch"):
+        if st.button("⚠ 全量重新轉譯所有 PDF", key="btn_convert_all", **_STRETCH_KW):
             if not raw_pdfs:
                 st.warning("`01_papers/raw_pdf/` 中無任何 PDF 檔案！")
             elif not extract_pdf_to_md:
@@ -909,7 +913,7 @@ with tab_pdf:
                 "大小 (KB)": round(p.stat().st_size / 1024, 1),
                 "轉譯 Markdown 大小": md_size_str
             })
-        st.dataframe(pdf_display_data, width="stretch")
+        st.dataframe(pdf_display_data, **_STRETCH_KW)
 
 # ----------------------------------------------------
 # 頁籤 4: RAG 向量索引庫維護與全流程狀態追蹤
@@ -964,7 +968,7 @@ with tab_rag:
     with col_idx1:
         st.markdown("##### ⚡ 增量更新向量索引 (基於狀態紀錄，推薦)")
         st.caption("依據文獻索引紀錄，僅針對標記為「未建立 RAG 索引」的新文獻計算向量；已建索引文獻直接跳過（不受換電腦或檔案時間變動影響）。")
-        if st.button("▶ 執行增量更新 (推薦)", key="btn_build_incremental", width="stretch"):
+        if st.button("▶ 執行增量更新 (推薦)", key="btn_build_incremental", **_STRETCH_KW):
             if not existing_mds:
                 st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案，請先執行 PDF 轉譯！")
             elif not paper_retriever_mcp:
@@ -1000,7 +1004,7 @@ with tab_rag:
     with col_idx2:
         st.markdown("##### 🔁 強制全量重新建置 (Force Rebuild)")
         st.caption("忽略既有索引紀錄，強制重新切割所有 Markdown 段落並計算 768 維稠密向量矩陣。")
-        if st.button("⚠ 強制全量重新建置", key="btn_build_force", width="stretch"):
+        if st.button("⚠ 強制全量重新建置", key="btn_build_force", **_STRETCH_KW):
             if not existing_mds:
                 st.warning("`01_papers/extracted_text/` 中無任何 Markdown 檔案！")
             elif not paper_retriever_mcp:
@@ -1080,7 +1084,7 @@ with tab_rag:
         st.markdown("##### 📊 全專案文獻 5 階段全流程狀態追蹤總表")
         st.caption("自動整合 `candidate_papers_XX_tracking.md`、`external_papers_catalog.md` 與本機檔案庫，追蹤每篇文獻的：① 審核/入庫 ➔ ② PDF下載 ➔ ③ PDF轉MD ➔ ④ RAG索引 ➔ ⑤ 閱讀卡片，並輸出至 `01_papers/papers_pipeline_status.md`。")
     with col_tr2:
-        if st.button("🔄 同步刷新全流程追蹤紀錄", key="btn_sync_pipeline", width="stretch"):
+        if st.button("🔄 同步刷新全流程追蹤紀錄", key="btn_sync_pipeline", **_STRETCH_KW):
             if paper_retriever_mcp and hasattr(paper_retriever_mcp, "sync_pipeline_tracking"):
                 paper_retriever_mcp.sync_pipeline_tracking()
                 st.success("✓ 已同步更新所有追蹤報告與總表！")
@@ -1111,6 +1115,6 @@ with tab_rag:
                         "④ RAG索引": f"✅ 已建立 ({r.get('rag_chunks', 0)}塊)" if r.get("rag_indexed") else "❌ 未建立",
                         "⑤ 閱讀卡片": f"✅ {r.get('card_filename')}" if r.get("card_created") else "⏳ 未建卡"
                     })
-                st.dataframe(table_rows, width="stretch")
+                st.dataframe(table_rows, **_STRETCH_KW)
         except Exception as e:
             st.warning(f"讀取全流程狀態表失敗：{e}")

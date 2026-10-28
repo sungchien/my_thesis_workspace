@@ -12,7 +12,7 @@
 | EXT-01 | `2024_Li_Improving_the_TENOR_of_Labeling_Re.pdf` | 2024 | Li | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (20塊) | ⏳ 未建卡 |
 | EXT-02 | `2025_Li_Large_Language_Models_Struggle_to_D.pdf` | 2025 | Li | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (22塊) | ⏳ 未建卡 |
 | EXT-03 | `2026_Xu_Agent_Skills_for_Large_Language_Mod.pdf` | 2026 | Xu | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (10塊) | ✅ `card_2026_Xu_Agent_Skills_for_Large_Language_Mod.md` |
-| EXT-04 | `2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.pdf` | 2026 | Kok-Shun | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (16塊) | ⏳ 未建卡 |
+| EXT-04 | `2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.pdf` | 2026 | Kok-Shun | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (16塊) | ✅ `card_2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md` |
 | EXT-05 | `2024_de_Melo_Beyond_Topic_Modeling_Comparative.pdf` | 2024 | de Melo | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (16塊) | ⏳ 未建卡 |
 | EXT-06 | `2023_Schmidt_A_narrative_review_of_recent_tools.pdf` | 2023 | Schmidt | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (11塊) | ⏳ 未建卡 |
 | EXT-07 | `2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.pdf` | 2024 | Atkinson | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (18塊) | ⏳ 未建卡 |

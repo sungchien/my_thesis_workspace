@@ -26,19 +26,18 @@ created_date: 2026-10-16
   3. 在無預設種子標籤的生成式探索模式（Unseeded / Generative Topic Identification）下，Agentopic 如何自主發掘具備高語意一致性（Coherence）與廣度覆蓋率（Coverage）的多層級主題階層結構，並為原始資料集擴充可解釋性脈絡層？ [出處：Page 1, Abstract; Page 8, Section 3.4, lines 136-141; Page 9-11, Section 4.2-4.3]
 - **支撐理論框架：**
   - 資訊系統質性研究之主題編碼程序框架（Qualitative Thematic Coding Process in Information Systems, Myers, 1997）：將質性研究中的「資料熟悉與初步編碼（Data Familiarization & Initial Coding）」、「主題分群（Thematic Grouping）」、「主題精煉（Theme Refinement）」與「階層主題詮釋（Thematic Interpretation）」操作化轉譯為五大專用代理人的協同認知流水線。 [出處：Page 2, Section 1, lines 23-24; Page 6-7, Section 3.2, lines 96-111; Reference [19]]
-  - 圖神經主題模型之結構表徵理念（Graph Neural Topic Models, GNTMs, Zhu et al., 2023; Rajendran et al., 2024）與自然語言解釋型 XAI 典範（Natural Language Explanations in XAI, Mittelstadt et al., 2019; Camburu et al., 2018）：結合向量資料庫嵌入表徵與多層級樹狀關係，並以貼近人類認知的自然語言理由取代高門檻的機率分佈或數學解釋。 [出處：Page 4, Section 2.2, lines 55-58; Page 6, Section 3.2, lines 96-97; Page 13, Section 5.2, lines 231-234]
+  - GNTMs (Graph Neural Topic Models, Zhu et al., 2023; Rajendran et al., 2024）與Natural Language Explanations in XAI (Mittelstadt et al., 2019; Camburu et al., 2018）：結合向量資料庫嵌入表徵與多層級樹狀關係，並以貼近人類認知的自然語言理由取代高門檻的機率分佈或數學解釋。 [出處：Page 4, Section 2.2, lines 55-58; Page 6, Section 3.2, lines 96-97; Page 13, Section 5.2, lines 231-234]
 
 ## 3. 研究設計與實證方法論 (Methodology & Context)
-- **研究方法：** 代理人工智慧系統架構設計與計算基準實驗評估（Multi-Agent System Design & Computational Benchmark Evaluation，涵蓋有種子標籤之監督式分類量化評測與無種子標籤之生成式階層主題質性評估）。 [出處：Page 5-8, Section 3.1-3.4, lines 61-141]
+- **研究方法：** Multi-Agent System Design & Computational Benchmark Evaluation (涵蓋有種子標籤之監督式分類量化評測與無種子標籤之生成式階層主題質性評估）。 [出處：Page 5-8, Section 3.1-3.4, lines 61-141]
 - **研究對象與樣本量：**
-  - 語料庫文件樣本量：採用公開之英國廣播公司新聞資料集（BBC News Dataset, Greene & Cunningham, 2006），共包含 N = 2,225 篇發表於 2004 至 2005 年間之新聞文章（涵蓋 Business、Entertainment、Politics、Sport、Tech 五大真實類別標籤），無人類受試者。 [出處：Page 5, Section 3.1, lines 65-68; Reference [13]]
-- **研究情境：** 不適用（桌面計算實驗與演算法基準測試，無實體課堂或人類受試介入情境；實驗對比三大建模典範：LDA 搭配 TF-IDF 統計模型、BERTopic 搭配 all-MiniLM-L6-v2 與羅吉斯迴歸分類器、以及直接提示詞與 Agentopic 多代理人協作下之 GPT-4.1 nano/mini/full 三種規模模型）。 [出處：Page 7, Section 3.3, lines 115-129]
+  - 語料庫文件樣本量：BBC News Dataset (Greene & Cunningham, 2006），共包含 N = 2,225 篇發表於 2004 至 2005 年間之新聞文章（涵蓋 Business、Entertainment、Politics、Sport、Tech 五大真實類別標籤）。 [出處：Page 5, Section 3.1, lines 65-68; Reference [13]]
+- **研究情境：** 實驗比較LDA 、BERTopic 、以及直接提示詞與 Agentopic 多代理人協作下之 GPT-4.1 nano/mini/full 三種規模模型）。 [出處：Page 7, Section 3.3, lines 115-129]
 - **測量工具：**
-  - 無心理或教育量表測量工具（量化分類評估採用各類別與整體平均之精確率 Precision、召回率 Recall 與 F1-score 指標；生成式主題探索採用內部語意一致性 Coherence、主題覆蓋廣度 Coverage 與自然語言解釋可讀性之人工定性檢視 Manual Inspection）。 [出處：Page 8, Section 3.3-3.4, lines 132-141; Page 10, Section 4.2, lines 181-184]
+  - 量化分類評估採用各類別與整體平均之精確率 Precision、召回率 Recall 與 F1-score 指標；生成式主題探索採用內部語意一致性 Coherence、主題覆蓋廣度 Coverage 與自然語言解釋可讀性之人工定性檢視 Manual Inspection。 [出處：Page 8, Section 3.3-3.4, lines 132-141; Page 10, Section 4.2, lines 181-184]
 
 ## 4. 關鍵實證數據與核心發現 (Empirical Findings)
 - **量化統計結論：**
-  - 無推論統計檢定（本篇為計算系統開發與基準資料集評測論文，原文未進行人類受試者實驗或假設檢定，未提供 F/t/p 值或標準差等推論統計數值）。 [出處：全文檢驗，原文未提供初級推論統計數值]
   - 整體分類效能比較（Overall F1-score）：在有種子主題識別（Seeded Topic Identification）任務中，Agentopic 搭載 gpt-4.1 達到整體 F1 = 0.95，與單體 gpt-4.1（F1 = 0.95）完全持平，優於傳統統計模型 LDA（F1 = 0.93），並緊追監督式嵌入分類模型 BERTopic（F1 = 0.98）；搭載 gpt-4.1-mini 時整體 F1 = 0.92（與單體 gpt-4.1-mini 持平）；搭載輕量級 gpt-4.1-nano 時整體 F1 = 0.87（略低於單體 gpt-4.1-nano 之 0.88）。證實多代理人結構化推理與解釋生成不會犧牲整體分類準確度。 [出處：Page 1, Abstract; Page 9, Section 4.1, Table 1, lines 154-170]
   - 五大類別細部表現（Per-Category F1-score）：Agentopic (gpt-4.1) 在五大領域表現分別為 Sport (0.99)、Entertainment (0.95)、Business (0.94，超越單體 gpt-4.1 之 0.93 與 LDA 之 0.91)、Tech (0.94) 與 Politics (0.93)；然而在輕量模型 gpt-4.1-nano 上，Agentopic 於主題邊界較模糊的 Business (0.82 vs. 單體 0.87) 與 Politics (0.83 vs. 單體 0.87) 出現輕微效能折損。 [出處：Page 9, Section 4.1, Table 1, lines 156-168; Page 12, Section 5.1, lines 217-218]
   - 無種子生成式階層規模（Generative Hierarchy Scale）：在無預設標籤模式下，Agentopic 自動由 2,225 篇新聞中生成了 2,045 個細粒度語意主題，並組織為跨越 6 個階層深度（Six Hierarchical Levels）、由 4 大頂層主題群（Entertainment and Media、Industry and Environment、Legal and Regulatory、Sports and Events）統攝之主題分類樹（其中 Entertainment 細分為 16 個子分支）。 [出處：Page 1, Abstract; Page 9-10, Section 4.2, lines 175-182]
