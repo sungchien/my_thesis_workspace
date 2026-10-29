@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-10-29 06:23:50",
+  "last_updated": "2026-10-29 22:52:34",
   "summary": {
     "total_tracked_papers": 29,
     "pdf_downloaded": 29,
     "md_converted": 29,
     "rag_indexed": 29,
-    "card_created": 5
+    "card_created": 6
   },
   "papers": [
     {
@@ -473,8 +473,8 @@
       "md_filename": "2025_Scherbakov_The_emergence_of_large_language_mod.md",
       "rag_indexed": true,
       "rag_chunks": 16,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2025_Scherbakov_The_emergence_of_large_language_mod.md"
     },
     {
       "stem": "2026_Chowa_From_language_to_action_a_review_o",
