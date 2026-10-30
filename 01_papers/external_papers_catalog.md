@@ -1,6 +1,6 @@
 # 外部自尋文獻治理總目錄 (External Papers Catalog)
 
-> **最後更新時間**：`2026-10-15 15:47:40` | **自尋入庫總篇數**：`10 篇`
+> **最後更新時間**：`2026-10-30 13:44:17` | **自尋入庫總篇數**：`14 篇`
 > **目錄定位**：記錄未經 API 檢索、由指導教授交辦、研究者自尋或從博碩士論文網/預印本下載並經由元數據治理規範化入庫之文獻。
 
 ---
@@ -19,6 +19,10 @@
 | EXT-08 | `2025_Luo_Large_Language_Model_Agent_A_Surve.pdf` | 2025 | Luo | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (26塊) | ✅ `card_2025_Luo_LLM_Agent_Survey.md` |
 | EXT-09 | `2026_Chowa_From_language_to_action_a_review_o.pdf` | 2026 | Chowa | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (64塊) | ⏳ 未建卡 |
 | EXT-10 | `2023_Chan_Students’_voices_on_generative_AI.pdf` | 2023 | Chan | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (86塊) | ⏳ 未建卡 |
+| EXT-11 | `2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.pdf` | 2026 | Grobelscheg | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (37塊) | ⏳ 未建卡 |
+| EXT-12 | `2025_Murugaraj_Topic-RAG_for_historical_newspapers.pdf` | 2025 | Murugaraj | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (20塊) | ✅ `card_2025_Murugaraj_Topic_RAG_Historical_Newspapers.md` |
+| EXT-13 | `2026_Le_Explainable_Topic_Modeling_for_Trac.pdf` | 2026 | Le | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (17塊) | ⏳ 未建卡 |
+| EXT-14 | `2026_Wang_RAPTM_Retrieval-Augmented_Promptin.pdf` | 2026 | Wang | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (7塊) | ⏳ 未建卡 |
 
 ---
 
@@ -34,6 +38,10 @@
 8. Luo (2025). Large Language Model Agent: A Survey on Methodology, Applications and Challenges. *arXiv Preprint (2503.21460)*. https://arxiv.org/abs/2503.21460v1
 9. Chowa (2026). From language to action: a review of large language models as autonomous agents and tool users. *Artificial Intelligence Review*. https://doi.org/10.1007/s10462-025-11471-9
 10. Chan (2023). Students’ voices on generative AI: perceptions, benefits, and challenges in higher education. *International Journal of Educational Technology in Higher Education*. https://doi.org/10.1186/s41239-023-00411-8
+11. Grobelscheg (2026). NTLRAG: Narrative Topic Labels derived with Retrieval Augmented Generation. *arXiv Preprint (2602.17216v1)*. https://arxiv.org/abs/2602.17216v1
+12. Murugaraj (2025). Topic-RAG for historical newspapers: Enhancing information retrieval in humanities research through topic-based retrieval-augmented generation. *Computational Humanities Research*. https://doi.org/10.1017/chr.2025.10018
+13. Le (2026). Explainable Topic Modeling for Tracking User Interests Related to Social Events. *IEEE Access*. https://doi.org/10.1109/ACCESS.2026.3670898
+14. Wang (2026). RAPTM: Retrieval-Augmented Prompting for Short-Text Topic Modeling. *2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)*.
 
 ---
 

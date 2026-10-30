@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-10-30 06:54:38",
+  "last_updated": "2026-10-30 15:04:29",
   "summary": {
-    "total_tracked_papers": 29,
-    "pdf_downloaded": 29,
-    "md_converted": 29,
-    "rag_indexed": 29,
-    "card_created": 6
+    "total_tracked_papers": 33,
+    "pdf_downloaded": 33,
+    "md_converted": 33,
+    "rag_indexed": 33,
+    "card_created": 7
   },
   "papers": [
     {
@@ -459,6 +459,24 @@
       "card_filename": "card_2025_Luo_LLM_Agent_Survey.md"
     },
     {
+      "stem": "2025_Murugaraj_Topic-RAG_for_historical_newspapers",
+      "title": "Topic-RAG for historical newspapers: Enhancing information retrieval in humanities research through topic-based retrieval-augmented generation",
+      "first_author": "Murugaraj",
+      "year": "2025",
+      "source": "Computational Humanities Research",
+      "doi": "https://doi.org/10.1017/chr.2025.10018",
+      "origin": "外部自尋 (EXT-12)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2025_Murugaraj_Topic-RAG_for_historical_newspapers.pdf",
+      "md_converted": true,
+      "md_filename": "2025_Murugaraj_Topic-RAG_for_historical_newspapers.md",
+      "rag_indexed": true,
+      "rag_chunks": 20,
+      "card_created": true,
+      "card_filename": "card_2025_Murugaraj_Topic_RAG_Historical_Newspapers.md"
+    },
+    {
       "stem": "2025_Scherbakov_The_emergence_of_large_language_mod",
       "title": "The emergence of large language models as tools in literature reviews: a large language model-assisted systematic review",
       "first_author": "Scherbakov",
@@ -495,6 +513,24 @@
       "card_filename": ""
     },
     {
+      "stem": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri",
+      "title": "NTLRAG: Narrative Topic Labels derived with Retrieval Augmented Generation",
+      "first_author": "Grobelscheg",
+      "year": "2026",
+      "source": "arXiv Preprint (2602.17216v1)",
+      "doi": "https://arxiv.org/abs/2602.17216v1",
+      "origin": "外部自尋 (EXT-11)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "rag_indexed": true,
+      "rag_chunks": 37,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo",
       "title": "Agentopic: A Generative AI Agent Workflow for Explainable Topic Modeling",
       "first_author": "Kok-Shun",
@@ -511,6 +547,42 @@
       "rag_chunks": 16,
       "card_created": true,
       "card_filename": "card_2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md"
+    },
+    {
+      "stem": "2026_Le_Explainable_Topic_Modeling_for_Trac",
+      "title": "Explainable Topic Modeling for Tracking User Interests Related to Social Events",
+      "first_author": "Le",
+      "year": "2026",
+      "source": "IEEE Access",
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3670898",
+      "origin": "外部自尋 (EXT-13)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Le_Explainable_Topic_Modeling_for_Trac.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Le_Explainable_Topic_Modeling_for_Trac.md",
+      "rag_indexed": true,
+      "rag_chunks": 17,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
+      "stem": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin",
+      "title": "RAPTM: Retrieval-Augmented Prompting for Short-Text Topic Modeling",
+      "first_author": "Wang",
+      "year": "2026",
+      "source": "2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+      "doi": "",
+      "origin": "外部自尋 (EXT-14)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin.md",
+      "rag_indexed": true,
+      "rag_chunks": 7,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "stem": "2026_Xu_Agent_Skills_for_Large_Language_Mod",
