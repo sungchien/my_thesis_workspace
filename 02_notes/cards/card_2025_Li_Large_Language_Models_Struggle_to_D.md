@@ -16,7 +16,7 @@ created_date: 2026-10-29
 
 ## 1. 文獻元數據與引用標識 (Metadata)
 - **標準引用 (APA 7th)：** Li, Z., Calvo-Bartolomé, L., Hoyle, A., Xu, P., Stephens, D., Dima, A., Fung, J. F., & Boyd-Graber, J. (2025). Large language models struggle to describe the haystack without human help: A social science-inspired evaluation of topic models. In *Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*. Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.acl-long.375
-- **研究領域：** 自然語言處理與計算社會科學（Computational Social Science & NLP） / 主題模型與大型語料庫探索（Topic Modeling & Corpus Understanding） / 人機迴路與主動學習互動系統（Human-in-the-Loop & Active Learning） [出處：Page 1, Abstract, lines 5-8; Page 1-2, Section 1, lines 9-20; Page 2, Section 2, lines 27-35]
+- **研究領域：** 計算社會科學（Computational Social Science） / 主題模型（Topic Modeling） [出處：Page 1, Abstract, lines 5-8; Page 1-2, Section 1, lines 9-20; Page 2, Section 2, lines 27-35]
 - **原始文件路徑：** `01_papers/extracted_text/2025_Li_Large_Language_Models_Struggle_to_D.md`
 
 ## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)

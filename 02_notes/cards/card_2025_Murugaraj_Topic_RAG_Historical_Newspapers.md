@@ -12,28 +12,29 @@ tags: [Topic_Modeling, Retrieval_Augmented_Generation, BERTopic, Semantic_Chunki
 created_date: 2026-10-30
 ---
 
-# 文獻卡片：Murugaraj (2025) - 結合主題模型與檢索增強生成（Topic-RAG）之歷史報紙人文資訊檢索架構
+# 文獻卡片：Murugaraj, Keerthana (2025) - Topic-RAG for historical newspapers: Enhancing information retrieval in humanities research through topic-based retrieval-augmented generation
 
 ## 1. 文獻元數據與引用標識 (Metadata)
 - **標準引用 (APA 7th)：** Murugaraj, K., Lamsiyah, S., During, M., & Theobald, M. (2025). Topic-RAG for historical newspapers: Enhancing information retrieval in humanities research through topic-based retrieval-augmented generation. *Computational Humanities Research*, *1*, e15. https://doi.org/10.1017/chr.2025.10018
-- **研究領域：** 計算人文學（Computational Humanities） / 資訊檢索與檢索增強生成（Information Retrieval & RAG） / 神經主題模型（Neural Topic Modeling） / 自然語言處理（NLP） [出處：Page 1, Title, Keywords & Abstract, lines 3-20, 44-71]
+- **研究領域：** 計算人文學（Computational Humanities） / 資訊檢索與檢索增強生成（Information Retrieval & RAG） [出處：Page 1, Title, Keywords & Abstract, lines 3-20, 44-71]
 - **原始文件路徑：** `01_papers/extracted_text/2025_Murugaraj_Topic-RAG_for_historical_newspapers.md`
 
 ## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)
 - **核心研究問題：**
-  1. 如何將基於上下文句子嵌入與 C-TF-IDF 之神經主題模型（BERTopic）整合進檢索增強生成（RAG）管線中（建構 `Topic-RAG` 與結構化 `Topic-Document Index`），並運用 HDBSCAN 軟聚類機率（以最高主題機率之 50% 為動態門檻納入相關子主題）縮小搜尋空間，以克服傳統關鍵字檢索的高認知耗損與基準 RAG（Base-RAG）僅依賴扁平向量相似度、難以捕捉潛在主題結構的限制？ [出處：Page 1, Abstract, lines 51-55; Page 2, Introduction, lines 118-125, 165-174; Page 6, Vector indexing & Retrieval of topics and documents, lines 575-632]
+  1. 如何將BERTopic主題模型整合進檢索增強生成（RAG）管線中，以克服基準 RAG（Base-RAG）僅依賴扁平向量相似度、難以捕捉潛在主題結構的限制？ [出處：Page 1, Abstract, lines 51-55; Page 2, Introduction, lines 118-125, 165-174; Page 6, Vector indexing & Retrieval of topics and documents, lines 575-632]
   2. 引入語意分塊策略（LangChain `SemanticChunker`）之進階架構 `Topic-RAG+` 如何處理包含多重子主題之長篇文檔，並在維持全局文檔主題脈絡與原始出處可追溯性（UID / CID 元數據錨點）的前提下提升檢索細粒度與系統擴展性？ [出處：Page 2, Introduction, lines 175-179; Page 7, Retrieval of topics and documents, lines 652-658; Page 13-14, Topic RAG+ to handle long documents, lines 1220-1294]
   3. 相較於未結合主題模型之基準架構（Base-RAG），`Topic-RAG` 與 `Topic-RAG+` 在數位化歷史報紙語料庫上的檢索對齊品質、回答生成品質、單筆與批次查詢運算時間，以及支援歷史學者進行高複雜度史學詮釋查詢（利害關係人立場辨析、跨時間概念演變、隱微修辭偏見偵測）之實質效能與侷限為何？ [出處：Page 1, Abstract, lines 56-62; Page 2, Introduction, lines 188-204; Page 11-16, Quantitative evaluation & Case study]
 - **支撐理論框架：**
-  - 無特定單一理論框架（本文為數位人文資訊檢索技術工具開發與系統基準評測研究；方法論上立基於 Lewis et al., 2020 之檢索增強生成 RAG 架構與 Grootendorst, 2022 之 BERTopic / C-TF-IDF 神經主題建模機制，並於質性評估節點結合史學史料批判視角——將歷史報紙視為反映時代精神「Zeitgeist」與創作者政治/宗教傾向之主動詮釋媒介，而非單純客觀事實載體）。 [出處：全文檢驗，原文未採用特定心理學或教育學理論框架；參照 Page 2, lines 110-125, 153-174; Page 6, lines 524-566; Page 14, Case study, lines 1317-1325]
+  - 無特定單一理論框架
 
 ## 3. 研究設計與實證方法論 (Methodology & Context)
 - **研究方法：** 技術系統架構開發結合混合評估設計（計算基準量化評測 + 歷史領域專家質性個案研究）。 [出處：Page 1, Abstract, lines 55-62; Page 7, Experimental results, lines 680-686; Page 14, Case study, lines 1295-1314]
 - **研究對象與樣本量：**
   - 歷史報紙語料樣本量：選自瑞士歷史媒體資料庫 Impresso corpus（母群約 160,000 篇法語與德語關鍵字子集，以 42 個包含 OCR 拼寫錯誤變體如 `nucliör`、`atornique` 之核能相關詞彙作 OR 檢索）之 N = 4,711 篇（1971–1986 年）聚焦「核能與核安（nuclear power & nuclear safety）」之數位化報紙文章與廣告；實驗前以 Python `googletrans (3.1.0a0)` 批次機器英譯，並由 `gpt-3.5-turbo` 自動評估語意對齊後人工抽檢約 100 份翻譯報告。 [出處：Page 1, Abstract, lines 55-56; Page 3, lines 225-233; Page 7-8, Dataset, lines 706-751]
-  - 量化與質性查詢樣本量：(1) 量化評測集：以量化版 `Llama 3.1 8B Instruct`（搭配 Unsloth）針對語料庫前 100 篇文檔每篇生成 5 組問答（共逾 500 組單篇文檔可答合成 Q&A），隨機抽檢約 100 組核對原文支撐句（Supporting lines）以剔除幻覺後，人工篩選並修訂 N = 50 組合成 Q&A 作為標準答案（Ground Truth）；(2) 質性個案集：由合作之歷史領域專家獨立設計 N = 9 道高難度史學分析查詢（每次動態檢索 100 篇文檔），無一般人類受試者實驗樣本（原文未揭露參與質性評鑑之歷史學者具體人數）。 [出處：Page 8-10, Synthetic Q&A generation & Ground-truth data preparation, lines 785-892; Page 14, Case study, lines 1298-1316]
-- **研究情境：** 本機端單機離線硬體運算環境（Apple MacBook Pro Max M3 筆記型電腦，36 GB RAM，無須高效能運算叢集 HPC），軟體管線整合 Python、BERTopic v0.16.3、`jina-embeddings-v2-base-en` 嵌入模型、FAISS（CPU 版）、LangChain `SemanticChunker` 與量化版 `Llama 3.1 8B Instruct`；無教學課堂或田野實體介入時長。 [出處：Page 2, lines 168-187; Page 3, lines 219-221; Page 7, Experimental setup, lines 688-704; Page 14, lines 1244-1248]
-- **測量工具：** 無量表測量工具（未使用心理或教育施測量表；量化檢索與生成品質採用三組自動化自然語言生成指標：(1) BERTScore 之 Token 級上下文嵌入餘弦相似度 $P_{\text{BERT}}$、$R_{\text{BERT}}$、$F_{\text{BERT}}$；(2) ROUGE 詞彙重疊指標 ROUGE-1、ROUGE-2、ROUGE-L、ROUGE-Lsum 之 F1 分數；(3) UniEval-sum 多維度評估框架之 Coherence、Consistency、Fluency、Relevance 分數，以及單筆與 5 筆批次查詢之處理時間；質性評估採用歷史專家針對 9 道查詢之任務類型與專家質性評語表）。 [出處：Page 10-11, Evaluation metrics, lines 894-1051; Page 13, Figures 12-13, lines 1193-1219; Page 15, Table 1]
+  - 量化與質性查詢樣本量：(1) 量化評測集：以量化版 `Llama 3.1 8B Instruct`（搭配 Unsloth）針對語料庫前 100 篇文檔每篇生成 5 組問答（共逾 500 組單篇文檔可答合成 Q&A），隨機抽檢約 100 組核對原文支撐句（Supporting lines）以剔除幻覺後，人工篩選並修訂 N = 50 組合成 Q&A 作為標準答案（Ground Truth）；(2) 質性個案集：由合作之歷史領域專家獨立設計 N = 9 道高難度史學分析查詢（每次動態檢索 100 篇文檔）（原文未揭露參與質性評鑑之歷史學者具體人數）。 [出處：Page 8-10, Synthetic Q&A generation & Ground-truth data preparation, lines 785-892; Page 14, Case study, lines 1298-1316]
+- **研究情境：** 本機端單機離線硬體運算環境（Apple MacBook Pro Max M3 筆記型電腦，36 GB RAM，無須高效能運算叢集 HPC），軟體管線整合 Python、BERTopic v0.16.3、`jina-embeddings-v2-base-en` 嵌入模型、FAISS（CPU 版）、LangChain `SemanticChunker` 與量化版 `Llama 3.1 8B Instruct`。 [出處：Page 2, lines 168-187; Page 3, lines 219-221; Page 7, Experimental setup, lines 688-704; Page 14, lines 1244-1248]
+- **測量工具：**
+  - 量化檢索與生成品質採用三組自動化自然語言生成指標：(1) BERTScore 之 Token 級上下文嵌入餘弦相似度 $P_{\text{BERT}}$、$R_{\text{BERT}}$、$F_{\text{BERT}}$；(2) ROUGE 詞彙重疊指標 ROUGE-1、ROUGE-2、ROUGE-L、ROUGE-Lsum 之 F1 分數；(3) UniEval-sum 多維度評估框架之 Coherence、Consistency、Fluency、Relevance 分數，以及單筆與 5 筆批次查詢之處理時間；質性評估採用歷史專家針對 9 道查詢之任務類型與專家質性評語表）。 [出處：Page 10-11, Evaluation metrics, lines 894-1051; Page 13, Figures 12-13, lines 1193-1219; Page 15, Table 1]
 
 ## 4. 關鍵實證數據與核心發現 (Empirical Findings)
 - **量化統計結論：**
