@@ -8,8 +8,10 @@ echo.
 
 cd /d "%~dp0"
 
-rem 嘗試啟用 Anaconda / Miniconda 環境
-if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
+rem 優先啟用集中式專案虛擬環境 (thesis_env)，若無則嘗試 Anaconda / Miniconda 環境
+if exist "%USERPROFILE%\.venvs\thesis_env\Scripts\activate.bat" (
+    call "%USERPROFILE%\.venvs\thesis_env\Scripts\activate.bat"
+) else if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
     call "%USERPROFILE%\anaconda3\Scripts\activate.bat"
 ) else if exist "%LOCALAPPDATA%\anaconda3\Scripts\activate.bat" (
     call "%LOCALAPPDATA%\anaconda3\Scripts\activate.bat"

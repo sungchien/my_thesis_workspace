@@ -1,0 +1,17 @@
+# 專案核心與文獻處理套件
+pymupdf>=2.1
+pymupdf4llm>=2.1
+pypdf>=6.19.0
+python-docx>=1.2.0
+streamlit>=1.65.0
+
+# 語意檢索與主題建模 (NLP / Topic Modeling)
+sentence-transformers>=6.1.0
+umap-learn>=0.5.12
+bertopic>=0.17.4
+hdbscan>=0.8.44
+plotly>=7.1.0
+scikit-learn>=1.9.1
+pandas>=3.0.6
+numpy>=2.5.3
+torch>=2.14.1
