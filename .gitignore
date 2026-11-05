@@ -35,3 +35,7 @@ $RECYCLE.BIN/
 *.log
 *.tmp
 *.temp
+.gemini/mcp_config.json
+/.vscode
+/.gemini
+requirements.txt
