@@ -1,0 +1,1232 @@
+{
+  "metadata": {
+    "total_papers": 33,
+    "total_raw_chunks": 960,
+    "valid_modeled_chunks": 811,
+    "topic_count": 6,
+    "total_network_edges": 3351,
+    "cross_paper_edges": 2745,
+    "pipeline": {
+      "dim_reduction": "UMAP (5-dim)",
+      "clustering": "Official BERTopic (UMAP + HDBSCAN + c-TF-IDF)",
+      "initial_outliers_merged": 23,
+      "c_tfidf_avg_words_A": 29217.8
+    },
+    "generated_at": "2026-11-05 11:02:32"
+  },
+  "topics": [
+    {
+      "topic_id": 0,
+      "name": "Topic 0: learning / students / chatgpt",
+      "short_label": "learning / students / chatgpt",
+      "chunk_count": 214,
+      "keywords": [
+        {
+          "term": "learning",
+          "c_tfidf": 0.0729
+        },
+        {
+          "term": "students",
+          "c_tfidf": 0.0587
+        },
+        {
+          "term": "chatgpt",
+          "c_tfidf": 0.0433
+        },
+        {
+          "term": "education",
+          "c_tfidf": 0.0408
+        },
+        {
+          "term": "genai",
+          "c_tfidf": 0.0369
+        },
+        {
+          "term": "chatbots",
+          "c_tfidf": 0.0286
+        },
+        {
+          "term": "design",
+          "c_tfidf": 0.0266
+        },
+        {
+          "term": "educational",
+          "c_tfidf": 0.0253
+        },
+        {
+          "term": "human",
+          "c_tfidf": 0.0243
+        },
+        {
+          "term": "systems",
+          "c_tfidf": 0.0218
+        }
+      ],
+      "paper_coverage": 11,
+      "share_pct": 26.4,
+      "representative_chunks": [
+        {
+          "chunk_id": "2023_Chan_Students’_voices_on_generative_AI_chunk_1",
+          "paper": "2023_Chan_Students’_voices_on_generative_AI.md",
+          "section": "**Abstract**",
+          "excerpt": "This study explores university students’ perceptions of generative AI (GenAI) technologies, such as ChatGPT, in higher education, focusing on familiarity, their willingness to engage, potential benefits and challenges, and effective integration. A survey of 39..."
+        },
+        {
+          "chunk_id": "2023_Chan_Students’_voices_on_generative_AI_chunk_59",
+          "paper": "2023_Chan_Students’_voices_on_generative_AI.md",
+          "section": "**Conclusion**",
+          "excerpt": "Understanding students on their willingness and concerns regarding the use of GenAI tools can help educators to better integrate these technologies into the learning process, ensuring they complement and enhance traditional teaching methods. This integration c..."
+        },
+        {
+          "chunk_id": "2024_Zhou_Unveiling_Students’_Experiences_and_chunk_6",
+          "paper": "2024_Zhou_Unveiling_Students’_Experiences_and.md",
+          "section": "Page 4",
+          "excerpt": "support. In sum, AI's integration into educational settings may support SDL by equipping students with the necessary tools and strategies for independent lifelong learning. Challenges of Adopting AI in Learning While AI technologies spur much excitement, adopt..."
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "name": "Topic 1: review / screening / tools",
+      "short_label": "review / screening / tools",
+      "chunk_count": 188,
+      "keywords": [
+        {
+          "term": "review",
+          "c_tfidf": 0.0453
+        },
+        {
+          "term": "screening",
+          "c_tfidf": 0.0427
+        },
+        {
+          "term": "tools",
+          "c_tfidf": 0.0415
+        },
+        {
+          "term": "systematic",
+          "c_tfidf": 0.0373
+        },
+        {
+          "term": "papers",
+          "c_tfidf": 0.0359
+        },
+        {
+          "term": "automation",
+          "c_tfidf": 0.0292
+        },
+        {
+          "term": "extraction",
+          "c_tfidf": 0.0254
+        },
+        {
+          "term": "relevant",
+          "c_tfidf": 0.0252
+        },
+        {
+          "term": "search",
+          "c_tfidf": 0.0247
+        },
+        {
+          "term": "title",
+          "c_tfidf": 0.0241
+        }
+      ],
+      "paper_coverage": 19,
+      "share_pct": 23.2,
+      "representative_chunks": [
+        {
+          "chunk_id": "2024_Ofori-Boateng_Towards_the_automation_of_systemati_chunk_52",
+          "paper": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.md",
+          "section": "Page 51",
+          "excerpt": "Towards the automation of systematic reviews using natural… 1 3 200 sources. This highlights a significant opportunity for developing NLP methods specifically tailored for RoB assessment. Finally, the survey reveals potential areas for AI Automa- tion developm..."
+        },
+        {
+          "chunk_id": "2024_Ofori-Boateng_Towards_the_automation_of_systemati_chunk_34",
+          "paper": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.md",
+          "section": "Page 33",
+          "excerpt": "Towards the automation of systematic reviews using natural… 1 3 200 data sets. The findings indicate that BERT models and their variants offer an accessible and efficient solution for the screening phase of SR. Natukunda and Muchene (2023) also presented the u..."
+        },
+        {
+          "chunk_id": "2023_Guo_Automated_Paper_Screening_for_Clini_chunk_1",
+          "paper": "2023_Guo_Automated_Paper_Screening_for_Clini.md",
+          "section": "Page 1",
+          "excerpt": "Automated Paper Screening for Clinical Reviews Using Large Language Models Eddie Guo1,∗, Mehul Gupta1, Jiawen Deng2, Ye-Jean Park2, Mike Paget1, Christopher Naugler1 1Cumming School of Medicine, University of Calgary, Calgary, Canada 2Temerty Faculty of Medici..."
+        }
+      ]
+    },
+    {
+      "topic_id": 2,
+      "name": "Topic 2: chatgpt / human / learning",
+      "short_label": "chatgpt / human / learning",
+      "chunk_count": 157,
+      "keywords": [
+        {
+          "term": "chatgpt",
+          "c_tfidf": 0.0644
+        },
+        {
+          "term": "human",
+          "c_tfidf": 0.0285
+        },
+        {
+          "term": "learning",
+          "c_tfidf": 0.0249
+        },
+        {
+          "term": "generative",
+          "c_tfidf": 0.0226
+        },
+        {
+          "term": "academic",
+          "c_tfidf": 0.0214
+        },
+        {
+          "term": "technology",
+          "c_tfidf": 0.0208
+        },
+        {
+          "term": "writing",
+          "c_tfidf": 0.0207
+        },
+        {
+          "term": "work",
+          "c_tfidf": 0.0193
+        },
+        {
+          "term": "text",
+          "c_tfidf": 0.0184
+        },
+        {
+          "term": "language",
+          "c_tfidf": 0.0183
+        }
+      ],
+      "paper_coverage": 15,
+      "share_pct": 19.4,
+      "representative_chunks": [
+        {
+          "chunk_id": "2024_Akpan_Conversational_and_generative_artif_chunk_7",
+          "paper": "2024_Akpan_Conversational_and_generative_artif.md",
+          "section": "Page 7",
+          "excerpt": "I. J. Akpan et al. / Intl. Trans. in Op. Res. 32 (2025) 1251–1281 1257 Fig. 1. Annual scientiﬁc literature publications (SLP) and citation impact trends on generative artiﬁcial intelligence (AI) and open AI (chatbots and ChatGPT) in higher education (2006–2023..."
+        },
+        {
+          "chunk_id": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi_chunk_26",
+          "paper": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md",
+          "section": "Page 23",
+          "excerpt": "Talk of generative artificial intelligence (AI) and large language models (LLMs) such as ChatGPT has become ubiquitous. Building on the invention of the novel Transformer network architecture (Vaswani et al., 2017), LLMs are able to generate text through predi..."
+        },
+        {
+          "chunk_id": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi_chunk_2",
+          "paper": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md",
+          "section": "Page 2",
+          "excerpt": "At the end of November 2022, the San Francisco–based firm OpenAI released an artificial intelligence chatbot called ChatGPT (Generative Pretrained Transformer). ChatGPT is a large language model that generates realistic and persuasive sentences by mimicking la..."
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "name": "Topic 3: topic / models / lda",
+      "short_label": "topic / models / lda",
+      "chunk_count": 105,
+      "keywords": [
+        {
+          "term": "topic",
+          "c_tfidf": 0.1198
+        },
+        {
+          "term": "models",
+          "c_tfidf": 0.0457
+        },
+        {
+          "term": "lda",
+          "c_tfidf": 0.0402
+        },
+        {
+          "term": "user",
+          "c_tfidf": 0.0366
+        },
+        {
+          "term": "documents",
+          "c_tfidf": 0.0323
+        },
+        {
+          "term": "modeling",
+          "c_tfidf": 0.0321
+        },
+        {
+          "term": "users",
+          "c_tfidf": 0.0321
+        },
+        {
+          "term": "topic modeling",
+          "c_tfidf": 0.0321
+        },
+        {
+          "term": "model",
+          "c_tfidf": 0.0298
+        },
+        {
+          "term": "labels",
+          "c_tfidf": 0.0279
+        }
+      ],
+      "paper_coverage": 13,
+      "share_pct": 12.9,
+      "representative_chunks": [
+        {
+          "chunk_id": "2026_Le_Explainable_Topic_Modeling_for_Trac_chunk_12",
+          "paper": "2026_Le_Explainable_Topic_Modeling_for_Trac.md",
+          "section": "Page 11",
+          "excerpt": "H. H. Le et al.: Explainable Topic Modeling for Tracking User Interests Related to Social Events FIGURE 7. Comparison of TQ evaluation between GLIPCA+BERT+AP, GLIPCA+W2V+AP, Gemini LLM, and BERTopic with Tet holiday event. This experiment measures the quality ..."
+        },
+        {
+          "chunk_id": "2026_Le_Explainable_Topic_Modeling_for_Trac_chunk_11",
+          "paper": "2026_Le_Explainable_Topic_Modeling_for_Trac.md",
+          "section": "Page 10",
+          "excerpt": "H. H. Le et al.: Explainable Topic Modeling for Tracking User Interests Related to Social Events TABLE 5. List of all the topic labels corresponding to each trend from Fig. 4 and Fig. 5. Generally, there are many similarities in topics between the pre-Tet peri..."
+        },
+        {
+          "chunk_id": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_9",
+          "paper": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+          "section": "Page 9",
+          "excerpt": "shows that interactive topic models have gained traction among social science researchers and data analysts. Nevertheless, classical topic models dominate most applications in social science re- search (Boyd-Graber et al., 2017; Lin, 2009). De- spite their the..."
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "name": "Topic 4: agents / llm / reasoning",
+      "short_label": "agents / llm / reasoning",
+      "chunk_count": 92,
+      "keywords": [
+        {
+          "term": "agents",
+          "c_tfidf": 0.0884
+        },
+        {
+          "term": "llm",
+          "c_tfidf": 0.0531
+        },
+        {
+          "term": "reasoning",
+          "c_tfidf": 0.0364
+        },
+        {
+          "term": "memory",
+          "c_tfidf": 0.0362
+        },
+        {
+          "term": "multi-agent",
+          "c_tfidf": 0.0332
+        },
+        {
+          "term": "planning",
+          "c_tfidf": 0.0291
+        },
+        {
+          "term": "systems",
+          "c_tfidf": 0.0289
+        },
+        {
+          "term": "skill",
+          "c_tfidf": 0.0285
+        },
+        {
+          "term": "models",
+          "c_tfidf": 0.0283
+        },
+        {
+          "term": "llms",
+          "c_tfidf": 0.0256
+        }
+      ],
+      "paper_coverage": 11,
+      "share_pct": 11.3,
+      "representative_chunks": [
+        {
+          "chunk_id": "2026_Chowa_From_language_to_action_a_review_o_chunk_6",
+          "paper": "2026_Chowa_From_language_to_action_a_review_o.md",
+          "section": "Page 4",
+          "excerpt": "S. S. Chowa et al. also offered an analysis of three agentic paradigms: tool use, retrieval-based planning, and feedback-driven learning. They categorized LLM agent roles, discussed the limitations of task-agnostic frameworks, and proposed directions for compo..."
+        },
+        {
+          "chunk_id": "2026_Chowa_From_language_to_action_a_review_o_chunk_9",
+          "paper": "2026_Chowa_From_language_to_action_a_review_o.md",
+          "section": "Page 7",
+          "excerpt": "From language to action: a review of large language models as… 3.1  Research questions (RQs) The main goal of this review is to synthesize the current state of LLM-based agents by examining their basic principles and real-world applications. To achieve this, t..."
+        },
+        {
+          "chunk_id": "2026_Chowa_From_language_to_action_a_review_o_chunk_47",
+          "paper": "2026_Chowa_From_language_to_action_a_review_o.md",
+          "section": "Page 43",
+          "excerpt": "From language to action: a review of large language models as… 10  Discussion Our review explored the rapid use of LLMs as agents and tools for complex autonomous tasks. This study presents a comprehensive examination of existing LLM-based frameworks and discu..."
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "name": "Topic 5: topic / documents / narrative",
+      "short_label": "topic / documents / narrative",
+      "chunk_count": 55,
+      "keywords": [
+        {
+          "term": "topic",
+          "c_tfidf": 0.084
+        },
+        {
+          "term": "documents",
+          "c_tfidf": 0.0591
+        },
+        {
+          "term": "narrative",
+          "c_tfidf": 0.0455
+        },
+        {
+          "term": "retrieval",
+          "c_tfidf": 0.045
+        },
+        {
+          "term": "text",
+          "c_tfidf": 0.035
+        },
+        {
+          "term": "prompt",
+          "c_tfidf": 0.0308
+        },
+        {
+          "term": "query",
+          "c_tfidf": 0.0286
+        },
+        {
+          "term": "ntlrag",
+          "c_tfidf": 0.0286
+        },
+        {
+          "term": "corpus",
+          "c_tfidf": 0.0256
+        },
+        {
+          "term": "modeling",
+          "c_tfidf": 0.0245
+        }
+      ],
+      "paper_coverage": 7,
+      "share_pct": 6.8,
+      "representative_chunks": [
+        {
+          "chunk_id": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_4",
+          "paper": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+          "section": "Page 4",
+          "excerpt": "ing technologies. 3. Automated validation of topic labels: Ensuring accurate and context- based labels is vital for a correct human understanding of document clusters. We address the above areas by 1) conceptualizing a narrative schema that reﬂects the content..."
+        },
+        {
+          "chunk_id": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_25",
+          "paper": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+          "section": "Page 24",
+          "excerpt": "Figure 6: Krippendorﬀ’s alpha for narratives and keywords of each dataset and all three datasets combined. 6. Discussion 6.1. Conceptual Design NTLRAG produces context-rich topic labels (narratives) that outperform traditional keyword lists in terms of human i..."
+        },
+        {
+          "chunk_id": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_26",
+          "paper": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+          "section": "Page 25",
+          "excerpt": "3 and 4) are designed to address many of these challenges. In particular, we use a RAG-based design, chain-of-thought components, and validation steps. Nevertheless, the incorporated LLMs may still produce partially incorrect or irrelevant outputs. Since the c..."
+        }
+      ]
+    }
+  ],
+  "paper_profiles": [
+    {
+      "paper": "2023_Chan_Students’_voices_on_generative_AI.md",
+      "valid_chunks": 79,
+      "dominant_topic": 0,
+      "dominant_share": 94.9,
+      "secondary_topic": 1,
+      "secondary_share": 2.5,
+      "cross_paper_edges": 421,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 75,
+        "Topic_1": 2,
+        "Topic_2": 2
+      }
+    },
+    {
+      "paper": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md",
+      "valid_chunks": 61,
+      "dominant_topic": 2,
+      "dominant_share": 96.7,
+      "secondary_topic": 4,
+      "secondary_share": 3.3,
+      "cross_paper_edges": 407,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_2": 59,
+        "Topic_4": 2
+      }
+    },
+    {
+      "paper": "2026_Chowa_From_language_to_action_a_review_o.md",
+      "valid_chunks": 57,
+      "dominant_topic": 4,
+      "dominant_share": 98.2,
+      "secondary_topic": 1,
+      "secondary_share": 1.8,
+      "cross_paper_edges": 314,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 1,
+        "Topic_4": 56
+      }
+    },
+    {
+      "paper": "2024_Ofori-Boateng_Towards_the_automation_of_systemati.md",
+      "valid_chunks": 53,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 309,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 53
+      }
+    },
+    {
+      "paper": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md",
+      "valid_chunks": 52,
+      "dominant_topic": 2,
+      "dominant_share": 69.2,
+      "secondary_topic": 0,
+      "secondary_share": 26.9,
+      "cross_paper_edges": 297,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 14,
+        "Topic_1": 1,
+        "Topic_2": 36,
+        "Topic_3": 1
+      }
+    },
+    {
+      "paper": "2024_Bolaños_Artificial_intelligence_for_literat.md",
+      "valid_chunks": 47,
+      "dominant_topic": 1,
+      "dominant_share": 97.9,
+      "secondary_topic": 3,
+      "secondary_share": 2.1,
+      "cross_paper_edges": 297,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 46,
+        "Topic_3": 1
+      }
+    },
+    {
+      "paper": "2024_Akpan_Conversational_and_generative_artif.md",
+      "valid_chunks": 24,
+      "dominant_topic": 2,
+      "dominant_share": 37.5,
+      "secondary_topic": 0,
+      "secondary_share": 33.3,
+      "cross_paper_edges": 292,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 8,
+        "Topic_1": 5,
+        "Topic_2": 9,
+        "Topic_3": 1,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "valid_chunks": 36,
+      "dominant_topic": 5,
+      "dominant_share": 75.0,
+      "secondary_topic": 3,
+      "secondary_share": 22.2,
+      "cross_paper_edges": 216,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_2": 1,
+        "Topic_3": 8,
+        "Topic_5": 27
+      }
+    },
+    {
+      "paper": "2024_Yan_Promises_and_challenges_of_generati.md",
+      "valid_chunks": 25,
+      "dominant_topic": 0,
+      "dominant_share": 84.0,
+      "secondary_topic": 2,
+      "secondary_share": 8.0,
+      "cross_paper_edges": 189,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 21,
+        "Topic_1": 1,
+        "Topic_2": 2,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2024_Zhou_Unveiling_Students’_Experiences_and.md",
+      "valid_chunks": 23,
+      "dominant_topic": 0,
+      "dominant_share": 73.9,
+      "secondary_topic": 1,
+      "secondary_share": 13.0,
+      "cross_paper_edges": 186,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 17,
+        "Topic_1": 3,
+        "Topic_2": 3
+      }
+    },
+    {
+      "paper": "2023_Tlili_What_if_the_devil_is_my_guardian_an.md",
+      "valid_chunks": 24,
+      "dominant_topic": 0,
+      "dominant_share": 83.3,
+      "secondary_topic": 2,
+      "secondary_share": 12.5,
+      "cross_paper_edges": 184,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 20,
+        "Topic_2": 3,
+        "Topic_3": 1
+      }
+    },
+    {
+      "paper": "2024_Sharma_Self‐regulation_and_shared_regulati.md",
+      "valid_chunks": 36,
+      "dominant_topic": 0,
+      "dominant_share": 33.3,
+      "secondary_topic": 1,
+      "secondary_share": 33.3,
+      "cross_paper_edges": 184,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 12,
+        "Topic_1": 12,
+        "Topic_2": 10,
+        "Topic_4": 2
+      }
+    },
+    {
+      "paper": "2024_Giannakos_The_promise_and_challenges_of_gener.md",
+      "valid_chunks": 20,
+      "dominant_topic": 0,
+      "dominant_share": 65.0,
+      "secondary_topic": 2,
+      "secondary_share": 30.0,
+      "cross_paper_edges": 171,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 13,
+        "Topic_2": 6,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "valid_chunks": 20,
+      "dominant_topic": 3,
+      "dominant_share": 100.0,
+      "secondary_topic": 3,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 167,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_3": 20
+      }
+    },
+    {
+      "paper": "2023_Wu_Do_AI_chatbots_improve_students_lea.md",
+      "valid_chunks": 21,
+      "dominant_topic": 0,
+      "dominant_share": 85.7,
+      "secondary_topic": 1,
+      "secondary_share": 9.5,
+      "cross_paper_edges": 147,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 18,
+        "Topic_1": 2,
+        "Topic_2": 1
+      }
+    },
+    {
+      "paper": "2024_Butson_AI_and_its_implications_for_researc.md",
+      "valid_chunks": 13,
+      "dominant_topic": 2,
+      "dominant_share": 100.0,
+      "secondary_topic": 2,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 147,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_2": 13
+      }
+    },
+    {
+      "paper": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "valid_chunks": 22,
+      "dominant_topic": 3,
+      "dominant_share": 72.7,
+      "secondary_topic": 5,
+      "secondary_share": 9.1,
+      "cross_paper_edges": 141,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_0": 1,
+        "Topic_1": 2,
+        "Topic_2": 1,
+        "Topic_3": 16,
+        "Topic_5": 2
+      }
+    },
+    {
+      "paper": "2025_Luo_Large_Language_Model_Agent_A_Surve.md",
+      "valid_chunks": 17,
+      "dominant_topic": 4,
+      "dominant_share": 94.1,
+      "secondary_topic": 2,
+      "secondary_share": 5.9,
+      "cross_paper_edges": 137,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_2": 1,
+        "Topic_4": 16
+      }
+    },
+    {
+      "paper": "2023_Guo_Automated_Paper_Screening_for_Clini.md",
+      "valid_chunks": 14,
+      "dominant_topic": 1,
+      "dominant_share": 92.9,
+      "secondary_topic": 4,
+      "secondary_share": 7.1,
+      "cross_paper_edges": 136,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 13,
+        "Topic_4": 1
+      }
+    },
+    {
+      "paper": "2025_Scherbakov_The_emergence_of_large_language_mod.md",
+      "valid_chunks": 10,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 133,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_1": 10
+      }
+    },
+    {
+      "paper": "2024_Dennstädt_Title_and_abstract_screening_for_li.md",
+      "valid_chunks": 12,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 118,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 12
+      }
+    },
+    {
+      "paper": "2024_de_Melo_Beyond_Topic_Modeling_Comparative.md",
+      "valid_chunks": 16,
+      "dominant_topic": 3,
+      "dominant_share": 100.0,
+      "secondary_topic": 3,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 111,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_3": 16
+      }
+    },
+    {
+      "paper": "2023_Hämäläinen_Evaluating_Large_Language_Models_in.md",
+      "valid_chunks": 26,
+      "dominant_topic": 2,
+      "dominant_share": 38.5,
+      "secondary_topic": 5,
+      "secondary_share": 23.1,
+      "cross_paper_edges": 107,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 3,
+        "Topic_2": 10,
+        "Topic_3": 5,
+        "Topic_4": 2,
+        "Topic_5": 6
+      }
+    },
+    {
+      "paper": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md",
+      "valid_chunks": 14,
+      "dominant_topic": 1,
+      "dominant_share": 71.4,
+      "secondary_topic": 3,
+      "secondary_share": 21.4,
+      "cross_paper_edges": 103,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 10,
+        "Topic_3": 3,
+        "Topic_5": 1
+      }
+    },
+    {
+      "paper": "2026_Le_Explainable_Topic_Modeling_for_Trac.md",
+      "valid_chunks": 16,
+      "dominant_topic": 3,
+      "dominant_share": 100.0,
+      "secondary_topic": 3,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 99,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_3": 16
+      }
+    },
+    {
+      "paper": "2024_Alfredo_Human-centred_learning_analytics_an.md",
+      "valid_chunks": 15,
+      "dominant_topic": 0,
+      "dominant_share": 100.0,
+      "secondary_topic": 0,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 94,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_0": 15
+      }
+    },
+    {
+      "paper": "2025_Murugaraj_Topic-RAG_for_historical_newspapers.md",
+      "valid_chunks": 15,
+      "dominant_topic": 5,
+      "dominant_share": 100.0,
+      "secondary_topic": 5,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 91,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_5": 15
+      }
+    },
+    {
+      "paper": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo.md",
+      "valid_chunks": 16,
+      "dominant_topic": 3,
+      "dominant_share": 87.5,
+      "secondary_topic": 5,
+      "secondary_share": 6.2,
+      "cross_paper_edges": 83,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_3": 14,
+        "Topic_4": 1,
+        "Topic_5": 1
+      }
+    },
+    {
+      "paper": "2026_Xu_Agent_Skills_for_Large_Language_Mod.md",
+      "valid_chunks": 9,
+      "dominant_topic": 4,
+      "dominant_share": 100.0,
+      "secondary_topic": 4,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 82,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_4": 9
+      }
+    },
+    {
+      "paper": "2024_Fabiano_How_to_optimize_the_systematic_revi.md",
+      "valid_chunks": 6,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 58,
+      "has_reading_card": true,
+      "topic_distribution": {
+        "Topic_1": 6
+      }
+    },
+    {
+      "paper": "2023_Schmidt_A_narrative_review_of_recent_tools.md",
+      "valid_chunks": 5,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 29,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 5
+      }
+    },
+    {
+      "paper": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin.md",
+      "valid_chunks": 6,
+      "dominant_topic": 5,
+      "dominant_share": 50.0,
+      "secondary_topic": 3,
+      "secondary_share": 50.0,
+      "cross_paper_edges": 27,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_3": 3,
+        "Topic_5": 3
+      }
+    },
+    {
+      "paper": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.md",
+      "valid_chunks": 1,
+      "dominant_topic": 1,
+      "dominant_share": 100.0,
+      "secondary_topic": 1,
+      "secondary_share": 0.0,
+      "cross_paper_edges": 13,
+      "has_reading_card": false,
+      "topic_distribution": {
+        "Topic_1": 1
+      }
+    }
+  ],
+  "top_intra_topic_bridges": [
+    {
+      "sim": 0.9055,
+      "topic_u": 3,
+      "topic_v": 3,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_14",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 14",
+      "excerpt_a": "top three most relevant labels of the document pre- dicted by the classifier. In all groups, users can click submit & next button to automatically go to the next document selected by active learning or they can go back t...",
+      "chunk_b": "2025_Li_Large_Language_Models_Struggle_to_D_chunk_16",
+      "paper_b": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "section_b": "Page 16",
+      "excerpt_b": "Our document selection process follows two steps: first we identify the topic kH that shows the highest median document entropy among all K topics, indicating the topic where the classifier shows the most uncertainty. Th..."
+    },
+    {
+      "sim": 0.8934,
+      "topic_u": 5,
+      "topic_v": 5,
+      "chunk_a": "2025_Murugaraj_Topic-RAG_for_historical_newspapers_chunk_2",
+      "paper_a": "2025_Murugaraj_Topic-RAG_for_historical_newspapers.md",
+      "section_a": "Page 2",
+      "excerpt_a": "2 Murugaraj et al. to support their research. With Topic-RAG, researchers can save time and obtain precise, contextually relevant answers, making it a valuable tool for scholars across various fields, particularly in the...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_2",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 2",
+      "excerpt_b": "implementation of NTLRAG is publicly available for download. Keywords: , human-interpretable labels, LLM, RAG, retrieval-augmented generation, topic labels, topic modeling 1. Introduction Eﬀorts to automatically summariz..."
+    },
+    {
+      "sim": 0.8928,
+      "topic_u": 3,
+      "topic_v": 3,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_5",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 5",
+      "excerpt_a": "more specific labels that are more closely related to the contents of individual documents. 3.3 Simulated Experiment Before conducting a real-world user study, we run simulated experiments on both datasets. We choose K =...",
+      "chunk_b": "2025_Li_Large_Language_Models_Struggle_to_D_chunk_16",
+      "paper_b": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "section_b": "Page 16",
+      "excerpt_b": "Our document selection process follows two steps: first we identify the topic kH that shows the highest median document entropy among all K topics, indicating the topic where the classifier shows the most uncertainty. Th..."
+    },
+    {
+      "sim": 0.892,
+      "topic_u": 3,
+      "topic_v": 3,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_15",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 15",
+      "excerpt_a": "of NTM can generate topic probability features that do better on classification. Such features, rooted in pre-trained embeddings, are perceived by compact machine learning models as more intuitive than the generative top...",
+      "chunk_b": "2025_Li_Large_Language_Models_Struggle_to_D_chunk_16",
+      "paper_b": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "section_b": "Page 16",
+      "excerpt_b": "Our document selection process follows two steps: first we identify the topic kH that shows the highest median document entropy among all K topics, indicating the topic where the classifier shows the most uncertainty. Th..."
+    },
+    {
+      "sim": 0.8914,
+      "topic_u": 3,
+      "topic_v": 3,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_6",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 6",
+      "excerpt_a": "NONE LDA sLDA ETM Bertopic Bills CTM 0.3 0.5 0.7 Purity 0.4 0.6 0.8 0.0 0.1 0.2 0.3 ARI 0.00 0.05 0.10 0.15 0.20 0.0 0.2 0.4 0 100 200 300 400 ANMI 0.0 0.1 0.2 0.3 0.4 0 100 200 300 400 Number Documents Labeled 20newsgro...",
+      "chunk_b": "2025_Li_Large_Language_Models_Struggle_to_D_chunk_15",
+      "paper_b": "2025_Li_Large_Language_Models_Struggle_to_D.md",
+      "section_b": "Page 15",
+      "excerpt_b": "0.2 0.3 0.4 0.5 0.6 0.7 Purity Bills lda ctm dvae bertopic 0.30 0.35 0.40 0.45 0.50 0.55 Sci-fi lda ctm dvae bertopic 0.1 0.2 0.3 0.4 0.5 0.6 Wiki lda ctm dvae bertopic 0.0 0.1 0.2 0.3 0.4 0.5 ARI lda ctm dvae bertopic 0..."
+    },
+    {
+      "sim": 0.8903,
+      "topic_u": 2,
+      "topic_v": 2,
+      "chunk_a": "2024_Akpan_Conversational_and_generative_artif_chunk_4",
+      "paper_a": "2024_Akpan_Conversational_and_generative_artif.md",
+      "section_a": "Page 4",
+      "excerpt_a": "1254 I. J. Akpan et al. / Intl. Trans. in Op. Res. 32 (2025) 1251–1281 Table 1 Literature survey and data collection process: Search and retrieval, ﬁltering, screening, and selection criteria of scientiﬁc literature on g...",
+      "chunk_b": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi_chunk_2",
+      "paper_b": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md",
+      "section_b": "Page 2",
+      "excerpt_b": "At the end of November 2022, the San Francisco–based firm OpenAI released an artificial intelligence chatbot called ChatGPT (Generative Pretrained Transformer). ChatGPT is a large language model that generates realistic ..."
+    },
+    {
+      "sim": 0.8888,
+      "topic_u": 1,
+      "topic_v": 1,
+      "chunk_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific_chunk_5",
+      "paper_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md",
+      "section_a": "Page 5",
+      "excerpt_a": "There are different methods that researchers may employ to accomplish each stage of an SLR. Recently, AI and MLTs have begun to be applied to stages of SLRs. Automating Stages of an SLR The use of AI in SLRs is not a new...",
+      "chunk_b": "2024_Bolaños_Artificial_intelligence_for_literat_chunk_4",
+      "paper_b": "2024_Bolaños_Artificial_intelligence_for_literat.md",
+      "section_b": "Page 3",
+      "excerpt_b": "Artificial intelligence for literature reviews: opportunities… 259 The remainder of this paper is structured as follows. Sect. 2 includes a description of the SLR stages and their relationship with AI. Section  3 outline..."
+    },
+    {
+      "sim": 0.8821,
+      "topic_u": 3,
+      "topic_v": 3,
+      "chunk_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific_chunk_7",
+      "paper_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md",
+      "section_a": "Page 7",
+      "excerpt_a": "(Ungless et al., 2023). The use of MLTs in NLP is useful for researchers as it allows for the automation of tasks, making them more cost and time efﬁcient (Le Glaz et al., 2021). Topic Modelling. A statistical form of NL...",
+      "chunk_b": "2024_de_Melo_Beyond_Topic_Modeling_Comparative_chunk_6",
+      "paper_b": "2024_de_Melo_Beyond_Topic_Modeling_Comparative.md",
+      "section_b": "Page 6",
+      "excerpt_b": "6 Tiago de Melo et al. An evaluator annotated each sentence according to the themes mentioned above until a set of 3,000 sentences for each of the seven themes was reached. A second evaluator reviewed the annotated sente..."
+    }
+  ],
+  "top_inter_topic_bridges": [
+    {
+      "sim": 0.8881,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_1",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 1",
+      "excerpt_a": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics Volume 1: Long Papers, pages 840–859 March 17-22, 2024 c⃝2024 Association for Computational Linguistics Improvin...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_5",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 5",
+      "excerpt_b": "2. Related Work This section provides an overview of current practices in automatic topic labeling and evaluation (Section 2.1) as well as narrative conceptualizations in computational linguistics and information retriev..."
+    },
+    {
+      "sim": 0.8875,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_10",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 10",
+      "excerpt_a": "7 Limitations We provide a human-in-the-loop framework to eval- uate topic models, extending beyond automated evaluation metrics. Yet, our experiment only fo- cuses on a very narrow and specific task to evalu- ate topic ...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_5",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 5",
+      "excerpt_b": "2. Related Work This section provides an overview of current practices in automatic topic labeling and evaluation (Section 2.1) as well as narrative conceptualizations in computational linguistics and information retriev..."
+    },
+    {
+      "sim": 0.884,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_1",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 1",
+      "excerpt_a": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics Volume 1: Long Papers, pages 840–859 March 17-22, 2024 c⃝2024 Association for Computational Linguistics Improvin...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_2",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 2",
+      "excerpt_b": "implementation of NTLRAG is publicly available for download. Keywords: , human-interpretable labels, LLM, RAG, retrieval-augmented generation, topic labels, topic modeling 1. Introduction Eﬀorts to automatically summariz..."
+    },
+    {
+      "sim": 0.8796,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_2",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 2",
+      "excerpt_a": "supports various topic models with active learn- ing to speed up the process of content analysis.1 We conduct synthetic experiment on LDA, super- vise LDA and three NTMs with followup user study and expert user study and...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_2",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 2",
+      "excerpt_b": "implementation of NTLRAG is publicly available for download. Keywords: , human-interpretable labels, LLM, RAG, retrieval-augmented generation, topic labels, topic modeling 1. Introduction Eﬀorts to automatically summariz..."
+    },
+    {
+      "sim": 0.8778,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific_chunk_7",
+      "paper_a": "2024_Atkinson_Cheap,_Quick,_and_Rigorous_Artific.md",
+      "section_a": "Page 7",
+      "excerpt_a": "(Ungless et al., 2023). The use of MLTs in NLP is useful for researchers as it allows for the automation of tasks, making them more cost and time efﬁcient (Le Glaz et al., 2021). Topic Modelling. A statistical form of NL...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_2",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 2",
+      "excerpt_b": "implementation of NTLRAG is publicly available for download. Keywords: , human-interpretable labels, LLM, RAG, retrieval-augmented generation, topic labels, topic modeling 1. Introduction Eﬀorts to automatically summariz..."
+    },
+    {
+      "sim": 0.8762,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_9",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 9",
+      "excerpt_a": "shows that interactive topic models have gained traction among social science researchers and data analysts. Nevertheless, classical topic models dominate most applications in social science re- search (Boyd-Graber et al...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_2",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 2",
+      "excerpt_b": "implementation of NTLRAG is publicly available for download. Keywords: , human-interpretable labels, LLM, RAG, retrieval-augmented generation, topic labels, topic modeling 1. Introduction Eﬀorts to automatically summariz..."
+    },
+    {
+      "sim": 0.8733,
+      "topic_u": 3,
+      "topic_v": 5,
+      "chunk_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re_chunk_10",
+      "paper_a": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
+      "section_a": "Page 10",
+      "excerpt_a": "7 Limitations We provide a human-in-the-loop framework to eval- uate topic models, extending beyond automated evaluation metrics. Yet, our experiment only fo- cuses on a very narrow and specific task to evalu- ate topic ...",
+      "chunk_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri_chunk_26",
+      "paper_b": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
+      "section_b": "Page 25",
+      "excerpt_b": "3 and 4) are designed to address many of these challenges. In particular, we use a RAG-based design, chain-of-thought components, and validation steps. Nevertheless, the incorporated LLMs may still produce partially inco..."
+    },
+    {
+      "sim": 0.8692,
+      "topic_u": 0,
+      "topic_v": 2,
+      "chunk_a": "2024_Akpan_Conversational_and_generative_artif_chunk_8",
+      "paper_a": "2024_Akpan_Conversational_and_generative_artif.md",
+      "section_a": "Page 8",
+      "excerpt_a": "1258 I. J. Akpan et al. / Intl. Trans. in Op. Res. 32 (2025) 1251–1281 Fig. 3. Usage frequency of scientiﬁc literature on generative AI (chatbot and ChatGPT) in education in the last six months (U1) and from 2015 to 2023...",
+      "chunk_b": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi_chunk_2",
+      "paper_b": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi.md",
+      "section_b": "Page 2",
+      "excerpt_b": "At the end of November 2022, the San Francisco–based firm OpenAI released an artificial intelligence chatbot called ChatGPT (Generative Pretrained Transformer). ChatGPT is a large language model that generates realistic ..."
+    }
+  ],
+  "topic_connectivity_and_holes": [
+    {
+      "topic_a": 0,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 5,
+      "centroid_cosine": 0.829,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 4,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 5,
+      "centroid_cosine": 0.8576,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 9,
+      "centroid_cosine": 0.8739,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 14,
+      "centroid_cosine": 0.8402,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 17,
+      "centroid_cosine": 0.8758,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 18,
+      "centroid_cosine": 0.8664,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 19,
+      "centroid_cosine": 0.8597,
+      "is_structural_hole": true
+    },
+    {
+      "topic_a": 3,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 25,
+      "centroid_cosine": 0.8633,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 3,
+      "cross_paper_bridge_edges": 30,
+      "centroid_cosine": 0.9087,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 1,
+      "cross_paper_bridge_edges": 39,
+      "centroid_cosine": 0.8741,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 41,
+      "centroid_cosine": 0.9187,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 2,
+      "topic_b": 4,
+      "cross_paper_bridge_edges": 58,
+      "centroid_cosine": 0.8949,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 1,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 59,
+      "centroid_cosine": 0.9111,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 3,
+      "topic_b": 5,
+      "cross_paper_bridge_edges": 109,
+      "centroid_cosine": 0.9556,
+      "is_structural_hole": false
+    },
+    {
+      "topic_a": 0,
+      "topic_b": 2,
+      "cross_paper_bridge_edges": 234,
+      "centroid_cosine": 0.9575,
+      "is_structural_hole": false
+    }
+  ]
+}
