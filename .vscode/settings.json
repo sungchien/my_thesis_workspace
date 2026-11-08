@@ -1,5 +1,10 @@
+<<<<<<< Updated upstream
 {
   "python.defaultInterpreterPath": "C:\\Users\\SHU\\.venvs\\thesis_env\\Scripts\\python.exe",
+=======
+﻿{
+  "python.defaultInterpreterPath": "C:\\Users\\Leo\\.venvs\\thesis_env\\Scripts\\python.exe",
+>>>>>>> Stashed changes
   "python.terminal.activateEnvironment": true,
   "terminal.integrated.env.windows": {
     "PYTHONDONTWRITEBYTECODE": "1"

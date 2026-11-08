@@ -1,10 +1,17 @@
-{
+﻿{
   "mcpServers": {
     "literature-workflow": {
+<<<<<<< Updated upstream
       "command": "C:\\Users\\SHU\\.venvs\\thesis_env\\Scripts\\python.exe",
       "args": [
         "-B",
         "C:\\Users\\SHU\\Documents\\GitHub\\my_thesis_workspace\\scripts\\literature_workflow_mcp.py"
+=======
+      "command": "C:\\Users\\Leo\\.venvs\\thesis_env\\Scripts\\python.exe",
+      "args": [
+        "-B",
+        "scripts/literature_workflow_mcp.py"
+>>>>>>> Stashed changes
       ],
       "env": {
         "PYTHONIOENCODING": "utf-8",

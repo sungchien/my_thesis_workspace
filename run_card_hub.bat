@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 title Academic Card Hub
 
 echo ===================================================
@@ -8,7 +8,11 @@ echo.
 
 cd /d "%~dp0"
 
+<<<<<<< Updated upstream
 rem 優先啟用集中式專案虛擬環境 (thesis_env)，若無則嘗試 Anaconda / Miniconda 環境
+=======
+rem 優先啟用集中式虛擬環境 thesis_env
+>>>>>>> Stashed changes
 if exist "%USERPROFILE%\.venvs\thesis_env\Scripts\activate.bat" (
     call "%USERPROFILE%\.venvs\thesis_env\Scripts\activate.bat"
 ) else if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (

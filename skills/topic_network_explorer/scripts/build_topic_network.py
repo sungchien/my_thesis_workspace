@@ -31,6 +31,44 @@ from collections import defaultdict
 
 import numpy as np
 
+<<<<<<< Updated upstream
+=======
+try:
+    from tqdm import tqdm
+    TQDM_AVAILABLE = True
+except ImportError:
+    TQDM_AVAILABLE = False
+
+    class tqdm:  # type: ignore
+        """當環境未安裝 tqdm 時之輕量級相容替代類別"""
+        def __init__(self, iterable=None, total=None, desc="", **kwargs):
+            self.iterable = iterable
+            self.total = total
+            self.desc = desc
+            if desc:
+                print(f"{desc} ...")
+
+        def __iter__(self):
+            if self.iterable is not None:
+                for item in self.iterable:
+                    yield item
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc_val, exc_tb):
+            pass
+
+        def update(self, n=1):
+            pass
+
+        def set_description(self, desc):
+            self.desc = desc
+
+        def set_postfix_str(self, s):
+            pass
+
+>>>>>>> Stashed changes
 # 解決 Windows 終端機 UTF-8 編碼問題
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -132,6 +170,7 @@ def run_bertopic_pipeline(
     from sklearn.preprocessing import normalize
 
     n_samples = len(texts)
+<<<<<<< Updated upstream
     emb_norm = normalize(embeddings.astype(np.float32), norm="l2")
 
     # Stage 2: 降維 (優先嘗試 UMAP，若無則使用 TruncatedSVD 保留局部與全局流形結構)
@@ -199,11 +238,73 @@ def run_bertopic_pipeline(
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 hdb = SklearnHDBSCAN(
+=======
+    bar_fmt = "{l_bar}{bar:26}{r_bar}"
+
+    with tqdm(
+        total=5,
+        desc="[進度 2/3] BERTopic 五階段建模",
+        unit="階段",
+        bar_format=bar_fmt,
+        file=sys.stdout,
+        leave=True
+    ) as pbar:
+        # Stage 1: L2 正規化稠密語意向量
+        pbar.set_postfix_str("Stage 1/5: L2 向量正規化")
+        emb_norm = normalize(embeddings.astype(np.float32), norm="l2")
+        pbar.update(1)
+
+        # Stage 2: 降維 (優先嘗試 UMAP，若無則使用 TruncatedSVD 保留局部與全局流形結構)
+        pbar.set_postfix_str("Stage 2/5: 流形降維 (UMAP / SVD)")
+        dim_method = "UMAP (5-dim)"
+        reducer = None
+        try:
+            import warnings
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                import umap
+                reducer = umap.UMAP(
+                    n_neighbors=15,
+                    n_components=min(5, n_samples - 2),
+                    min_dist=0.0,
+                    metric="cosine",
+                    random_state=42
+                )
+                reduced_emb = reducer.fit_transform(emb_norm)
+        except Exception:
+            dim_method = "TruncatedSVD-Manifold (12-dim)"
+            n_comp = min(12, n_samples - 1)
+            svd = TruncatedSVD(n_components=n_comp, random_state=42)
+            reduced_emb = normalize(svd.fit_transform(emb_norm), norm="l2")
+        pbar.update(1)
+
+        # Stage 3: 優先調用官方 BERTopic 套件 (若已安裝)，否則使用原生 HDBSCAN + c-TF-IDF 管線
+        pbar.set_postfix_str("Stage 3/5: HDBSCAN 密度聚類與離群收斂")
+        cluster_method = "HDBSCAN + Embedding Outlier Reduction"
+        raw_labels = None
+        try:
+            import warnings
+            from bertopic import BERTopic
+            from bertopic.vectorizers import ClassTfidfTransformer
+            from sklearn.cluster import HDBSCAN as SklearnHDBSCAN
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                stop_words_bt = list(ENGLISH_STOP_WORDS.union(ACADEMIC_EXTRA_STOPWORDS))
+                vec_bt = CountVectorizer(
+                    ngram_range=(1, 2),
+                    stop_words=stop_words_bt,
+                    min_df=2,
+                    max_features=4000,
+                    token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z\-]{2,}\b"
+                )
+                hdb_bt = SklearnHDBSCAN(
+>>>>>>> Stashed changes
                     min_cluster_size=min_cluster_size,
                     min_samples=4,
                     metric="euclidean",
                     cluster_selection_method="eom"
                 )
+<<<<<<< Updated upstream
                 raw_labels = hdb.fit_predict(reduced_emb)
         except Exception:
             raw_labels = None
@@ -315,6 +416,150 @@ def run_bertopic_pipeline(
             "keywords": [{"term": k, "c_tfidf": s} for k, s in top_keywords],
             "representative_indices": rep_chunk_indices,
         })
+=======
+                ctfidf_bt = ClassTfidfTransformer(bm25_weighting=False, reduce_frequent_words=True)
+                topic_model = BERTopic(
+                    umap_model=reducer if reducer is not None else None,
+                    hdbscan_model=hdb_bt,
+                    vectorizer_model=vec_bt,
+                    ctfidf_model=ctfidf_bt,
+                    calculate_probabilities=False,
+                    verbose=False
+                )
+                bt_topics, _ = topic_model.fit_transform(texts, embeddings=emb_norm)
+                raw_labels = np.array(bt_topics, dtype=int)
+                cluster_method = "Official BERTopic (UMAP + HDBSCAN + c-TF-IDF)"
+        except Exception:
+            try:
+                import warnings
+                from sklearn.cluster import HDBSCAN as SklearnHDBSCAN
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    hdb = SklearnHDBSCAN(
+                        min_cluster_size=min_cluster_size,
+                        min_samples=4,
+                        metric="euclidean",
+                        cluster_selection_method="eom"
+                    )
+                    raw_labels = hdb.fit_predict(reduced_emb)
+            except Exception:
+                raw_labels = None
+
+        unique_valid = set(raw_labels) - {-1} if raw_labels is not None else set()
+
+        # 若 HDBSCAN 分出之主題數過少 (< 4)，使用 L2 正規化向量之 Ward 階層聚類；若過多 (> 9)，將小主題合併為 target_topics
+        if len(unique_valid) < 4:
+            from sklearn.cluster import AgglomerativeClustering
+            cluster_method = f"L2-Normalized Ward Hierarchical Clustering (k={target_topics})"
+            agg = AgglomerativeClustering(
+                n_clusters=min(target_topics, n_samples),
+                metric="euclidean",
+                linkage="ward"
+            )
+            labels = agg.fit_predict(emb_norm)
+            outlier_count = 0
+        else:
+            labels = raw_labels.copy()
+            outlier_count = int(np.sum(labels == -1))
+            valid_topic_ids = sorted(unique_valid)
+            # 若主題簇超過 8 個，保留前 target_topics 個最大主題簇，其餘歸入離群收斂
+            if len(valid_topic_ids) > 8:
+                t_DynamicCounts = [(tid, int(np.sum(labels == tid))) for tid in valid_topic_ids]
+                t_DynamicCounts.sort(key=lambda x: -x[1])
+                keep_tids = {tid for tid, _ in t_DynamicCounts[:target_topics]}
+                for idx in range(n_samples):
+                    if labels[idx] not in keep_tids:
+                        labels[idx] = -1
+                valid_topic_ids = sorted(keep_tids)
+            # 計算各有效主題之中心向量 (Centroids)
+            centroids = np.vstack([
+                normalize(emb_norm[labels == tid].mean(axis=0, keepdims=True), norm="l2")[0]
+                for tid in valid_topic_ids
+            ])
+            # 將 -1 離群區塊依餘弦相似度歸併至最近的主題中心 (對應 BERTopic reduce_outliers(strategy="embeddings"))
+            for idx in range(n_samples):
+                if labels[idx] == -1:
+                    sims = np.dot(centroids, emb_norm[idx])
+                    best_tid = valid_topic_ids[int(np.argmax(sims))]
+                    labels[idx] = best_tid
+
+        # 重新依主題區塊數量由大到小編號為 Topic 0, Topic 1, Topic 2...
+        unique_tids, counts = np.unique(labels, return_counts=True)
+        sorted_order = np.argsort(-counts)
+        remap = {int(unique_tids[old_i]): int(new_i) for new_i, old_i in enumerate(sorted_order)}
+        final_labels = np.array([remap[int(x)] for x in labels], dtype=int)
+        n_topics = len(unique_tids)
+        pbar.update(1)
+
+        # Stage 4: 將同一 Topic 之所有 Chunks 合併為單一類別文檔 (Class Document)，執行 Bigram CountVectorizer
+        pbar.set_postfix_str("Stage 4/5: Bigram 類別詞袋提取")
+        stop_words = list(ENGLISH_STOP_WORDS.union(ACADEMIC_EXTRA_STOPWORDS))
+        class_docs = []
+        for tid in range(n_topics):
+            topic_texts = [texts[i] for i in range(n_samples) if final_labels[i] == tid]
+            class_docs.append(" ".join(topic_texts))
+
+        vectorizer = CountVectorizer(
+            ngram_range=(1, 2),
+            stop_words=stop_words,
+            min_df=2 if n_topics >= 3 else 1,
+            max_features=4000,
+            token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z\-]{2,}\b"
+        )
+        X_counts = vectorizer.fit_transform(class_docs).toarray().astype(np.float64)  # (n_topics, n_vocab)
+        vocab = np.array(vectorizer.get_feature_names_out())
+        pbar.update(1)
+
+        # Stage 5: 計算 Grootendorst (2022) Class-based TF-IDF (c-TF-IDF)
+        # W_{t, c} = tf_{t, c} * log(1 + A / tf_t)
+        pbar.set_postfix_str("Stage 5/5: c-TF-IDF 權重與代表區塊計算")
+        cluster_word_totals = X_counts.sum(axis=1, keepdims=True)
+        tf_tc = X_counts / np.maximum(cluster_word_totals, 1.0)
+        tf_t = X_counts.sum(axis=0, keepdims=True)  # 每個詞在所有類別的總出現次數
+        avg_words_per_class = float(cluster_word_totals.mean())
+        idf_t = np.log(1.0 + (avg_words_per_class / np.maximum(tf_t, 1.0)))
+        c_tf_idf = tf_tc * idf_t  # (n_topics, n_vocab)
+
+        # 提取每個 Topic 的 Top Keywords 與中心代表性 Chunks
+        topics_info = []
+        topic_centroids = []
+        for tid in range(n_topics):
+            idxs = np.where(final_labels == tid)[0]
+            centroid = normalize(emb_norm[idxs].mean(axis=0, keepdims=True), norm="l2")[0]
+            topic_centroids.append(centroid)
+
+            # 取 c-TF-IDF 最高的前 12 個關鍵字詞（避免單複數完全重疊）
+            scores = c_tf_idf[tid]
+            top_v_idxs = np.argsort(-scores)
+            top_keywords = []
+            for v_i in top_v_idxs:
+                term = str(vocab[v_i])
+                score = round(float(scores[v_i]), 4)
+                if any(term in existing or existing in term for existing, _ in top_keywords[:5]):
+                    if len(top_keywords) < 6:
+                        continue
+                top_keywords.append((term, score))
+                if len(top_keywords) >= 10:
+                    break
+
+            # 找出與該 Topic 中心向量餘弦相似度最高的前 3 個代表性 Chunks
+            sims_to_center = np.dot(emb_norm[idxs], centroid)
+            rep_order = np.argsort(-sims_to_center)[:3]
+            rep_chunk_indices = [int(idxs[r]) for r in rep_order]
+
+            short_label = " / ".join(k for k, _ in top_keywords[:3])
+            topics_info.append({
+                "topic_id": tid,
+                "name": f"Topic {tid}: {short_label}",
+                "short_label": short_label,
+                "chunk_count": int(len(idxs)),
+                "keywords": [{"term": k, "c_tfidf": s} for k, s in top_keywords],
+                "representative_indices": rep_chunk_indices,
+            })
+
+        pbar.set_postfix_str("完成")
+        pbar.update(1)
+>>>>>>> Stashed changes
 
     pipeline_meta = {
         "dim_reduction": dim_method,
@@ -1036,6 +1281,7 @@ def cmd_build(args):
     print("==================================================================")
     print("[資訊] 全庫語意區塊 BERTopic 主題建模與跨篇相似度網路建置工具")
     print("==================================================================")
+<<<<<<< Updated upstream
     print(f"[載入] 原始論文區塊總數 : {len(all_chunks)} 個 | 向量維度 : {all_embeddings.shape}")
 
     valid_indices = []
@@ -1043,6 +1289,22 @@ def cmd_build(args):
     for idx, ch in enumerate(all_chunks):
         if idx >= len(all_embeddings):
             break
+=======
+    print(f"[載入] 原始論文區塊總數 : {len(all_chunks)} 個 | 向量維度 : {all_embeddings.shape}", flush=True)
+
+    valid_indices = []
+    valid_chunks = []
+    max_raw = min(len(all_chunks), len(all_embeddings))
+    for idx in tqdm(
+        range(max_raw),
+        desc="[進度 1/3] 學術雜訊清洗      ",
+        unit="塊",
+        bar_format="{l_bar}{bar:26}{r_bar}",
+        file=sys.stdout,
+        leave=True
+    ):
+        ch = all_chunks[idx]
+>>>>>>> Stashed changes
         if not is_affiliation_or_meta_noise(ch):
             valid_indices.append(idx)
             valid_chunks.append(ch)
@@ -1052,7 +1314,11 @@ def cmd_build(args):
     papers_set = sorted({c["file"] for c in valid_chunks})
 
     print(f"[過濾] 已排除首頁作者機構地址與短碎屑區塊 : {len(all_chunks) - len(valid_chunks)} 個")
+<<<<<<< Updated upstream
     print(f"[建模] 納入有效學術語意區塊 : {len(valid_chunks)} 個 (涵蓋 {len(papers_set)} 篇論文)")
+=======
+    print(f"[建模] 納入有效學術語意區塊 : {len(valid_chunks)} 個 (涵蓋 {len(papers_set)} 篇論文)", flush=True)
+>>>>>>> Stashed changes
 
     labels, topics_info, emb_norm, topic_centroids, pipe_meta = run_bertopic_pipeline(
         texts=texts,
@@ -1064,7 +1330,11 @@ def cmd_build(args):
     print(f"[成功] 完成 BERTopic 主題聚類與 c-TF-IDF 表徵提取！共識別出 {len(topics_info)} 個主題簇：")
     for t in topics_info:
         kws = ", ".join(k["term"] for k in t["keywords"][:6])
+<<<<<<< Updated upstream
         print(f"   * Topic {t['topic_id']} ({t['chunk_count']:3d} 塊): [{kws}]")
+=======
+        print(f"   * Topic {t['topic_id']} ({t['chunk_count']:3d} 塊): [{kws}]", flush=True)
+>>>>>>> Stashed changes
 
     # 計算兩兩餘弦相似度矩陣 S = E * E^T
     sim_matrix = np.dot(emb_norm, emb_norm.T)
@@ -1080,7 +1350,18 @@ def cmd_build(args):
     min_sim = args.min_similarity
     top_k = args.top_k
 
+<<<<<<< Updated upstream
     for i in range(n_valid):
+=======
+    for i in tqdm(
+        range(n_valid),
+        desc="[進度 3/3] 跨篇相似度網路建構",
+        unit="節點",
+        bar_format="{l_bar}{bar:26}{r_bar}",
+        file=sys.stdout,
+        leave=True
+    ):
+>>>>>>> Stashed changes
         paper_i = valid_chunks[i]["file"]
         topic_i = int(labels[i])
         sims = sim_matrix[i]
