@@ -19,10 +19,10 @@
 | EXT-08 | `2025_Luo_Large_Language_Model_Agent_A_Surve.pdf` | 2025 | Luo | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (26塊) | ✅ `card_2025_Luo_LLM_Agent_Survey.md` |
 | EXT-09 | `2026_Chowa_From_language_to_action_a_review_o.pdf` | 2026 | Chowa | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (64塊) | ⏳ 未建卡 |
 | EXT-10 | `2023_Chan_Students’_voices_on_generative_AI.pdf` | 2023 | Chan | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (86塊) | ⏳ 未建卡 |
-| EXT-11 | `2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.pdf` | 2026 | Grobelscheg | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (37塊) | ⏳ 未建卡 |
+| EXT-11 | `2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.pdf` | 2026 | Grobelscheg | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (37塊) | ✅ `card_2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md` |
 | EXT-12 | `2025_Murugaraj_Topic-RAG_for_historical_newspapers.pdf` | 2025 | Murugaraj | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (20塊) | ✅ `card_2025_Murugaraj_Topic_RAG_Historical_Newspapers.md` |
 | EXT-13 | `2026_Le_Explainable_Topic_Modeling_for_Trac.pdf` | 2026 | Le | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (17塊) | ⏳ 未建卡 |
-| EXT-14 | `2026_Wang_RAPTM_Retrieval-Augmented_Promptin.pdf` | 2026 | Wang | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (7塊) | ⏳ 未建卡 |
+| EXT-14 | `2026_Wang_RAPTM_Retrieval-Augmented_Promptin.pdf` | 2026 | Wang | `外部自尋` | ✅ 已入庫 | ✅ 已轉譯 | ✅ 已索引 (7塊) | ✅ `card_2026_Wang_RAPTM_Retrieval-Augmented_Promptin.md` |
 
 ---
 

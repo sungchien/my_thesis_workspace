@@ -241,8 +241,8 @@
       "md_filename": "2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md",
       "rag_indexed": true,
       "rag_chunks": 37,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md"
     },
     {
       "id": "EXT-12",
@@ -307,8 +307,8 @@
       "md_filename": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin.md",
       "rag_indexed": true,
       "rag_chunks": 7,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2026_Wang_RAPTM_Retrieval-Augmented_Promptin.md"
     }
   ]
 }
