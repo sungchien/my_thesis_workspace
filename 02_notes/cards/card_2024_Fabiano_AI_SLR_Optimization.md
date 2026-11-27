@@ -16,7 +16,7 @@ created_date: 2026-10-11
 
 ## 1. 文獻元數據與引用標識 (Metadata)
 - **標準引用 (APA 7th)：** Fabiano, N., Gupta, A., Bhambra, N., Luu, B., Wong, S., Maaz, M., Fiedorowicz, J. G., Smith, A. L., & Solmi, M. (2024). How to optimize the systematic review process using AI tools. *JCPP Advances*, 4(2), e12234. https://doi.org/10.1002/jcv2.12234
-- **研究領域：** 臨床流行病學 / 證據綜合方法學 (Evidence Synthesis Methodology) / 精神醫學與心理健康 [出處：Page 1-2, Abstract & Background]
+- **研究領域：** 證據綜合方法學 (Evidence Synthesis Methodology) [出處：Page 1-2, Abstract & Background]
 - **原始文件路徑：** `01_papers/extracted_text/2024_Fabiano_How_to_optimize_the_systematic_revi.md`
 
 ## 2. 核心研究問題與理論框架 (RQs & Theoretical Lens)
@@ -28,7 +28,7 @@ created_date: 2026-10-11
   - PRISMA 2020 規範與 PRISMA-AI 新興指引 (Page et al., 2021; Cacciamani et al., 2023)：作為評估 AI 介入後方法學透明度、偏誤報告與再現性治理的規準架構。 [出處：Page 7, lines 701-703; Page 9, lines 938-946]
 
 ## 3. 研究設計與實證方法論 (Methodology & Context)
-- **研究方法：** 方法學敘事性綜述與工具生態系評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。 [出處：Page 1, Abstract; Page 3, lines 191-195]
+- **研究方法：** 方法學綜述與跨階段工具矩陣評估（Methodological Review & Cross-sectional Tool Matrix Analysis）。 [出處：Page 1, Abstract; Page 3, lines 191-195]
 - **研究對象與樣本量：**
   - 文獻與工具樣本量：共盤點並分類評估 N = 23 款應用於學術文獻回顧各階段之代表性 AI 工具與大型語言模型（涵蓋 ChatGPT、Elicit、DistillerSR、Covidence、Rayyan、RobotReviewer、ChatPDF、Scite.ai、Consensus、CitationChaser 等），無人類受試者。 [出處：Page 4-6, Table 1 & Table 2]
 - **研究情境：** 不適用（桌面文獻綜述，無實體介入情境；特別以精神醫學與兒童青少年心理健康領域為實務討論切入情境，強調診斷標準異質與病程波動之高複雜度背景）。 [出處：Page 2, lines 97-131]
