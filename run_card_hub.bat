@@ -24,7 +24,7 @@ if exist "%USERPROFILE%\.venvs\thesis_env\Scripts\activate.bat" (
 )
 
 set PYTHONDONTWRITEBYTECODE=1
-python -B -m streamlit run skills\academic_reading_card\scripts\card_hub_app.py
+python -B -m streamlit run .agents\skills\academic_reading_card\scripts\card_hub_app.py
 
 if errorlevel 1 (
     echo.
