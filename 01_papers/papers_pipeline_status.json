@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-11-19 16:34:19",
+  "last_updated": "2026-12-12 13:20:30",
   "summary": {
-    "total_tracked_papers": 33,
-    "pdf_downloaded": 33,
-    "md_converted": 33,
-    "rag_indexed": 33,
-    "card_created": 9
+    "total_tracked_papers": 43,
+    "pdf_downloaded": 43,
+    "md_converted": 43,
+    "rag_indexed": 43,
+    "card_created": 12
   },
   "papers": [
     {
@@ -23,8 +23,8 @@
       "md_filename": "2023_Chan_Students’_voices_on_generative_AI.md",
       "rag_indexed": true,
       "rag_chunks": 86,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2023_Chan_Students_Voices_GenAI.md"
     },
     {
       "stem": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT",
@@ -41,8 +41,8 @@
       "md_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md",
       "rag_indexed": true,
       "rag_chunks": 63,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2023_Dwivedi_ChatGPT_Multidisciplinary_Opinion.md"
     },
     {
       "stem": "2023_Guo_Automated_Paper_Screening_for_Clini",
@@ -81,6 +81,42 @@
       "card_filename": ""
     },
     {
+      "stem": "2023_Meng_Assessing_and_predicting_the_qualit",
+      "title": "Assessing and predicting the quality of peer reviews: a text mining approach",
+      "first_author": "Meng",
+      "year": "2023",
+      "source": "The Electronic Library",
+      "doi": "https://doi.org/10.1108/EL-06-2022-0139",
+      "origin": "外部自尋 (EXT-21)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2023_Meng_Assessing_and_predicting_the_qualit.pdf",
+      "md_converted": true,
+      "md_filename": "2023_Meng_Assessing_and_predicting_the_qualit.md",
+      "rag_indexed": true,
+      "rag_chunks": 18,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
+      "stem": "2023_Meng_NeurReview_A_Neural_Architecture_B",
+      "title": "NeurReview: A Neural Architecture Based Conformity Prediction of Peer Reviews",
+      "first_author": "Meng",
+      "year": "2023",
+      "source": "IEEE Access",
+      "doi": "https://doi.org/10.1109/ACCESS.2022.3224019",
+      "origin": "外部自尋 (EXT-24)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2023_Meng_NeurReview_A_Neural_Architecture_B.pdf",
+      "md_converted": true,
+      "md_filename": "2023_Meng_NeurReview_A_Neural_Architecture_B.md",
+      "rag_indexed": true,
+      "rag_chunks": 11,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2023_Qureshı_Are_ChatGPT_and_large_language_mode",
       "title": "Are ChatGPT and large language models “the answer” to bringing us closer to systematic review automation?",
       "first_author": "Qureshı",
@@ -95,8 +131,8 @@
       "md_filename": "2023_Qureshı_Are_ChatGPT_and_large_language_mode.md",
       "rag_indexed": true,
       "rag_chunks": 4,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2023_Qureshi_ChatGPT_Systematic_Review_Automation.md"
     },
     {
       "stem": "2023_Schmidt_A_narrative_review_of_recent_tools",
@@ -207,6 +243,24 @@
       "card_filename": ""
     },
     {
+      "stem": "2024_Azher_LimTopic_LLM-based_Topic_Modeling",
+      "title": "LimTopic: LLM-based Topic Modeling and Text Summarization for Analyzing Scientific Articles limitations",
+      "first_author": "Azher",
+      "year": "2024",
+      "source": "Proceedings of the 24th ACM/IEEE Joint Conference on Digital Libraries",
+      "doi": "https://doi.org/10.1145/3677389.3702605",
+      "origin": "外部自尋 (EXT-18)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2024_Azher_LimTopic_LLM-based_Topic_Modeling.pdf",
+      "md_converted": true,
+      "md_filename": "2024_Azher_LimTopic_LLM-based_Topic_Modeling.md",
+      "rag_indexed": true,
+      "rag_chunks": 12,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2024_Bolaños_Artificial_intelligence_for_literat",
       "title": "Artificial intelligence for literature reviews: opportunities and challenges",
       "first_author": "Bolaños",
@@ -297,6 +351,24 @@
       "card_filename": ""
     },
     {
+      "stem": "2024_Isbarov_Enhanced_document_retrieval_with_to",
+      "title": "Enhanced document retrieval with topic embeddings",
+      "first_author": "Isbarov",
+      "year": "2024",
+      "source": "2024 IEEE 18th International Conference on Application of Information and Communication Technologies (AICT)",
+      "doi": "https://doi.org/10.1109/AICT61888.2024.10740455",
+      "origin": "外部自尋 (EXT-22)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2024_Isbarov_Enhanced_document_retrieval_with_to.pdf",
+      "md_converted": true,
+      "md_filename": "2024_Isbarov_Enhanced_document_retrieval_with_to.md",
+      "rag_indexed": true,
+      "rag_chunks": 6,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2024_Kulkarni_The_Future_of_Research_in_an_Artifi",
       "title": "The Future of Research in an Artificial Intelligence-Driven World",
       "first_author": "Kulkarni",
@@ -329,6 +401,24 @@
       "md_filename": "2024_Li_Improving_the_TENOR_of_Labeling_Re.md",
       "rag_indexed": true,
       "rag_chunks": 20,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
+      "stem": "2024_Mu_Large_Language_Models_Offer_an_Alte",
+      "title": "Large Language Models Offer an Alternative to the Traditional Approach of Topic Modelling",
+      "first_author": "Mu",
+      "year": "2024",
+      "source": "Proceedings of the Language Resources and Evaluation Conference",
+      "doi": "https://doi.org/10.63317/2x489fw7wi5m",
+      "origin": "外部自尋 (EXT-16)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2024_Mu_Large_Language_Models_Offer_an_Alte.pdf",
+      "md_converted": true,
+      "md_filename": "2024_Mu_Large_Language_Models_Offer_an_Alte.md",
+      "rag_indexed": true,
+      "rag_chunks": 13,
       "card_created": false,
       "card_filename": ""
     },
@@ -495,6 +585,42 @@
       "card_filename": "card_2025_Scherbakov_The_emergence_of_large_language_mod.md"
     },
     {
+      "stem": "2025_Spielberger_Retrieval_Augmented_Generation_for",
+      "title": "Retrieval Augmented Generation for Topic Modeling in Organizational Research: An Introduction with Empirical Demonstration",
+      "first_author": "Spielberger",
+      "year": "2025",
+      "source": "arXiv Preprint (2502.20963)",
+      "doi": "https://arxiv.org/abs/2502.20963v2",
+      "origin": "外部自尋 (EXT-17)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2025_Spielberger_Retrieval_Augmented_Generation_for.pdf",
+      "md_converted": true,
+      "md_filename": "2025_Spielberger_Retrieval_Augmented_Generation_for.md",
+      "rag_indexed": true,
+      "rag_chunks": 40,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
+      "stem": "2026_Aharoni_Extended_Inductive_Thematic_Analysi",
+      "title": "Extended Inductive Thematic Analysis for the Digital Era: How Researchers Integrate AI and Traditional Digital Tools, and Why We Need a New Framework",
+      "first_author": "Aharoni",
+      "year": "2026",
+      "source": "International Journal of Qualitative Methods",
+      "doi": "https://doi.org/10.1177/16094069261473131",
+      "origin": "外部自尋 (EXT-20)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Aharoni_Extended_Inductive_Thematic_Analysi.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Aharoni_Extended_Inductive_Thematic_Analysi.md",
+      "rag_indexed": true,
+      "rag_chunks": 17,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2026_Chowa_From_language_to_action_a_review_o",
       "title": "From language to action: a review of large language models as autonomous agents and tool users",
       "first_author": "Chowa",
@@ -529,6 +655,24 @@
       "rag_chunks": 37,
       "card_created": true,
       "card_filename": "card_2026_Grobelscheg_NTLRAG_Narrative_Topic_Labels_deri.md"
+    },
+    {
+      "stem": "2026_Kataishi_Enhancing_Retrieval-Augmented_Gener",
+      "title": "Enhancing Retrieval-Augmented Generation with topic-enriched embeddings: A hybrid approach integrating traditional NLP techniques",
+      "first_author": "Kataishi",
+      "year": "2026",
+      "source": "Natural Language Processing Journal",
+      "doi": "https://doi.org/10.1016/j.nlp.2026.100200",
+      "origin": "外部自尋 (EXT-23)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Kataishi_Enhancing_Retrieval-Augmented_Gener.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Kataishi_Enhancing_Retrieval-Augmented_Gener.md",
+      "rag_indexed": true,
+      "rag_chunks": 12,
+      "card_created": false,
+      "card_filename": ""
     },
     {
       "stem": "2026_Kok-Shun_Agentopic_A_Generative_AI_Agent_Wo",
@@ -567,6 +711,24 @@
       "card_filename": ""
     },
     {
+      "stem": "2026_Mohammadi_Is_generative_AI_reshaping_academic",
+      "title": "Is generative AI reshaping academic practices worldwide? A survey of adoption, benefits, and concerns",
+      "first_author": "Mohammadi",
+      "year": "2026",
+      "source": "Information Processing &amp; Management",
+      "doi": "https://doi.org/10.1016/j.ipm.2025.104350",
+      "origin": "外部自尋 (EXT-15)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Mohammadi_Is_generative_AI_reshaping_academic.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Mohammadi_Is_generative_AI_reshaping_academic.md",
+      "rag_indexed": true,
+      "rag_chunks": 13,
+      "card_created": false,
+      "card_filename": ""
+    },
+    {
       "stem": "2026_Wang_RAPTM_Retrieval-Augmented_Promptin",
       "title": "RAPTM: Retrieval-Augmented Prompting for Short-Text Topic Modeling",
       "first_author": "Wang",
@@ -601,6 +763,24 @@
       "rag_chunks": 10,
       "card_created": true,
       "card_filename": "card_2026_Xu_Agent_Skills_for_Large_Language_Mod.md"
+    },
+    {
+      "stem": "2026_Zhuang_LLM-RAG_Semantic_Search_Enhancement",
+      "title": "LLM-RAG Semantic Search Enhancement Framework for Digital Libraries",
+      "first_author": "Zhuang",
+      "year": "2026",
+      "source": "Proceedings of the 2026 3rd International Conference on Innovation Management and Information Systems",
+      "doi": "https://doi.org/10.1145/3821966.3822018",
+      "origin": "外部自尋 (EXT-19)",
+      "review_status": "✅ 外部自尋",
+      "pdf_downloaded": true,
+      "pdf_filename": "2026_Zhuang_LLM-RAG_Semantic_Search_Enhancement.pdf",
+      "md_converted": true,
+      "md_filename": "2026_Zhuang_LLM-RAG_Semantic_Search_Enhancement.md",
+      "rag_indexed": true,
+      "rag_chunks": 8,
+      "card_created": false,
+      "card_filename": ""
     }
   ]
 }

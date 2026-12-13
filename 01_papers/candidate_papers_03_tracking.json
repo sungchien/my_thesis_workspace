@@ -11,7 +11,7 @@
     "subscription_pending": 0,
     "md_converted": 4,
     "rag_indexed": 4,
-    "card_created": 0
+    "card_created": 1
   },
   "oa_downloaded_papers": [
     {
@@ -30,8 +30,8 @@
       "md_filename": "2023_Dwivedi_Opinion_Paper__“So_what_if_ChatGPT.md",
       "rag_indexed": true,
       "rag_chunks": 63,
-      "card_created": false,
-      "card_filename": ""
+      "card_created": true,
+      "card_filename": "card_2023_Dwivedi_ChatGPT_Multidisciplinary_Opinion.md"
     },
     {
       "index": 3,
